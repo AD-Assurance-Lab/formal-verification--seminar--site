@@ -72,6 +72,9 @@ cloudiness 10, low beams), seen from 9 m behind, 3.2 m to the left and 1.5 m up,
 of the frame stays free for the title. Made by `provenance/render_title.py --variants sunset`;
 every setting is in `provenance/title_render.json`. Not a study condition: decoration only.
 
+`wmu-logo-white.png` (title slide): the university's white wordmark, copied from the EcoCAR
+all-hands deck's assets (`eic--all-hands--main/assets/wmu-logo-white.png`).
+
 ## 3. Closed-loop clips, night, westbound
 
 | file | policy | checkpoint |
@@ -82,7 +85,7 @@ every setting is in `provenance/title_render.json`. Not a study condition: decor
 
 Each 20.0 s, 400 frames at 20 fps, real time, H.264 (yuv420p, CRF 24, CRF 23 for the side by
 side, with light `hqdn3d` denoising of render grain), no audio. 1920x1080, 9.7 MB and 9.4 MB; side by side
-1920x540, 7.7 MB, 60 fps. Posters are the frame at 5.0 s (`*_poster.jpg`).
+1920x540, 8.0 MB, 60 fps. Posters are the frame at 5.0 s (`*_poster.jpg`).
 
 The side by side (and its poster) is a replay, not the original recording. The recording shook:
 `drive_clip.py` aimed the chase camera along the route tangent at the nearest route point and rode it
@@ -95,6 +98,10 @@ weather, chase exposure and timing; rendered at 1920x1080 per run on CARLA 0.9.1
 scaled to 960x540 each, `hqdn3d`, CRF 20, 60 fps, 1,189 frames. Run records:
 `provenance/clip_night_*-trained_replay.json`. Scenery jitter (frame-to-frame change of the sideways
 shift of the upper image) fell from 5.3 px to 0.18 px. The wheels do not turn (physics off).
+Each frame is ticked twice and only the second image kept (`--settle 2`, since 2026-12-10). With one
+tick, CARLA sometimes drew the car one frame behind the camera: in a test with the camera locked to the
+car, 12 of 120 frames had the car pop 0.15 m back for one frame (4 px at 960 wide); with two ticks, none
+(largest frame-to-frame move 0.12 px).
 `provenance/smooth_chase_yaw.py` was an earlier, partial fix and is no longer used.
 
 The car is driven by the repository's own lap driver, `drive_once` from

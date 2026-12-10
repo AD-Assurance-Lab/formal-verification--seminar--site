@@ -34,84 +34,94 @@
   <h1>Can We Prove a<br>Self-Driving AI Is Safe?</h1>
   <div class="rule"></div>
   <div class="authors">
-    <p><strong>Zachary D. Asher</strong><br><span class="muted">Mechanical and Aerospace Engineering</span></p>
-    <p><strong>Menuka Ghalan</strong> · <strong>Charles Rodgers</strong><br><span class="muted">Computer Science M.S. students</span></p>
+    <p><strong>Zachary D. Asher, PhD</strong><br>Associate Professor, Mechanical and Aerospace Engineering<br><span class="muted">Director, Automated Driving Assurance Lab</span></p>
+    <p><strong>Menuka Ghalan</strong> · <strong>Charles Rodgers</strong><br>M.S. Students<br><span class="muted">Department of Computer Science</span></p>
   </div>
-  <p class="muted" style="font-size:.6em;margin-top:.5em">Western Michigan University</p>
+  <img class="title-logo" src="media/wmu-logo-white.png" alt="Western Michigan University">
   </div>
 </section>
 
 <section id="activity1">
-  <h2>Warm-up: meet the Eggspress</h2>
-  <p class="act-bar"><span class="tag">Group activity</span> groups of 3 or 4 · pencil and paper · no background needed
-    <button class="btn timer-btn" type="button" data-min="5">Start the 5-minute timer</button> <span class="timer"></span><span class="sr-only timer-live" aria-live="polite"></span></p>
+  <div class="act-head">
+    <h2>Warm-up: meet the Eggspress</h2>
+    <p class="act-bar"><span class="tag">Group activity · 3 or 4 per group</span>
+      <button class="btn timer-btn" type="button" data-min="5">Start the 5-minute timer</button> <span class="timer"></span><span class="sr-only timer-live" aria-live="polite"></span></p>
+  </div>
   <div class="two act-two">
     <div>
       <img class="act-pic" src="media/eggspress_fog.svg" alt="Cartoon: the Eggspress, a self-driving truck carrying 40,000 eggs, nervously drives into thick fog toward the bakery.">
-      <ul class="act-facts">
-        <li>\( s \): fog strength, from 0 (clear) to 1 (thickest)</li>
-        <li>Its steering change must stay between −1 and +1, or the eggs break</li>
-        <li>Tested at \( s = 0, \tfrac12, 1 \): all inside</li>
-        <li>Proof rule: on any stretch of \( s \) of width \( w \), the steering change stays within \( w \) of its value at the middle</li>
-      </ul>
+      <table class="act-map">
+        <tr><td class="fragment" data-fragment-index="1">An AI algorithm steers the truck, and fog is rolling in</td>
+            <td class="fragment" data-fragment-index="2">\( s \): fog strength, 0 (clear) to 1 (thickest)</td></tr>
+        <tr><td class="fragment" data-fragment-index="1">A sharp swerve breaks the 40,000 eggs</td>
+            <td class="fragment" data-fragment-index="2">Steering change must stay between −1 and +1</td></tr>
+        <tr><td class="fragment" data-fragment-index="1">It passed test cases in clear, medium and thick fog</td>
+            <td class="fragment" data-fragment-index="2">Tested at \( s = 0, \tfrac12, 1 \): all inside</td></tr>
+        <tr><td class="fragment" data-fragment-index="1">Its engineer proved: a little more fog changes the steering only a little</td>
+            <td class="fragment" data-fragment-index="2">On a stretch of \( s \) of width \( w \), the steering change stays within \( w \) of its value at the middle</td></tr>
+      </table>
     </div>
-    <div>
-      <svg class="act-fig" viewBox="0 0 600 258" role="img" aria-label="Steering change against fog strength s from 0 to 1. The safe band runs up to plus 1. Tests at strengths 0, one half and 1 read 0, 0.8 and 0.9, all inside. A gray reading at one quarter is 0.4. Later: around the test at one half, the bound reaches 1.3, and the network reads 1.2 at three quarters.">
+    <div class="fragment" data-fragment-index="3">
+      <svg class="act-fig" viewBox="0 0 600 258" role="img" aria-label="Steering change against fog strength s from 0 to 1. The safe band runs up to plus 1. Test cases at strengths 0, one half and 1 give 0, 0.8 and 0.9, all inside. A gray point at one quarter is 0.4. First answer: a box of width w equals one half over the stretch 0 to one half, from 0.4 minus one half to 0.4 plus one half, inside the safe band. Second answer: a dashed box of width one half around the test case at one half reaches 1.3, above plus 1; the AI gives 1.2 at three quarters.">
         <rect x="70" y="83.4" width="500" height="121.6" fill="#FCEFB4"/><line x1="70" x2="570" y1="83.4" y2="83.4" stroke="#C9A400" stroke-width="2"/>
         <line x1="70" x2="570" y1="159.4" y2="159.4" stroke="#B9B0A9" stroke-width="1.5"/>
         <line x1="70" x2="70" y1="15" y2="205" class="w-axis"/><line x1="70" x2="570" y1="205" y2="205" class="w-axis"/>
         <g class="w-lab" text-anchor="end"><text x="62" y="89">+1</text><text x="62" y="165">0</text></g>
         <g class="w-lab" text-anchor="middle"><text x="70" y="227">0</text><text x="195" y="227">¼</text><text x="320" y="227">½</text><text x="445" y="227">¾</text><text x="570" y="227">1</text><text x="320" y="248">fog strength s</text></g>
         <text class="w-lab" x="18" y="110" transform="rotate(-90 18 110)" text-anchor="middle">steering change</text>
-        <g class="fragment" data-fragment-index="1">
+        <g class="fragment" data-fragment-index="4">
           <rect x="70" y="91" width="250" height="76" fill="rgba(46,125,79,.25)" stroke="#2E7D4F" stroke-width="2"/>
-          <text class="w-lab-ink" x="195" y="160" text-anchor="middle" style="fill:#2E7D4F">safe</text></g>
-        <g class="fragment" data-fragment-index="2">
+          <path d="M70,186 v-6 M70,183 H320 M320,186 v-6" stroke="#2E7D4F" stroke-width="2" fill="none"/>
+          <text class="w-lab-ink" x="195" y="201" text-anchor="middle" style="fill:#2E7D4F">w = ½</text>
+          <text class="w-lab-ink" x="250" y="150" text-anchor="middle" style="fill:#2E7D4F">0.4 ± ½</text></g>
+        <g class="fragment" data-fragment-index="5">
           <rect x="195" y="60.6" width="250" height="76" fill="rgba(179,38,30,.08)" stroke="#B3261E" stroke-width="2" stroke-dasharray="7 5"/>
-          <text class="w-lab-ink" x="203" y="54" style="fill:#B3261E">up to 1.3</text>
-          <circle cx="445" cy="68.2" r="9" fill="#B3261E"/><text class="w-lab-ink" x="462" y="52" style="fill:#B3261E">1.2: eggs break</text></g>
-        <g class="fragment" data-fragment-index="3">
+          <path d="M195,30 v6 M195,33 H445 M445,30 v6" stroke="#B3261E" stroke-width="2" fill="none"/>
+          <text class="w-lab-ink" x="320" y="24" text-anchor="middle" style="fill:#B3261E">w = ½, middle at ½: 0.8 ± ½</text>
+          <circle cx="445" cy="68.2" r="9" fill="#B3261E"/><text class="w-lab-ink" x="462" y="60" style="fill:#B3261E">1.2</text></g>
+        <g class="fragment" data-fragment-index="6">
           <polyline points="70,159.4 195,129 320,98.6 382.5,83.4" fill="none" stroke="#1F1A17" stroke-width="3"/>
           <polyline points="382.5,83.4 445,68.2 528.3,83.4" fill="none" stroke="#B3261E" stroke-width="5"/>
-          <polyline points="528.3,83.4 570,91" fill="none" stroke="#1F1A17" stroke-width="3"/></g>
-        <circle cx="195" cy="129" r="7" fill="#8A817C"/><text class="w-lab" x="195" y="118" text-anchor="middle">0.4</text>
+          <polyline points="528.3,83.4 570,91" fill="none" stroke="#1F1A17" stroke-width="3"/>
+          <text class="w-lab-ink" x="560" y="140" text-anchor="end" style="fill:#1F1A17">the AI</text></g>
+        <circle cx="195" cy="129" r="7" fill="#8A817C"/><text class="w-lab" x="180" y="122" text-anchor="end">0.4</text>
         <g fill="#2E7D4F"><circle cx="70" cy="159.4" r="8"/><circle cx="320" cy="98.6" r="8"/><circle cx="570" cy="91" r="8"/></g>
-        <g class="w-lab" text-anchor="middle" style="fill:#2E7D4F"><text x="88" y="190">test ✓</text><text x="320" y="125">test ✓</text><text x="560" y="120">test ✓</text></g>
+        <g class="w-lab" style="fill:#2E7D4F"><text x="80" y="152">test</text><text x="328" y="118">test</text><text x="562" y="116" text-anchor="end">test</text></g>
       </svg>
       <ol class="act-qa">
-        <li><p class="act-q">Stretch 0 to ½, so \( w = \tfrac12 \): its middle, \( s = \tfrac14 \), reads 0.4. Eggs safe?</p>
-          <p class="act-a fragment" data-fragment-index="1">0.4 ± 0.5 gives −0.1 to 0.9: proven safe</p></li>
-        <li><p class="act-q">The test at \( s = \tfrac12 \) reads 0.8. How high could it go at \( s = \tfrac34 \)?</p>
-          <p class="act-a fragment" data-fragment-index="2">0.8 + 0.5 = 1.3: not ruled out, and it reads 1.2</p></li>
+        <li><p class="act-q">Stretch 0 to ½, so \( w = \tfrac12 \). At its middle, \( s = \tfrac14 \), the steering change is 0.4. Are the eggs safe on the whole stretch?</p>
+          <p class="act-a fragment" data-fragment-index="4">Within ½ of 0.4: −0.1 to 0.9, inside −1 to +1: proven safe</p></li>
+        <li><p class="act-q">The test case at \( s = \tfrac12 \) gave 0.8. Take it as the middle of the stretch ¼ to ¾. How high could the steering change get at \( s = \tfrac34 \)?</p>
+          <p class="act-a fragment" data-fragment-index="5">Up to 0.8 + ½ = 1.3: the test cases can't rule out broken eggs. The AI gives 1.2 there</p></li>
         <li><p class="act-q">The bakery wants its eggs today. Send the Eggspress?</p>
-          <p class="act-a fragment" data-fragment-index="3">No: every test passed, but it fails <em>between</em> them</p></li>
+          <p class="act-a fragment" data-fragment-index="6">No: every test case passed, but the AI fails <em>between</em> them</p></li>
       </ol>
     </div>
   </div>
-  <p class="fragment act-punch" data-fragment-index="4">A network can pass every test and still fail <em>between</em> them</p>
+  <p class="fragment act-punch" data-fragment-index="7">An AI can pass every test case and still fail <em>between</em> them</p>
 </section>
 
 
 <section data-part="intro" id="clip">
   <h2>Trained on clear weather, driving at night</h2>
   <div class="clip-wrap">
-  <video data-src="media/clip_night_side-by-side_westbound.mp4" poster="media/clip_night_side-by-side_westbound_poster.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Side by side, 20 seconds, at night on the Town04 highway. Left: the clear-trained network drifts across the lanes to the shoulder. Right: the network trained on all four conditions stays centered."></video>
-  <span class="pill broken" style="left:14px">clear-trained</span><span class="pill proven" style="left:calc(50% + 14px)">mixed-trained</span>
+  <video data-src="media/clip_night_side-by-side_westbound.mp4" poster="media/clip_night_side-by-side_westbound_poster.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Side by side, 20 seconds, at night on the Town04 highway. Left: the AI trained on clear weather only drifts across the lanes to the shoulder. Right: the AI trained on all four conditions stays centered."></video>
+  <span class="pill broken" style="left:14px">AI trained on clear weather only</span><span class="pill proven" style="left:calc(50% + 14px)">AI trained on clear, fog, night and low sun</span>
   </div>
   <div class="two" style="font-size:.7em;margin-top:.4em">
-    <p><span class="pill broken">clear-trained</span> out of its lane at 3.8 s, 7.3 m off center</p>
-    <p><span class="pill proven">mixed-trained</span> never more than 0.07 m off center</p>
+    <p>Out of its lane at 3.8 s, up to 7.3 m off center</p>
+    <p>Never more than 0.07 m off center</p>
   </div>
-  <p class="tiny">CARLA (Dosovitskiy et al., CoRL 2017), Town04 westbound: each network's recorded closed-loop path (the repository's own lap driver and shipped checkpoints), replayed with a smooth chase camera. Longer exposure than the policy's camera, for visibility.</p>
 </section>
 
 <section data-part="intro" id="count">
   <div class="vcw" style="align-items:center;text-align:center">
-  <p class="statement" style="font-size:1.1em;max-width:none;color:var(--muted)">Fog can differ at each of 133 spots on the road</p>
-  <div style="font-size:1.15em;margin:.1em 0 .3em">\[ \underbrace{10 \times 10 \times \cdots \times 10}_{\text{10 fog strengths at each of 133 spots}} \]</div>
-  <p class="big-number"><span data-count-to="133">10<sup>133</sup></span></p>
-  <p class="statement" style="font-size:1.1em;max-width:none">test drives</p>
-  <p class="fragment statement" style="font-size:1.1em;max-width:none;color:var(--proven)">One bound covers them all, in minutes</p>
+  <p class="statement" style="font-size:.95em;max-width:none;color:var(--muted)">One lap of a city road: the AI steers from camera images, and we check 133 of them</p>
+  <p class="statement" style="font-size:.95em;max-width:none;color:var(--muted)">Fog is patchy, so each image can have its own fog strength</p>
+  <div style="font-size:1.1em;margin:.2em 0 .2em">\[ \underbrace{10 \times 10 \times \cdots \times 10}_{\text{try 10 fog strengths in each of the 133 images}} \]</div>
+  <p class="big-number" style="font-size:3.4em"><span data-count-to="133">10<sup>133</sup></span></p>
+  <p class="statement" style="font-size:1em;max-width:none">test drives to try them all</p>
+  <p class="fragment statement" style="font-size:1em;max-width:none;color:var(--proven)">Formal verification: one proof covers every fog strength in every image, in minutes</p>
   </div>
 </section>
 
@@ -119,8 +129,9 @@
   <h2>Control theory's answer: propagate the whole set</h2>
   <div class="two wide-right reach-two">
     <div class="stack" style="font-size:.85em">
-      <p><strong>Simulation:</strong> run a few starting points, see a few paths</p>
-      <p class="fragment" data-fragment-index="1"><strong>Reachability:</strong> bound every path from the whole starting set at once</p>
+      <p><strong>Initial set:</strong> every starting condition in a range, here a small square of lane offsets and headings</p>
+      <p><strong>Simulation:</strong> run a few starting conditions, see a few paths</p>
+      <p class="fragment" data-fragment-index="1"><strong>Reachability:</strong> bound every path from the whole initial set at once</p>
     </div>
     <div class="reach-fig">
     <div id="reach3d"></div>
@@ -136,15 +147,28 @@
     </svg>
     </div>
   </div>
-  <p class="fragment statement" style="font-size:1.05em;margin-top:.6em">Today the "system" is a neural network, and the set is a family of camera images.</p>
+  <div class="fragment reach-map" data-fragment-index="2">
+    <p class="reach-map-h">Same picture for the AI</p>
+    <div><span>initial set</span>camera images at every fog strength</div>
+    <div><span>time</span>the AI's layers, one after another</div>
+    <div><span>tube</span>bounds on every layer's values</div>
+    <div><span>end of the tube</span>every steering the AI can output</div>
+  </div>
 </section>
 
 <!-- ======================================================================= methodology -->
+<section data-part="method" id="network">
+  <h2>Our AI: a camera image in, a steering angle out</h2>
+  <svg class="hagan" viewBox="0 0 1130 300" role="img" aria-label="Block diagram of the steering network in the abbreviated notation of Hagan and others. The input p is a 7,056 by 1 camera image. Layer 1, a convolution: weight matrix W1, 3,840 by 7,056, plus bias b1, gives n1, passed through f1, a ReLU. Layers 2, 3 and 4 repeat the same block with 1,152, 128 and 32 neurons, each with a ReLU. Layer 5 is linear with one neuron: the steering output a5."><g transform="translate(30,0)"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#532E1F"/></marker></defs><text x="36" y="26" font-size="19" text-anchor="middle" fill="#6B625C" font-weight="600" style="">Input</text><rect x="20" y="70" width="16" height="170" fill="#1F1A17"/><text x="28" y="62" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight='700'>p</tspan></text><text x="28" y="262" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">7,056 × 1</text><text x="28" y="290" font-size="15" text-anchor="middle" fill="#6B625C" font-weight="400" style="">camera image</text><polyline points="36,150 110,150 110,117 128,117" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><path d="M94,44 v-10 H376 v10" fill="none" stroke="#6B625C" stroke-width="1.5"/><text x="235" y="26" font-size="19" text-anchor="middle" fill="#6B625C" font-weight="600" style="">Layer 1</text><rect x="130" y="95" width="62" height="44" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="161" y="125" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">W</tspan><tspan dy="-9" font-size="15">1</tspan><tspan dy="9"></tspan></text><text x="161" y="156" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">3,840 × 7,056</text><text x="106" y="222" font-size="18" text-anchor="middle" fill="#1F1A17" font-weight="400" style="">1</text><polyline points="114,216 128,216" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><rect x="130" y="196" width="62" height="40" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="161" y="224" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">b</tspan><tspan dy="-9" font-size="15">1</tspan><tspan dy="9"></tspan></text><text x="161" y="253" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">3,840 × 1</text><circle cx="238" cy="160" r="17" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="238" y="168" font-size="24" text-anchor="middle" fill="#1F1A17" font-weight="700" style="">+</text><polyline points="192,117 218,117 230,146" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="192,216 218,216 230,174" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="255,160 310,160" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><text x="282" y="148" font-size="20" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">n</tspan><tspan dy="-9" font-size="15">1</tspan><tspan dy="9"></tspan></text><text x="282" y="182" font-size="12" text-anchor="middle" fill="#6B625C" font-weight="400" style="">3,840 × 1</text><rect x="312" y="70" width="34" height="170" fill="#FCEFB4" stroke="#532E1F" stroke-width="2.2"/><text x="329" y="168" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">f</tspan><tspan dy="-9" font-size="15">1</tspan><tspan dy="9"></tspan></text><text x="329" y="262" font-size="15" text-anchor="middle" fill="#532E1F" font-weight="700" style="">ReLU</text><text x="235" y="290" font-size="15" text-anchor="middle" fill="#6B625C" font-weight="400" style="">convolution</text><polyline points="346,160 440,150 440,117 458,117" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><text x="406" y="140" font-size="20" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight='700'>a<tspan dy='-9' font-size='15'>m−1</tspan><tspan dy='9'></tspan></tspan></text><path d="M424,44 v-10 H706 v10" fill="none" stroke="#6B625C" stroke-width="1.5"/><text x="565" y="26" font-size="19" text-anchor="middle" fill="#6B625C" font-weight="600" style="">Layers 2, 3, 4</text><rect x="460" y="95" width="62" height="44" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="491" y="125" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">W</tspan><tspan dy="-9" font-size="15">m</tspan><tspan dy="9"></tspan></text><text x="491" y="156" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">Sᵐ × Sᵐ⁻¹</text><text x="436" y="222" font-size="18" text-anchor="middle" fill="#1F1A17" font-weight="400" style="">1</text><polyline points="444,216 458,216" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><rect x="460" y="196" width="62" height="40" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="491" y="224" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">b</tspan><tspan dy="-9" font-size="15">m</tspan><tspan dy="9"></tspan></text><text x="491" y="253" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">Sᵐ × 1</text><circle cx="568" cy="160" r="17" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="568" y="168" font-size="24" text-anchor="middle" fill="#1F1A17" font-weight="700" style="">+</text><polyline points="522,117 548,117 560,146" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="522,216 548,216 560,174" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="585,160 640,160" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><text x="612" y="148" font-size="20" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">n</tspan><tspan dy="-9" font-size="15">m</tspan><tspan dy="9"></tspan></text><text x="612" y="182" font-size="12" text-anchor="middle" fill="#6B625C" font-weight="400" style="">Sᵐ × 1</text><rect x="642" y="70" width="34" height="170" fill="#FCEFB4" stroke="#532E1F" stroke-width="2.2"/><text x="659" y="168" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">f</tspan><tspan dy="-9" font-size="15">m</tspan><tspan dy="9"></tspan></text><text x="659" y="262" font-size="15" text-anchor="middle" fill="#532E1F" font-weight="700" style="">ReLU</text><text x="565" y="290" font-size="15" text-anchor="middle" fill="#6B625C" font-weight="400" style="">S² = 1,152 · S³ = 128 · S⁴ = 32</text><polyline points="676,160 770,150 770,117 788,117" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><text x="736" y="140" font-size="20" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight='700'>a<tspan dy='-9' font-size='15'>4</tspan><tspan dy='9'></tspan></tspan></text><path d="M754,44 v-10 H1036 v10" fill="none" stroke="#6B625C" stroke-width="1.5"/><text x="895" y="26" font-size="19" text-anchor="middle" fill="#6B625C" font-weight="600" style="">Layer 5</text><rect x="790" y="95" width="62" height="44" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="821" y="125" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">W</tspan><tspan dy="-9" font-size="15">5</tspan><tspan dy="9"></tspan></text><text x="821" y="156" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">1 × 32</text><text x="766" y="222" font-size="18" text-anchor="middle" fill="#1F1A17" font-weight="400" style="">1</text><polyline points="774,216 788,216" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><rect x="790" y="196" width="62" height="40" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="821" y="224" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">b</tspan><tspan dy="-9" font-size="15">5</tspan><tspan dy="9"></tspan></text><text x="821" y="253" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">1 × 1</text><circle cx="898" cy="160" r="17" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="898" y="168" font-size="24" text-anchor="middle" fill="#1F1A17" font-weight="700" style="">+</text><polyline points="852,117 878,117 890,146" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="852,216 878,216 890,174" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="915,160 970,160" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><text x="942" y="148" font-size="20" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">n</tspan><tspan dy="-9" font-size="15">5</tspan><tspan dy="9"></tspan></text><text x="942" y="182" font-size="12" text-anchor="middle" fill="#6B625C" font-weight="400" style="">1 × 1</text><rect x="972" y="70" width="34" height="170" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="989" y="168" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">f</tspan><tspan dy="-9" font-size="15">5</tspan><tspan dy="9"></tspan></text><text x="989" y="262" font-size="15" text-anchor="middle" fill="#532E1F" font-weight="700" style="">linear</text><text x="895" y="290" font-size="15" text-anchor="middle" fill="#6B625C" font-weight="400" style="">steering out</text><polyline points="1006,160 1058,160" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><text x="1036" y="148" font-size="20" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">a</tspan><tspan dy="-9" font-size="15">5</tspan><tspan dy="9"></tspan></text><text x="1036" y="182" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">1 × 1</text></g></svg>
+  <div style="font-size:1.1em;margin-top:.1em">\[ \mathbf{a}^{m} = \mathbf{f}^{m}\!\left(\mathbf{W}^{m}\mathbf{a}^{m-1} + \mathbf{b}^{m}\right), \qquad \mathbf{a}^{0} = \mathbf{p} \]</div>
+  <p class="center muted" style="font-size:.66em;margin-top:-.3em">\( \mathbf{W} \): weights, \( \mathbf{b} \): offsets, both learned in training. Five layers, 5,152 ReLUs.</p>
+  <p class="tiny slide-foot">Diagram and notation after Hagan, Demuth, Beale and De Jesús, <em>Neural Network Design</em>, 2nd ed., 2014, Fig. 2.10.</p>
+</section>
+
 <section data-part="method">
   <h2>Every layer: a linear map, then a ReLU</h2>
   <div style="font-size:1.25em;margin-top:.4em">\[ \mathbf{n}^{m} = \mathbf{W}^{m}\mathbf{a}^{m-1} + \mathbf{b}^{m}, \qquad \mathbf{a}^{m} = \mathrm{ReLU}(\mathbf{n}^{m}) = \max(0, \mathbf{n}^{m}) \]</div>
   <p class="center muted" style="font-size:.75em;margin-top:-.2em">\( \mathbf{W} \): weights, \( \mathbf{b} \): offsets, both learned in training; \( m \) counts layers; the max acts entry by entry.</p>
-  <p style="font-size:.8em;margin-top:.5em">Ours: an 84 × 28 color camera image in (7,056 numbers), one steering angle out, 5,152 ReLUs.</p>
   <div id="layer" style="max-width:1040px;margin:.2em auto 0"></div>
   <p class="fragment statement" data-fragment-index="1" style="font-size:1em;margin-top:.4em;max-width:none">Its image layers (convolutions) are still \( \mathbf{W}\mathbf{a} + \mathbf{b} \): sparse, with shared weights.</p>
   <p class="fragment statement" data-fragment-index="1" style="font-size:1em;max-width:none">So the only nonlinearity between us and exact linear algebra is the <span style="text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:6px">ReLU</span>.</p>
@@ -213,9 +237,11 @@
 
 <!-- ======================================================================= group activity -->
 <section data-part="results" id="activity2">
-  <h2>Back to the Eggspress: two foggy spots</h2>
-  <p class="act-bar"><span class="tag">Group activity</span> groups of 3 or 4 · pencil and paper · no background needed
-    <button class="btn timer-btn" type="button" data-min="5">Start the 5-minute timer</button> <span class="timer"></span><span class="sr-only timer-live" aria-live="polite"></span></p>
+  <div class="act-head">
+    <h2>Back to the Eggspress: two foggy spots</h2>
+    <p class="act-bar"><span class="tag">Group activity · 3 or 4 per group</span>
+      <button class="btn timer-btn" type="button" data-min="5">Start the 5-minute timer</button> <span class="timer"></span><span class="sr-only timer-live" aria-live="polite"></span></p>
+  </div>
   <div class="two act-two">
     <div>
       <img class="act-pic" src="media/eggspress_pond.svg" alt="Cartoon: the Eggspress skids between the duck pond and the cow pasture, eggs flying, a duck shouting quack and a cow shouting moo.">
@@ -321,7 +347,7 @@
 // Venue line on the title slide: ?talk=<key>. Add a row for each new talk.
 const TALKS = {
   umich: { venue: "Control Seminar · University of Michigan · January 29, 2027" },
-  mathclub: { venue: "Math Club · Western Michigan University · December 11, 2026" }
+  mathclub: { venue: "Math Club Seminar · December 11, 2026" }
 };
 const Q = new URLSearchParams(location.search), TALK = TALKS[Q.get("talk")];
 document.getElementById("venue").textContent = TALK ? TALK.venue : "Seminar";

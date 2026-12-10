@@ -263,10 +263,10 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 /* Eggspress activity slides: cartoon and question on the left, graph and answers on the right */
 .reveal .act-two { align-items: start; gap: 1.4em; }
 .reveal .act-pic { width: 100%; height: auto; display: block; margin: 0 0 .3em; border-radius: 8px; }
-.reveal #activity1 .act-pic { width: 84%; margin-left: auto; margin-right: auto; }
+.reveal #activity1 .act-pic { width: 76%; margin-left: auto; margin-right: auto; }
 
 /* title slide: presenter and student co-authors side by side */
-.reveal .authors { display: flex; gap: 2.4em; margin-top: 2.2em; font-size: .72em; line-height: 1.3; }
+.reveal .authors { display: flex; gap: 2.6em; margin-top: 2em; font-size: .62em; line-height: 1.4; }
 .reveal .authors p { margin: 0; }
 /* activity facts: short lines, not a paragraph */
 .reveal .act-facts { font-size: .61em; line-height: 1.35; margin: .3em 0 0 1.1em; padding: 0; }
@@ -309,3 +309,21 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
   .reveal .reach-fig #reach3d { display: none; }
 }
 .reveal .analogy-two + .tiny { margin-top: 1.1em; }
+.reveal .title-logo { height: 58px; width: 180px; max-width: none; max-height: none; margin: 1.4em 0 0; display: block; border: 0; box-shadow: none; background: none; }
+/* Activity slides: the group-activity tag and timer share the title's row. */
+.reveal .act-head { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.reveal .act-head h2 { margin: 0; white-space: nowrap; }
+.reveal .act-head .act-bar { margin: 0; flex: none; }
+.reveal .act-head .act-bar .btn { margin-left: 0; }
+/* Story on the left, its math on the right; each column appears on its own click. */
+.reveal .act-map { width: 100%; border-collapse: collapse; font-size: .5em; line-height: 1.3; margin: .3em 0 0; }
+.reveal .act-map td { padding: .28em .5em; vertical-align: top; border-bottom: 1px solid #E4DED8; width: 50%; }
+.reveal .act-map td + td { border-left: 4px solid var(--gold); }
+/* Reachability slide: what each part of the tube means for the AI. */
+.reveal .reach-map { display: grid; grid-template-columns: auto repeat(4, 1fr); gap: .5em; align-items: stretch; margin-top: .6em; font-size: .62em; line-height: 1.3; }
+.reveal .reach-map-h { margin: 0; align-self: center; font-weight: 700; color: var(--brown); max-width: 7em; }
+.reveal .reach-map div { border-left: 4px solid var(--gold); padding: .2em .6em; font-weight: 600; }
+.reveal .reach-map span { display: block; font-weight: 400; color: var(--muted); }
+/* The network in Hagan's abbreviated notation (methods). */
+.reveal svg.hagan { width: 100%; max-width: 1180px; height: auto; display: block; margin: .4em auto 0; }
+.reveal svg.hagan text { font-family: var(--font); }
