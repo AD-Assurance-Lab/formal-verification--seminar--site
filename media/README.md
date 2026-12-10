@@ -85,7 +85,7 @@ single clips are not corrected. Next recording: interpolate the tangent along th
 It was then raised from 20 to 60 fps by motion-compensated interpolation, because 20 fps judders at
 highway speed: `ffmpeg -vf "minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"`
 (CRF 20). Two of every three frames are interpolated, not rendered. Next recording: run
-`drive_clip.py` with `--subticks 12` or more instead.
+`drive_clip.py` with `--subticks 16` (80 fps; the subticks must divide 16) instead.
 
 The car is driven by the repository's own lap driver, `drive_once` from
 `scripts/drive/closed_loop_ledger.py`, called unmodified, from the westbound spawn: warm-up
