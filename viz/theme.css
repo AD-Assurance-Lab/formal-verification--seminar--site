@@ -269,15 +269,15 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal .authors p { margin: 0; }
 /* activity facts: short lines, not a paragraph */
 .reveal .act-facts { font-size: .61em; line-height: 1.35; margin: .3em 0 0 1.1em; padding: 0; }
-.reveal .act-facts li { margin: .5em 0; }
+.reveal .act-facts li { margin: .4em 0; }
 /* activity questions: (a), (b), (c), each answer right under its question */
 .reveal .act-qa { list-style: none; counter-reset: q; margin: .5em 0 0; padding: 0; }
-.reveal .act-qa > li { counter-increment: q; position: relative; font-size: .61em; padding-left: 1.7em; margin: 0 0 1.1em; }
+.reveal .act-qa > li { counter-increment: q; position: relative; font-size: .61em; padding-left: 1.7em; margin: 0 0 .85em; }
 .reveal .act-qa > li::before { content: "(" counter(q, lower-alpha) ")"; position: absolute; left: 0; top: 0; font-weight: 700; line-height: 1.35; }
 .reveal .act-qa .act-q, .reveal .act-qa .act-a { font-size: 1em; margin: 0; }
 .reveal .act-qa .act-a { margin-top: .3em; }
 /* the activity's punch line, revealed last across the bottom of the slide */
-.reveal .act-punch { position: absolute; left: 0; right: 0; bottom: 34px; margin: 0; padding: .35em .6em; font-size: .95em; font-weight: 700;
+.reveal .act-punch { margin: .3em 0 0; padding: .25em .6em; font-size: .85em; font-weight: 700;
   color: #fff; background: var(--brown); border-radius: 8px; text-align: center; }
 .reveal .act-punch em { color: var(--gold); font-style: normal; }
 
