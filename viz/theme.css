@@ -264,6 +264,19 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal .act-two { align-items: start; gap: 1.4em; }
 .reveal .act-pic { width: 100%; height: auto; display: block; margin: 0 0 .3em; border-radius: 8px; }
 
+/* title slide: presenter and student co-authors side by side */
+.reveal .authors { display: flex; gap: 2.4em; margin-top: 2.2em; font-size: .72em; line-height: 1.3; }
+.reveal .authors p { margin: 0; }
+/* activity facts: short lines, not a paragraph */
+.reveal .act-facts { font-size: .61em; line-height: 1.35; margin: .3em 0 0 1.1em; padding: 0; }
+.reveal .act-facts li { margin: .15em 0; }
+/* activity questions: (a), (b), (c), each answer right under its question */
+.reveal .act-qa { list-style: none; counter-reset: q; margin: .5em 0 0; padding: 0; }
+.reveal .act-qa > li { counter-increment: q; position: relative; font-size: .61em; padding-left: 1.7em; margin: 0 0 .8em; }
+.reveal .act-qa > li::before { content: "(" counter(q, lower-alpha) ")"; position: absolute; left: 0; top: 0; font-weight: 700; line-height: 1.35; }
+.reveal .act-qa .act-q, .reveal .act-qa .act-a { font-size: 1em; margin: 0; }
+.reveal .act-qa .act-a { margin-top: .1em; }
+
 /* layout pass, 2026-12: activity text a little larger, aligned ReLU sliders, analogy slide fills its page */
 .reveal .act-q, .reveal .act-a { font-size: .61em; }
 .reveal #relu .w-controls { display: grid; gap: .25em; }
