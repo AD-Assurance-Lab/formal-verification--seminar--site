@@ -39,7 +39,7 @@
     if (!renderer.getContext()) return null;
 
     host.classList.add("reach3d");
-    host.innerHTML = `<div class="reach3d-view" role="img" aria-label="Three-dimensional reachable tube. Time runs left to right. A small gold square of initial states sits at the left; simulated runs leave it and twist apart as time passes; the other two axes are the two states. After the click, a translucent tube appears that encloses every trajectory: the set of all states reachable from the square."></div>
+    host.innerHTML = `<div class="reach3d-view" role="img" aria-label="Three-dimensional reachable tube. Time runs left to right. A small gold square of initial states sits at the left; simulated runs leave it and twist apart as time passes; the other two axes are the two states, the car's lane offset x1 and heading x2. After the click, a translucent tube appears that encloses every trajectory: the set of all states reachable from the square."></div>
       <div class="w-controls reach3d-bar"><button type="button" class="btn" aria-pressed="false">Turn the view</button><span class="muted">or drag it</span></div>
       <p class="sr-only" aria-live="polite"></p>`;
     const view = host.querySelector(".reach3d-view"), btn = host.querySelector("button"), live = host.querySelector("[aria-live]");
@@ -156,9 +156,9 @@
     }
     label("initial set", new THREE.Vector3(X(0) - 0.1, z00[0], z00[1]), "start");
     const tubeLab = label("reachable tube", (() => { const z = stateAt(0.8, [h, h]); return new THREE.Vector3(X(0.78), z[0] + 0.44, z[1]); })(), "gold");
-    label("time", new THREE.Vector3(X(1) + 0.3, y0, zA), "end");
-    label("state 1", new THREE.Vector3(xO, yTop + 0.16, zA), "");
-    label("state 2", new THREE.Vector3(xO + 0.05, y0 - 0.1, zEnd - 0.2), "end");
+    label("t: time", new THREE.Vector3(X(1) + 0.3, y0, zA), "end");
+    label("x₁: lane offset", new THREE.Vector3(xO + 0.06, yTop + 0.05, zA), "end");
+    label("x₂: heading", new THREE.Vector3(xO + 0.05, y0 - 0.1, zEnd - 0.2), "end");
     label("simulated runs", (() => { const z = stateAt(0.3, SAMPLES[3]); return new THREE.Vector3(X(0.3), z[0] - 0.26, z[1]); })(), "brown");
 
     let W = 0, H = 0;

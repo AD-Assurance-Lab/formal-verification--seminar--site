@@ -64,6 +64,14 @@ y 720 to 1349 here. That strip is shrunk to 84x28 (`student_preprocess`, area re
 car 7.5 m behind and 3.0 m above its origin, pitched down 11 deg. Same exposure as the policy
 camera for each condition.
 
+## 2b. Title background
+
+`title_sunset.jpg`, 1920x1080, 70 deg field of view: the same car on the night clip's road
+(Town04 westbound, the mixed-trained trace's pose at step 50), at sunset (sun 3 deg up,
+cloudiness 10, low beams), seen from 9 m behind, 3.2 m to the left and 1.5 m up, so the left
+of the frame stays free for the title. Made by `provenance/render_title.py --variants sunset`;
+every setting is in `provenance/title_render.json`. Not a study condition: decoration only.
+
 ## 3. Closed-loop clips, night, westbound
 
 | file | policy | checkpoint |

@@ -263,6 +263,7 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 /* Eggspress activity slides: cartoon and question on the left, graph and answers on the right */
 .reveal .act-two { align-items: start; gap: 1.4em; }
 .reveal .act-pic { width: 100%; height: auto; display: block; margin: 0 0 .3em; border-radius: 8px; }
+.reveal #activity1 .act-pic { width: 84%; margin-left: auto; margin-right: auto; }
 
 /* title slide: presenter and student co-authors side by side */
 .reveal .authors { display: flex; gap: 2.4em; margin-top: 2.2em; font-size: .72em; line-height: 1.3; }

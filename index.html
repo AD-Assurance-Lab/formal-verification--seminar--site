@@ -27,7 +27,7 @@
 <div class="reveal"><div class="slides">
 
 <!-- ======================================================================= intro -->
-<section id="title" class="dark" data-background-color="#15110F" data-background-image="media/chase_poseA_fog.jpg" data-background-opacity=".55">
+<section id="title" class="dark" data-background-color="#15110F" data-background-image="media/title_sunset.jpg" data-background-position="center 35%" data-background-opacity=".8">
   <div class="scrim"></div>
   <div class="vcw">
   <p class="kicker" id="venue">Seminar</p>
@@ -49,13 +49,14 @@
     <div>
       <img class="act-pic" src="media/eggspress_fog.svg" alt="Cartoon: the Eggspress, a self-driving truck carrying 40,000 eggs, nervously drives into thick fog toward the bakery.">
       <ul class="act-facts">
-        <li>Steering change outside −1 to +1: omelet</li>
-        <li>Tests passed at \( s = 0, \tfrac12, 1 \)</li>
-        <li>Proof: over a stretch of width \( w \), it stays within \( w \) of its middle value</li>
+        <li>\( s \): fog strength, from 0 (clear) to 1 (thickest)</li>
+        <li>Its steering change must stay between −1 and +1, or the eggs break</li>
+        <li>Tested at \( s = 0, \tfrac12, 1 \): all inside</li>
+        <li>Proof rule: on any stretch of \( s \) of width \( w \), the steering change stays within \( w \) of its value at the middle</li>
       </ul>
     </div>
     <div>
-      <svg class="act-fig" viewBox="0 0 600 258" role="img" aria-label="Steering change against fog strength from 0 to 1. The safe band runs up to plus 1. Tests at strengths 0, one half and 1 read 0, 0.8 and 0.9, all inside. A gray reading at one quarter is 0.4.">
+      <svg class="act-fig" viewBox="0 0 600 258" role="img" aria-label="Steering change against fog strength s from 0 to 1. The safe band runs up to plus 1. Tests at strengths 0, one half and 1 read 0, 0.8 and 0.9, all inside. A gray reading at one quarter is 0.4. Later: around the test at one half, the bound reaches 1.3, and the network reads 1.2 at three quarters.">
         <rect x="70" y="83.4" width="500" height="121.6" fill="#FCEFB4"/><line x1="70" x2="570" y1="83.4" y2="83.4" stroke="#C9A400" stroke-width="2"/>
         <line x1="70" x2="570" y1="159.4" y2="159.4" stroke="#B9B0A9" stroke-width="1.5"/>
         <line x1="70" x2="70" y1="15" y2="205" class="w-axis"/><line x1="70" x2="570" y1="205" y2="205" class="w-axis"/>
@@ -66,7 +67,9 @@
           <rect x="70" y="91" width="250" height="76" fill="rgba(46,125,79,.25)" stroke="#2E7D4F" stroke-width="2"/>
           <text class="w-lab-ink" x="195" y="160" text-anchor="middle" style="fill:#2E7D4F">safe</text></g>
         <g class="fragment" data-fragment-index="2">
-          <circle cx="445" cy="68.2" r="9" fill="#B3261E"/><text class="w-lab-ink" x="462" y="52" style="fill:#B3261E">1.2: omelet!</text></g>
+          <rect x="195" y="60.6" width="250" height="76" fill="rgba(179,38,30,.08)" stroke="#B3261E" stroke-width="2" stroke-dasharray="7 5"/>
+          <text class="w-lab-ink" x="203" y="54" style="fill:#B3261E">up to 1.3</text>
+          <circle cx="445" cy="68.2" r="9" fill="#B3261E"/><text class="w-lab-ink" x="462" y="52" style="fill:#B3261E">1.2: eggs break</text></g>
         <g class="fragment" data-fragment-index="3">
           <polyline points="70,159.4 195,129 320,98.6 382.5,83.4" fill="none" stroke="#1F1A17" stroke-width="3"/>
           <polyline points="382.5,83.4 445,68.2 528.3,83.4" fill="none" stroke="#B3261E" stroke-width="5"/>
@@ -76,10 +79,10 @@
         <g class="w-lab" text-anchor="middle" style="fill:#2E7D4F"><text x="88" y="190">test ✓</text><text x="320" y="125">test ✓</text><text x="560" y="120">test ✓</text></g>
       </svg>
       <ol class="act-qa">
-        <li><p class="act-q">Left half: the middle reads 0.4 and \( w = \tfrac12 \). Are the eggs safe?</p>
-          <p class="act-a fragment" data-fragment-index="1">0.4 ± 0.5 = −0.1 to 0.9: proven safe</p></li>
-        <li><p class="act-q">Right half: the middle, \( s = \tfrac34 \), reads 1.2. Safe?</p>
-          <p class="act-a fragment" data-fragment-index="2">1.2 &gt; 1: omelet at \( s = \tfrac34 \)</p></li>
+        <li><p class="act-q">Stretch 0 to ½, so \( w = \tfrac12 \): its middle, \( s = \tfrac14 \), reads 0.4. Eggs safe?</p>
+          <p class="act-a fragment" data-fragment-index="1">0.4 ± 0.5 gives −0.1 to 0.9: proven safe</p></li>
+        <li><p class="act-q">The test at \( s = \tfrac12 \) reads 0.8. How high could it go at \( s = \tfrac34 \)?</p>
+          <p class="act-a fragment" data-fragment-index="2">0.8 + 0.5 = 1.3: not ruled out, and it reads 1.2</p></li>
         <li><p class="act-q">The bakery wants its eggs today. Send the Eggspress?</p>
           <p class="act-a fragment" data-fragment-index="3">No: every test passed, but it fails <em>between</em> them</p></li>
       </ol>
@@ -104,7 +107,8 @@
 
 <section data-part="intro" id="count">
   <div class="vcw" style="align-items:center;text-align:center">
-  <p class="statement" style="font-size:1.1em;max-width:none;color:var(--muted)">Fog that varies along the road:</p>
+  <p class="statement" style="font-size:1.1em;max-width:none;color:var(--muted)">Fog can differ at each of 133 spots on the road</p>
+  <div style="font-size:1.15em;margin:.1em 0 .3em">\[ \underbrace{10 \times 10 \times \cdots \times 10}_{\text{10 fog strengths at each of 133 spots}} \]</div>
   <p class="big-number"><span data-count-to="133">10<sup>133</sup></span></p>
   <p class="statement" style="font-size:1.1em;max-width:none">test drives</p>
   <p class="fragment statement" style="font-size:1.1em;max-width:none;color:var(--proven)">One bound covers them all, in minutes</p>
