@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" font-family="'Source Sans 3', 'Source Sans Pro', 'Liberation Sans', Arial, sans-serif">
+  <title>The Eggspress, a self-driving egg truck, nervously heading into thick fog toward the bakery</title>
+  <defs>
+  <linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".72" stop-color="#F3EBDF"/><stop offset="1" stop-color="#DDD0BE"/></linearGradient>
+  <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D23A"/><stop offset=".5" stop-color="#E2B612"/><stop offset="1" stop-color="#A88300"/></linearGradient>
+  <linearGradient id="cabSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2FAFC"/><stop offset=".55" stop-color="#C3DFEA"/><stop offset="1" stop-color="#8FB7C8"/></linearGradient>
+  <radialGradient id="tire" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#4A423E"/><stop offset=".7" stop-color="#211C1A"/><stop offset="1" stop-color="#0E0C0B"/></radialGradient>
+  <radialGradient id="hub" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F4F1EE"/><stop offset=".6" stop-color="#B9B0A9"/><stop offset="1" stop-color="#7C736D"/></radialGradient>
+  <radialGradient id="egg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#FFFEF9"/><stop offset=".6" stop-color="#F8EBD2"/><stop offset="1" stop-color="#E3CBA2"/></radialGradient>
+  <radialGradient id="yolk" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#FFD866"/><stop offset="1" stop-color="#EE9F0E"/></radialGradient>
+  <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1EEEA"/><stop offset=".5" stop-color="#A59C96"/><stop offset="1" stop-color="#6E6661"/></linearGradient>
+  <linearGradient id="lidar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AA3A8"/><stop offset="1" stop-color="#3B3F42"/></linearGradient>
+  <filter id="blur1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  <filter id="blur2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  <filter id="blur4" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="blur10" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="drop" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#1F1A17" flood-opacity=".28"/></filter>
+
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4BFB9"/><stop offset=".6" stop-color="#DCD8D3"/><stop offset="1" stop-color="#E7E4E0"/></linearGradient>
+  <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78706A"/><stop offset="1" stop-color="#4C4540"/></linearGradient>
+  <linearGradient id="verge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9AE9C"/><stop offset="1" stop-color="#8E957F"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EDEBE8" stop-opacity=".1"/><stop offset=".45" stop-color="#EDEBE8" stop-opacity=".45"/><stop offset="1" stop-color="#F1EFEC" stop-opacity=".92"/></linearGradient>
+  <linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF4C2" stop-opacity=".95"/><stop offset=".5" stop-color="#FFF4C2" stop-opacity=".45"/><stop offset="1" stop-color="#FFF4C2" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#FFF6CC" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6CC" stop-opacity="0"/></radialGradient>
+  <linearGradient id="maskH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".3" stop-color="#555"/><stop offset=".75" stop-color="#fff"/></linearGradient>
+  <mask id="fogMask" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="340">
+    <rect width="520" height="340" fill="url(#maskH)"/>
+    <ellipse cx="458" cy="122" rx="66" ry="40" fill="#000" filter="url(#blur10)"/>
+    <rect x="0" y="0" width="330" height="56" fill="#000" filter="url(#blur4)"/>
+  </mask>
+  <filter id="wisps" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.022" numOctaves="4" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 .97  0 0 0 0 .96  0 0 0 0 .95  3.0 0 0 0 -0.95"/><feGaussianBlur stdDeviation="2"/></filter>
+  <filter id="wisps2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.01 0.035" numOctaves="4" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 .97  0 0 0 0 .96  0 0 0 0 .95  2.2 0 0 0 -0.9"/><feGaussianBlur stdDeviation="1.5"/></filter>
+  </defs>
+  <style>
+    #play:target .drift { animation: drift 4.4s cubic-bezier(.2,.6,.3,1) both; }
+    #play:target .drift2 { animation: drift2 4.4s cubic-bezier(.2,.6,.3,1) both; }
+    #play:target .creep { animation: creep 3.2s cubic-bezier(.25,.7,.3,1) both; }
+    #play:target .beam { animation: beam 3.6s ease-out both; }
+    @keyframes drift { from { transform: translateX(-60px); opacity: .35; } to { transform: none; opacity: 1; } }
+    @keyframes drift2 { from { transform: translateX(70px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes creep { from { transform: translateX(-36px); } to { transform: none; } }
+    @keyframes beam { 0% { opacity: 0; } 30% { opacity: 0; } 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g id="play">
+  <rect width="520" height="340" fill="url(#sky)"/>
+  <g fill="#B4AEA8" opacity="0.55" filter="url(#blur2)"><ellipse cx="-10" cy="159" rx="11" ry="17"/><rect x="-12" y="171" width="4" height="9"/><path d="M9 139 L21 178 L-3 178 Z"/><path d="M35 149 L47 178 L23 178 Z"/><path d="M55 142 L69 178 L40 178 Z"/><ellipse cx="76" cy="156" rx="15" ry="20"/><rect x="74" y="170" width="4" height="10"/><ellipse cx="101" cy="152" rx="10" ry="24"/><rect x="99" y="168" width="4" height="12"/><path d="M123 147 L134 178 L113 178 Z"/><ellipse cx="154" cy="161" rx="13" ry="16"/><rect x="152" y="172" width="4" height="8"/><path d="M178 139 L188 178 L168 178 Z"/><path d="M200 136 L212 178 L187 178 Z"/><ellipse cx="227" cy="158" rx="11" ry="19"/><rect x="225" y="171" width="4" height="9"/><ellipse cx="256" cy="160" rx="13" ry="16"/><rect x="254" y="171" width="4" height="9"/><ellipse cx="288" cy="155" rx="11" ry="21"/><rect x="286" y="169" width="4" height="11"/><path d="M308 142 L322 178 L294 178 Z"/><ellipse cx="334" cy="162" rx="14" ry="14"/><rect x="332" y="172" width="4" height="8"/><ellipse cx="361" cy="153" rx="11" ry="23"/><rect x="359" y="169" width="4" height="11"/><ellipse cx="389" cy="156" rx="12" ry="20"/><rect x="387" y="170" width="4" height="10"/><path d="M422 141 L435 178 L408 178 Z"/><ellipse cx="451" cy="155" rx="16" ry="20"/><rect x="449" y="170" width="4" height="10"/><path d="M473 142 L487 178 L460 178 Z"/><path d="M499 147 L509 178 L489 178 Z"/><path d="M529 147 L540 178 L518 178 Z"/></g>
+  <rect width="520" height="215" fill="#E2DFDB" opacity=".35"/>
+  <g fill="#9F988F" opacity="0.7" filter="url(#blur1)"><ellipse cx="8" cy="176" rx="15" ry="19"/><rect x="6" y="189" width="4" height="9"/><path d="M48 141 L67 196 L30 196 Z"/><ellipse cx="79" cy="172" rx="19" ry="22"/><rect x="77" y="187" width="4" height="11"/><path d="M104 157 L118 196 L91 196 Z"/><path d="M137 146 L151 196 L123 196 Z"/><ellipse cx="168" cy="172" rx="16" ry="22"/><rect x="166" y="187" width="4" height="11"/><ellipse cx="204" cy="170" rx="17" ry="24"/><rect x="202" y="186" width="4" height="12"/><ellipse cx="227" cy="164" rx="18" ry="29"/><rect x="225" y="185" width="4" height="13"/><path d="M266 151 L281 196 L251 196 Z"/><path d="M301 159 L314 196 L289 196 Z"/><path d="M327 152 L339 196 L314 196 Z"/><path d="M352 158 L367 196 L338 196 Z"/><path d="M392 146 L405 196 L379 196 Z"/><ellipse cx="422" cy="172" rx="13" ry="22"/><rect x="420" y="187" width="4" height="11"/><path d="M464 149 L480 196 L449 196 Z"/><ellipse cx="489" cy="172" rx="14" ry="22"/><rect x="487" y="187" width="4" height="11"/><ellipse cx="514" cy="176" rx="19" ry="18"/><rect x="512" y="189" width="4" height="9"/><ellipse cx="540" cy="169" rx="12" ry="24"/><rect x="538" y="186" width="4" height="12"/></g>
+  <rect y="214" width="520" height="48" fill="url(#verge)"/>
+  <g opacity=".75"><rect x="14" y="228" width="4" height="34" rx="1" fill="#857D76"/><rect x="78" y="228" width="4" height="34" rx="1" fill="#857D76"/><rect x="142" y="228" width="4" height="34" rx="1" fill="#857D76"/><rect x="206" y="228" width="4" height="34" rx="1" fill="#857D76"/><rect x="270" y="228" width="4" height="34" rx="1" fill="#857D76"/><rect x="334" y="228" width="4" height="34" rx="1" fill="#857D76"/><rect x="398" y="228" width="4" height="34" rx="1" fill="#857D76"/><rect x="462" y="228" width="4" height="34" rx="1" fill="#857D76"/><rect x="0" y="236" width="520" height="3" fill="#857D76"/><rect x="0" y="248" width="520" height="3" fill="#857D76"/></g>
+  <rect width="520" height="262" fill="url(#veil)"/>
+  <!-- the bakery sign, veiled but readable -->
+  <g filter="url(#drop)">
+    <rect x="455" y="146" width="6" height="116" fill="#4E4743"/>
+    <rect x="404" y="98" width="108" height="52" rx="6" fill="#2E7D4F" stroke="#fff" stroke-width="2.5"/>
+    <path d="M410 120 q0 -8 9.5 -8 q9.5 0 9.5 8 l0 6 l-19 0 Z" fill="#E7B36A" stroke="#7A4A1E" stroke-width="1.5"/>
+    <path d="M414 116 l2.5 3.5 M419 114 l2.5 3.5 M424 116 l2 3" stroke="#7A4A1E" stroke-width="1.2"/>
+    <text x="471" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" textLength="68" lengthAdjust="spacingAndGlyphs">BAKERY</text>
+    <text x="458" y="142" text-anchor="middle" font-size="13" fill="#fff" textLength="44" lengthAdjust="spacingAndGlyphs">3 mi →</text>
+  </g>
+  <rect x="398" y="92" width="122" height="172" fill="#EEECE9" opacity=".28"/>
+  <!-- road -->
+  <rect y="258" width="520" height="82" fill="url(#road)"/>
+  <rect y="258" width="520" height="5" fill="#3E3834"/><rect y="265" width="520" height="3" fill="#D9D3CC" opacity=".8"/>
+  <g fill="#F2E6A6" opacity=".9"><rect x="-20" y="297" width="46" height="6" rx="3"/><rect x="68" y="297" width="46" height="6" rx="3"/><rect x="156" y="297" width="46" height="6" rx="3"/><rect x="244" y="297" width="46" height="6" rx="3"/><rect x="332" y="297" width="46" height="6" rx="3"/><rect x="420" y="297" width="46" height="6" rx="3"/><rect x="508" y="297" width="46" height="6" rx="3"/></g>
+  <!-- the truck, creeping forward -->
+  <g class="creep">
+    <ellipse cx="186" cy="286" rx="160" ry="8" fill="#1F1A17" opacity=".45" filter="url(#blur4)"/>
+    <g transform="translate(6 70) scale(.8)">
+    <rect x="40" y="228" width="364" height="16" rx="5" fill="#3A3330"/>
+    <clipPath id="boxclip"><rect x="36" y="108" width="256" height="128" rx="12"/></clipPath>
+    <rect x="36" y="108" width="256" height="128" rx="12" fill="url(#box)"/>
+    <g clip-path="url(#boxclip)"><rect x="30" y="218" width="270" height="20" fill="#C9A400"/><rect x="30" y="218" width="270" height="3" fill="#8F7400" opacity=".5"/><rect x="30" y="108" width="270" height="9" fill="#fff" opacity=".8"/></g>
+    <rect x="36" y="108" width="256" height="128" rx="12" fill="none" stroke="#532E1F" stroke-width="3.5"/>
+    <text x="228" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#532E1F" textLength="104" lengthAdjust="spacingAndGlyphs">↑ THIS SIDE UP ↑</text>
+    <path d="M78 136 C98.28 136 104 165.92 104 177.48 C104 194.48 92.3 204 78 204 C63.7 204 52 194.48 52 177.48 C52 165.92 57.72 136 78 136 Z" fill="url(#egg)" stroke="#532E1F" stroke-width="3"/>
+    <ellipse cx="68" cy="152" rx="6" ry="10" fill="#fff" opacity=".9"/>
+    <ellipse cx="70" cy="168" rx="5.5" ry="6.5" fill="#fff" stroke="#1F1A17" stroke-width="1.8"/><ellipse cx="88" cy="168" rx="5.5" ry="6.5" fill="#fff" stroke="#1F1A17" stroke-width="1.8"/><circle cx="72.5" cy="166" r="2.8" fill="#1F1A17"/><circle cx="90.5" cy="166" r="2.8" fill="#1F1A17"/><path d="M63 158 q6 -6 12 -3 M95 158 q-6 -6 -12 -3" fill="none" stroke="#1F1A17" stroke-width="2.2" stroke-linecap="round"/><path d="M68 186 q3.5 -3.5 7 0 t7 0 t7 0" fill="none" stroke="#1F1A17" stroke-width="2.4" stroke-linecap="round"/><circle cx="62" cy="180" r="4" fill="#F4A9A0" opacity=".6"/><circle cx="96" cy="180" r="4" fill="#F4A9A0" opacity=".6"/><path d="M104 150 q-5 8 0 11 q5 -3 0 -11 Z" fill="#8FD0EE" stroke="#3F86AD" stroke-width="1.2"/>
+    <text x="202" y="158" text-anchor="middle" font-size="27" font-weight="800" fill="#E6D9C4" textLength="172" lengthAdjust="spacingAndGlyphs">EGGSPRESS</text>
+    <text x="200" y="156" text-anchor="middle" font-size="27" font-weight="800" fill="#532E1F" textLength="172" lengthAdjust="spacingAndGlyphs">EGGSPRESS</text>
+    <text x="200" y="180" text-anchor="middle" font-size="14" fill="#532E1F" textLength="164" lengthAdjust="spacingAndGlyphs">40,000 eggs · VERY fragile</text>
+    <rect x="136" y="190" width="128" height="19" rx="9.5" fill="#532E1F"/><text x="200" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FCEFB4" textLength="108" lengthAdjust="spacingAndGlyphs">NO DRIVER INSIDE</text>
+    <path d="M292 236 L292 146 Q292 136 302 136 L350 136 Q360 136 367 144 L402 186 Q408 193 408 202 L408 236 Z" fill="url(#cab)"/><path d="M292 236 L292 146 Q292 136 302 136 L350 136 Q360 136 367 144 L402 186 Q408 193 408 202 L408 236 Z" fill="url(#cabSide)"/>
+    <path d="M300 196 L300 230 L352 230 L352 196" fill="none" stroke="#9A7B00" stroke-width="2"/><rect x="336" y="202" width="11" height="4" rx="2" fill="#7A6200"/>
+    <path d="M292 236 L292 146 Q292 136 302 136 L350 136 Q360 136 367 144 L402 186 Q408 193 408 202 L408 236 Z" fill="none" stroke="#532E1F" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M304 148 L348 148 L384 188 L304 188 Z" fill="url(#glass)" stroke="#532E1F" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M352 150 L362 150 L380 172 L372 172 Z" fill="#fff" opacity=".55"/>
+    <ellipse cx="322" cy="170" rx="10" ry="12" fill="#fff" stroke="#1F1A17" stroke-width="2"/><ellipse cx="348" cy="170" rx="10" ry="12" fill="#fff" stroke="#1F1A17" stroke-width="2"/><circle cx="327" cy="172" r="5" fill="#1F1A17"/><circle cx="353" cy="172" r="5" fill="#1F1A17"/><circle cx="329" cy="170" r="1.6" fill="#fff"/><circle cx="355" cy="170" r="1.6" fill="#fff"/><path d="M311 158 Q318 151 330 153 M340 153 Q352 151 359 158" fill="none" stroke="#1F1A17" stroke-width="3" stroke-linecap="round"/>
+    <rect x="312" y="126" width="34" height="10" rx="3" fill="#2A2421"/><ellipse cx="329" cy="123" rx="13" ry="6.5" fill="url(#lidar)" stroke="#1F1A17" stroke-width="1.8"/><ellipse cx="325" cy="121" rx="5" ry="2" fill="#fff" opacity=".5"/><circle cx="341" cy="124" r="1.8" fill="#E5483B"/>
+    <rect x="402" y="222" width="14" height="15" rx="4" fill="url(#chrome)" stroke="#1F1A17" stroke-width="1.5"/>
+    <ellipse cx="404" cy="206" rx="5" ry="8" fill="#FFF7CF" stroke="#532E1F" stroke-width="2"/>
+    <path d="M376 132 q-6 10 0 13 q6 -3 0 -13 Z M392 146 q-4.5 7.5 0 10 q4.5 -2.5 0 -10 Z" fill="#8FD0EE" stroke="#3F86AD" stroke-width="1.3"/>
+    <path d="M74 238 A32 32 0 0 1 138 238 Z" fill="#2A2421"/><circle cx="106" cy="244" r="26" fill="url(#tire)"/><circle cx="106" cy="244" r="22" fill="none" stroke="#3A3330" stroke-width="2" stroke-dasharray="3 4"/><circle cx="106" cy="244" r="13.0" fill="url(#hub)" stroke="#5E5651" stroke-width="1.5"/><circle cx="106.0" cy="236.5" r="1.8" fill="#5E5651"/><circle cx="113.1" cy="241.7" r="1.8" fill="#5E5651"/><circle cx="110.4" cy="250.1" r="1.8" fill="#5E5651"/><circle cx="101.6" cy="250.1" r="1.8" fill="#5E5651"/><circle cx="98.9" cy="241.7" r="1.8" fill="#5E5651"/><circle cx="106" cy="244" r="3" fill="#5E5651"/>
+    <path d="M318 238 A32 32 0 0 1 382 238 Z" fill="#2A2421"/><circle cx="350" cy="244" r="26" fill="url(#tire)"/><circle cx="350" cy="244" r="22" fill="none" stroke="#3A3330" stroke-width="2" stroke-dasharray="3 4"/><circle cx="350" cy="244" r="13.0" fill="url(#hub)" stroke="#5E5651" stroke-width="1.5"/><circle cx="350.0" cy="236.5" r="1.8" fill="#5E5651"/><circle cx="357.1" cy="241.7" r="1.8" fill="#5E5651"/><circle cx="354.4" cy="250.1" r="1.8" fill="#5E5651"/><circle cx="345.6" cy="250.1" r="1.8" fill="#5E5651"/><circle cx="342.9" cy="241.7" r="1.8" fill="#5E5651"/><circle cx="350" cy="244" r="3" fill="#5E5651"/>
+    <g stroke="#532E1F" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"><path d="M418 140 q7 5 5 12"/><path d="M428 130 q10 7 7 19"/><path d="M26 136 q-7 7 -2 16"/><path d="M16 128 q-10 10 -3 25"/></g>
+    </g>
+    <g class="beam">
+      <circle cx="330" cy="235" r="22" fill="url(#glow)"/>
+      <path d="M332 229 L520 178 L520 286 L332 241 Z" fill="url(#beamG)" filter="url(#blur2)"/>
+    </g>
+  </g>
+  <!-- fog: soft banks, then wisps, both densest ahead of the truck -->
+  <g class="drift2" filter="url(#blur10)" fill="#F3F1EE">
+    <ellipse cx="490" cy="232" rx="110" ry="44" opacity=".85"/><ellipse cx="420" cy="300" rx="150" ry="26" opacity=".75"/>
+    <ellipse cx="140" cy="300" rx="190" ry="18" opacity=".5"/><ellipse cx="330" cy="168" rx="120" ry="20" opacity=".45"/>
+    <ellipse cx="380" cy="250" rx="46" ry="30" opacity=".55"/>
+  </g>
+  <g mask="url(#fogMask)">
+    <g class="drift"><rect x="-80" y="0" width="680" height="340" filter="url(#wisps)"/></g>
+    <g class="drift2"><rect x="-80" y="150" width="680" height="190" filter="url(#wisps2)" opacity=".8"/></g>
+  </g>
+  <rect x="10" y="12" width="288" height="34" rx="8" fill="#FBFAF8" opacity=".78"/>
+  <text x="20" y="36" font-size="22" font-weight="700" fill="#532E1F" textLength="268" lengthAdjust="spacingAndGlyphs">Today: thick fog rolling in…</text>
+  </g>
+</svg>

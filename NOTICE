@@ -1,0 +1,20 @@
+Reachability for the AI in the Loop (seminar slides)
+Copyright 2026 Zachary D. Asher, AD Assurance Lab, Western Michigan University
+(https://github.com/AD-Assurance-Lab).
+
+Slides, notes and other documents are licensed under Creative Commons Attribution 4.0
+International. See LICENSE-CC-BY-4.0.
+
+Code (viz/, tools/, kit/course.js, kit/course.css) is licensed under the Apache License,
+Version 2.0. See LICENSE.
+
+The deck kit (kit/) comes from the ME 4650/5950 Vehicle Dynamics course repository.
+
+Frames in data/paper-frames/ are from the arXiv source of Ghalan, Rodgers, Asher (2026),
+rendered in the CARLA simulator (MIT license).
+
+Bundled third-party files (see kit/README.md)
+- Temml 0.10.29 (MIT): kit/vendor/temml*, Temml.woff2
+- Latin Modern Math (GUST Font License): kit/vendor/latinmodern-math.otf
+- Source Sans 3 (SIL Open Font License 1.1): kit/fonts/
+- three.js 0.160.0 and OrbitControls (MIT): kit/vendor/three/

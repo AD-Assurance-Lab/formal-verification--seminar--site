@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROWN Branch and Bound 3D</title>
+<link rel="stylesheet" href="../kit/course.css">
+<style>
+  html, body { height: 100%; margin: 0; background: #fff; }
+  body { display: flex; flex-direction: column; font-size: 28px; padding: 14px 18px; box-sizing: border-box; }
+  h1 { font-size: 1.05em; margin: 0 0 .2em; border: 0; }
+  #bnb { flex: 1; min-height: 0; }
+</style>
+<script src="../kit/vendor/three/three.classic.js"></script>
+<script src="../kit/vendor/three/OrbitControls.classic.js"></script>
+<script src="crown.js"></script>
+<script src="bnb3d.js"></script>
+<script src="../data/crown_2d.js"></script>
+</head>
+<body>
+<h1>CROWN branch and bound over two disturbance strengths</h1>
+<div id="bnb"></div>
+<script>
+  // Works opened by double-click: the data comes from data/crown_2d.js, not fetch().
+  const params = new URLSearchParams(location.search);
+  const data = params.has("toy") ? null : (window.CROWN_DATA || {}).crown_2d || null;
+  window.bnb3d = Bnb3d.mountBnb3d(document.getElementById("bnb"), { data });
+  const n = parseInt(params.get("split") || "0", 10);   // ?split=3 opens already split three times
+  for (let i = 0; i < n; i++) window.bnb3d.split();
+</script>
+</body>
+</html>

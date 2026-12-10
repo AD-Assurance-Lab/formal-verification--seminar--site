@@ -1,0 +1,72 @@
+{
+ "frames": {
+  "poseA": {
+   "direction": "eastbound",
+   "pose": 115,
+   "frame_index": 920,
+   "files": [
+    [
+     "poseA_clear",
+     "clear",
+     0.0019607976371166513
+    ],
+    [
+     "poseA_fog",
+     "fog",
+     0.0019607952996796296
+    ],
+    [
+     "poseA_night",
+     "night",
+     0.0019607962346544494
+    ],
+    [
+     "poseA_low_sun",
+     "shadows",
+     0.0019607916182162732
+    ]
+   ],
+   "blend_vs_verifier_input": 5.960464477539063e-08,
+   "blend_range": [
+    0.13079902529716492,
+    0.5155637264251709
+   ]
+  },
+  "poseB": {
+   "direction": "westbound",
+   "pose": 141,
+   "frame_index": 1128,
+   "files": [
+    [
+     "poseB_clear",
+     "clear",
+     0.001960798104604089
+    ],
+    [
+     "poseB_fog",
+     "fog",
+     0.001960780982877691
+    ],
+    [
+     "poseB_night",
+     "night",
+     0.001960785102610496
+    ],
+    [
+     "poseB_low_sun",
+     "shadows",
+     0.0019607929622425524
+    ]
+   ],
+   "blend_vs_verifier_input": 5.960464477539063e-08,
+   "blend_range": [
+    0.024959150701761246,
+    0.6088627576828003
+   ]
+  }
+ },
+ "projection_linearity": {
+  "float_path_max_abs": 1.7881393432617188e-07,
+  "uint8_path_max_abs": 0.004082530736923218
+ }
+}

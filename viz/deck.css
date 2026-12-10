@@ -1,0 +1,73 @@
+/* deck.css: styles for the seminar's own figures, on top of kit/course.css.
+   Copyright 2026 AD Assurance Lab. Licensed under the Apache License, Version 2.0. */
+
+:root { --proven: #2E7D4F; --broken: #B3261E; --undecided: #8A817C; }
+
+.lede { font-size: 1.15em; }
+.big-number { font-size: 2.4em; font-weight: 700; color: var(--brown); line-height: 1; }
+.pill { display: inline-block; padding: .05em .55em; border-radius: 1em; font-size: .8em; font-weight: 600; color: #fff; }
+.pill.proven { background: var(--proven); }
+.pill.broken { background: var(--broken); }
+.pill.undecided { background: var(--undecided); }
+.small { font-size: .78em; }
+.center { text-align: center; }
+.tight li { margin: .15em 0; }
+.cite { font-size: .62em; color: var(--muted); }
+.side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: center; }
+.analogy td:first-child { font-weight: 600; color: var(--brown); white-space: nowrap; }
+.analogy { font-size: .8em; }
+
+/* widget controls */
+.w-controls { display: flex; flex-wrap: wrap; gap: .4em 1.4em; align-items: center; font-size: .7em; margin-top: .2em; }
+.w-slider { display: inline-flex; gap: .4em; align-items: center; }
+.w-slider input[type=range] { width: 11em; }
+.w-slider output { min-width: 2.6em; font-variant-numeric: tabular-nums; }
+.w-eq { font-size: .72em; margin: .3em 0 0; font-variant-numeric: tabular-nums; }
+.w-math { font: italic 30px "Latin Modern Math", "Times New Roman", serif; fill: var(--ink); }
+.w-sym { font: 40px "Latin Modern Math", "Times New Roman", serif; fill: var(--ink); }
+.w-small { font: 20px var(--font); fill: var(--muted); }
+.w-readout { font: 24px var(--font); fill: var(--brown); font-variant-numeric: tabular-nums; white-space: pre; }
+.w-box { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
+.w-wire { stroke: var(--ink); stroke-width: 2.5; }
+.w-axis { stroke: var(--muted); stroke-width: 1.5; }
+.w-curve { fill: none; stroke: var(--brown); stroke-width: 4; }
+.w-dot { fill: var(--gold); stroke: var(--brown); stroke-width: 3; }
+.w-range { fill: #F5F2EF; }
+.w-tri { fill: rgba(241, 197, 0, .35); stroke: none; }
+.w-upper { stroke: var(--broken); stroke-width: 3; stroke-dasharray: 10 6; }
+.w-lower { stroke: var(--proven); stroke-width: 3; stroke-dasharray: 3 5; }
+.w-neuron svg { width: 100%; height: auto; }
+.w-relu svg { width: 100%; max-width: 560px; height: auto; }
+.w-stack { position: relative; width: 100%; max-width: 870px; margin: 0 auto; aspect-ratio: 3 / 1; background: #000; border-radius: 4px; overflow: hidden; }
+.w-stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; image-rendering: auto; }
+.w-stack.pixels img { image-rendering: pixelated; }
+
+/* branch and bound */
+.bnb1d svg { width: 100%; height: auto; display: block; }
+.bnb1d-bar { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; font-size: .62em; margin-top: .2em; }
+.bnb1d-stats { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: .4em; }
+.bnb1d-note { font-size: .5em; margin: .2em 0 0; }
+.bnb1d-lab { font: 20px var(--font); fill: var(--muted); }
+.bnb1d-tick { font: 18px var(--font); fill: var(--muted); }
+.bnb1d-piece { cursor: pointer; outline: none; }
+.bnb1d-piece:focus-visible polygon { stroke-width: 5; }
+
+/* network diagram */
+.net svg { width: 100%; height: auto; }
+.net text { font: 20px var(--font); fill: var(--ink); }
+.net .dim { fill: var(--muted); font-size: 17px; }
+.net .blk { stroke: var(--ink); stroke-width: 1.5; }
+
+/* 3D slide */
+.bnb3d-host { width: 100%; height: 455px; position: relative; }
+
+/* venue line on the title slide */
+.venue { color: var(--muted); }
+
+body.read .w-controls { font-size: .9rem; }
+body.read .bnb1d-bar { font-size: .9rem; }
+body.read .bnb3d-host { height: 420px; }
+@media (prefers-reduced-motion: reduce) { .w-stack img { transition: none; } }
+
+.legend { display: flex; flex-wrap: wrap; gap: .3em .9em; font-size: .55em; margin-top: .2em; }
+.pill.unsafe { background: #7A1610; }
