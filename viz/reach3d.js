@@ -39,7 +39,7 @@
     if (!renderer.getContext()) return null;
 
     host.classList.add("reach3d");
-    host.innerHTML = `<div class="reach3d-view" role="img" aria-label="Three-dimensional reachable tube. Time runs left to right. A small gold square of initial states sits at the left; sampled trajectories leave it and twist apart as time passes. After the click, a translucent tube appears that encloses every trajectory: the set of all states reachable from the square."></div>
+    host.innerHTML = `<div class="reach3d-view" role="img" aria-label="Three-dimensional reachable tube. Time runs left to right. A small gold square of initial states sits at the left; simulated runs leave it and twist apart as time passes; the other two axes are the two states. After the click, a translucent tube appears that encloses every trajectory: the set of all states reachable from the square."></div>
       <div class="w-controls reach3d-bar"><button type="button" class="btn" aria-pressed="false">Turn the view</button><span class="muted">or drag it</span></div>
       <p class="sr-only" aria-live="polite"></p>`;
     const view = host.querySelector(".reach3d-view"), btn = host.querySelector("button"), live = host.querySelector("[aria-live]");
@@ -140,6 +140,12 @@
     scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(X(0), y0, zA), new THREE.Vector3(X(1) + 0.15, y0, zA)]), axMat));
     const cone = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.11, 16), new THREE.MeshBasicMaterial({ color: COL.muted }));
     cone.rotation.z = -Math.PI / 2; cone.position.set(X(1) + 0.2, y0, zA); scene.add(cone);
+    // ----- the two state axes, so the threads read as states changing over time
+    const xO = X(0) - 0.12, yTop = 0.85, zEnd = -0.85;
+    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(xO, y0, zA), new THREE.Vector3(xO, yTop, zA)]), axMat));
+    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(xO, y0, zA), new THREE.Vector3(xO, y0, zEnd)]), axMat));
+    const coneY = cone.clone(); coneY.rotation.set(0, 0, 0); coneY.position.set(xO, yTop + 0.05, zA); scene.add(coneY);
+    const coneZ = cone.clone(); coneZ.rotation.set(-Math.PI / 2, 0, 0); coneZ.position.set(xO, y0, zEnd - 0.05); scene.add(coneZ);
 
     // ----- HTML labels pinned to 3D points
     const labels = [];
@@ -148,10 +154,12 @@
       s.className = "reach3d-lab " + (cls || ""); s.textContent = text; s.setAttribute("aria-hidden", "true");
       view.appendChild(s); labels.push({ s, at }); return s;
     }
-    label("initial set", new THREE.Vector3(X(0) - 0.05, z00[0] - 0.3, z00[1]), "below");
+    label("initial set", new THREE.Vector3(X(0) - 0.1, z00[0], z00[1]), "start");
     const tubeLab = label("reachable tube", (() => { const z = stateAt(0.8, [h, h]); return new THREE.Vector3(X(0.78), z[0] + 0.44, z[1]); })(), "gold");
     label("time", new THREE.Vector3(X(1) + 0.3, y0, zA), "end");
-    label("sampled runs", (() => { const z = stateAt(0.3, SAMPLES[3]); return new THREE.Vector3(X(0.3), z[0] - 0.26, z[1]); })(), "brown");
+    label("state 1", new THREE.Vector3(xO, yTop + 0.16, zA), "");
+    label("state 2", new THREE.Vector3(xO + 0.05, y0 - 0.1, zEnd - 0.2), "end");
+    label("simulated runs", (() => { const z = stateAt(0.3, SAMPLES[3]); return new THREE.Vector3(X(0.3), z[0] - 0.26, z[1]); })(), "brown");
 
     let W = 0, H = 0;
     function size() {

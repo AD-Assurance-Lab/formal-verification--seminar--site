@@ -74,7 +74,7 @@ camera for each condition.
 
 Each 20.0 s, 400 frames at 20 fps, real time, H.264 (yuv420p, CRF 24, CRF 23 for the side by
 side, with light `hqdn3d` denoising of render grain), no audio. 1920x1080, 9.7 MB and 9.4 MB; side by side
-1920x540, 5.5 MB. Posters are the frame at 5.0 s (`*_poster.jpg`).
+1920x540, 5.7 MB, 60 fps. Posters are the frame at 5.0 s (`*_poster.jpg`).
 
 The side by side has the chase camera's yaw steps removed: `drive_clip.py` aims the camera along the
 route tangent at the nearest route point, so on curves its heading changed in steps and the whole
@@ -82,6 +82,10 @@ picture jumped sideways every few frames (up to about 8 px). `provenance/smooth_
 (defaults: fov 85, sigma 6 frames, zoom 1.03) measures that yaw from the far scenery, smooths it and
 rotates each half back, which is exact for a camera rotation; the car's motion is unchanged. The
 single clips are not corrected. Next recording: interpolate the tangent along the route in `place()`.
+It was then raised from 20 to 60 fps by motion-compensated interpolation, because 20 fps judders at
+highway speed: `ffmpeg -vf "minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"`
+(CRF 20). Two of every three frames are interpolated, not rendered. Next recording: run
+`drive_clip.py` with `--subticks 12` or more instead.
 
 The car is driven by the repository's own lap driver, `drive_once` from
 `scripts/drive/closed_loop_ledger.py`, called unmodified, from the westbound spawn: warm-up
