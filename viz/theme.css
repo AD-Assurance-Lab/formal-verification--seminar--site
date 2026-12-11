@@ -577,3 +577,44 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal #tolerance .dyn-room { margin-top: -.2em; }
 .reveal #tolerance .dyn-steps svg { max-height: 96px; }
 .reveal #tolerance .dyn-steps > div { font-size: .54em; }
+
+/* our study (results intro): three picture cards, then the 12 cases and the two verdicts */
+.reveal #results-intro .ri-cards { display: grid; grid-template-columns: 1.3fr 1.3fr 1fr; gap: .7em; margin-top: .2em; }
+.reveal #results-intro .ri-cards figure { margin: 0; position: relative; border: 2px solid var(--gold); border-radius: 8px; background: #FFFDF5; padding: .25em; }
+.reveal #results-intro .ri-cards img { display: block; width: 100%; height: 190px; object-fit: cover; border-radius: 5px; }
+.reveal #results-intro .ri-cards img.ri-map { position: absolute; right: .5em; top: .5em; width: 38%; height: auto; background: rgba(255,255,255,.92); border-radius: 4px; padding: 2px; }
+.reveal #results-intro .ri-cards figcaption { font-size: .5em; line-height: 1.3; padding: .3em .2em .1em; }
+.reveal #results-intro .ri-cards figcaption b { color: var(--brown); }
+.reveal #results-intro .ri-cases { margin-top: .5em; font-size: 1em; }
+.reveal #results-intro .ri-two { margin-top: .5em; }
+.reveal #results-intro .ri-two > div { font-size: .62em; padding: .3em .8em; }
+.reveal #results-intro .ri-cite, .reveal .res-cite { position: absolute; right: 0; bottom: -.3em; margin: 0; font-size: .3em; color: var(--muted); }
+
+/* click-in callouts over the paper's figures */
+.reveal .co-wrap { position: relative; width: 88%; margin: .2em auto 0; }
+.reveal .co-wrap .paper-fig { width: 100%; margin: 0; }
+.reveal .co-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.reveal .co-box { fill: #B3261E; }
+.reveal .co-good .co-box { fill: #2E7D4F; }
+.reveal .co-neutral .co-box { fill: #532E1F; }
+.reveal .co-t { font: 700 30px var(--font); fill: #fff; }
+.reveal .co-ar { stroke: #B3261E; stroke-width: 5; }
+.reveal .co-good .co-ar { stroke: #2E7D4F; }
+.reveal .co-neutral .co-ar { stroke: #532E1F; }
+.reveal .co-wrap { width: max-content; max-width: 100%; }
+.reveal .co-wrap .paper-fig { width: auto; height: 520px; max-height: none; max-width: 100%; }
+.reveal .co-wrap { width: auto; max-width: none; }
+.reveal svg.co-fig { display: block; width: 100%; height: auto; max-height: 540px; margin: 0 auto; overflow: visible; }
+.reveal #bound-results .paper-legend { width: 44%; margin: 0 auto .3em; }
+.reveal #bound-results .br-take { margin-top: .8em; text-align: center; font-size: .7em; font-weight: 700; color: #fff; background: var(--brown); border-radius: 8px; padding: .3em .6em; }
+.reveal #results .matrix { margin-top: .4em; }
+
+/* summary in two columns; conclusion: one statement across the slide */
+.reveal #summary .sum-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; margin-top: .4em; }
+.reveal #summary .sum-col { border: 2px solid var(--gold); border-radius: 8px; background: #FFFDF5; padding: .4em .9em; font-size: .7em; line-height: 1.35; }
+.reveal #summary .sum-col p { margin: .45em 0; }
+.reveal #summary .sum-col b { color: var(--brown); }
+.reveal #summary .sum-k { font-size: 1.2em; font-weight: 800; color: var(--brown); margin-top: .1em !important; }
+.reveal #takeaways .concl { max-width: none; width: 100%; }
+.reveal #takeaways .concl-big { font-size: 1.45em; font-weight: 800; line-height: 1.2; color: #fff; margin: 0 0 1em; max-width: none; }
+.reveal #summary .sum-col { font-size: .8em; }
