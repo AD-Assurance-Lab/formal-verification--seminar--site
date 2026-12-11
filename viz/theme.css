@@ -826,3 +826,4 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal #activity1 .act-problem b { color: var(--brown); }
 .reveal #activity1 .act-problem.visible:not(.current-fragment) { }
 .reveal #activity1 .act-problem { font-size: .74em; padding: .6em 1em; }
+.reveal #activity1 .act-problem { font-size: .82em; line-height: 1.45; }
