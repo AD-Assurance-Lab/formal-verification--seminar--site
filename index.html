@@ -569,7 +569,9 @@ const TALKS = {
 };
 const Q = new URLSearchParams(location.search), TALK = TALKS[Q.get("talk")];
 // Slides a talk leaves out (skip: [section ids]) stay in the deck for later talks; add ?show=all to see them.
-if (TALK && Q.get("show") !== "all") (TALK.skip || []).forEach(id => document.getElementById(id)?.remove());
+// Without a ?talk= (for example from the QR code) the deck hides the same slides; a talk can list its own.
+const SKIP_DEFAULT = ["activity2"];
+if (Q.get("show") !== "all") ((TALK && TALK.skip) || SKIP_DEFAULT).forEach(id => document.getElementById(id)?.remove());
 document.getElementById("venue").textContent = TALK ? TALK.venue : "Seminar";
 
 // Group-activity timers: each button runs its own countdown (data-min minutes); screen readers hear the start and the end only.
