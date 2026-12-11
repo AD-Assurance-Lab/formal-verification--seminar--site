@@ -315,10 +315,6 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal .act-head h2 { margin: 0; white-space: nowrap; }
 .reveal .act-head .act-bar { margin: 0; flex: none; }
 .reveal .act-head .act-bar .btn { margin-left: 0; }
-/* Story on the left, its math on the right; each column appears on its own click. */
-.reveal .act-map { width: 100%; border-collapse: collapse; font-size: .5em; line-height: 1.3; margin: .3em 0 0; }
-.reveal .act-map td { padding: .28em .5em; vertical-align: top; border-bottom: 1px solid #E4DED8; width: 50%; }
-.reveal .act-map td + td { border-left: 4px solid var(--gold); }
 /* Reachability slide: what each part of the tube means for the AI. */
 .reveal .reach-map { display: grid; grid-template-columns: auto repeat(4, 1fr); gap: .5em; align-items: stretch; margin-top: .6em; font-size: .62em; line-height: 1.3; }
 .reveal .reach-map-h { margin: 0; align-self: center; font-weight: 700; color: var(--brown); max-width: 7em; }
@@ -327,3 +323,20 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 /* The network in Hagan's abbreviated notation (methods). */
 .reveal svg.hagan { width: 100%; max-width: 1180px; height: auto; display: block; margin: .4em auto 0; }
 .reveal svg.hagan text { font-family: var(--font); }
+
+/* warm-up, staged: cartoon then graph on the left; story-to-math map then questions on the right */
+.reveal .act1-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 1.2em; align-items: start; margin-top: .5em; }
+.reveal .act-stack { display: grid; }
+.reveal .act-stack > * { grid-area: 1 / 1; }
+.reveal #activity1 .act-pic { width: 100%; margin: 0; }
+.reveal .act-map { display: grid; grid-template-columns: 9.5em 1.3em 1fr; gap: .75em .3em; font-size: .6em; line-height: 1.3; align-content: start; }
+.reveal .act-map > div:nth-child(3n+1) { font-weight: 700; color: var(--brown); }
+.reveal .act-arrow { color: var(--gold); font-weight: 700; text-align: center; }
+html.print-pdf .reveal #activity1 .act-pic, html.print-pdf .reveal #activity1 .act-map { display: none; }
+.reveal #activity1 .act-map { font-size: .7em; gap: 1em .3em; grid-template-columns: 9em 1.3em 1fr; margin-top: .3em; }
+.reveal #activity1 .act-qa > li { font-size: .68em; margin-bottom: 1em; }
+.reveal #activity1 .act-punch { margin-top: .9em; }
+.reveal #activity1 .act1-grid { grid-template-columns: 1.15fr 1fr; margin-top: .7em; }
+.reveal #activity1 .act-map { gap: 1.5em .3em; }
+.reveal #activity1 .act-qa > li { margin-bottom: 1.4em; }
+.reveal #activity1 .act-punch { position: absolute; left: 0; right: 0; bottom: .3em; margin: 0; }

@@ -34,7 +34,7 @@
   <h1>Can We Prove a<br>Self-Driving AI Is Safe?</h1>
   <div class="rule"></div>
   <div class="authors">
-    <p><strong>Zachary D. Asher, PhD</strong><br>Associate Professor, Mechanical and Aerospace Engineering<br>Associate Professor of Computer Science, by courtesy<br><span class="muted">Director, Automated Driving Assurance Lab</span></p>
+    <p><strong>Zachary D. Asher, PhD</strong><br>Associate Professor, Mechanical and Aerospace Engineering,<br>Computer Science by courtesy<br><span class="muted">Director, Automated Driving Assurance Lab<br>Founder, Outlier Resilience LLC</span></p>
     <p><strong>Menuka Ghalan</strong> · <strong>Charles Rodgers</strong><br>Graduate Research Assistants<br><span class="muted">Department of Computer Science</span></p>
   </div>
   <img class="title-logo" src="media/wmu-logo-white.png" alt="Western Michigan University">
@@ -47,58 +47,58 @@
     <p class="act-bar"><span class="tag">Group activity · 3 or 4 per group</span>
       <button class="btn timer-btn" type="button" data-min="5">Start the 5-minute timer</button> <span class="timer"></span><span class="sr-only timer-live" aria-live="polite"></span></p>
   </div>
-  <div class="two act-two">
-    <div>
-      <img class="act-pic" src="media/eggspress_fog.svg" alt="Cartoon: the Eggspress, a self-driving truck carrying 40,000 eggs, nervously drives into thick fog toward the bakery.">
-      <table class="act-map">
-        <tr><td class="fragment" data-fragment-index="1">An AI algorithm steers the truck, and fog is rolling in</td>
-            <td class="fragment" data-fragment-index="2">\( s \): fog strength, 0 (clear) to 1 (thickest)</td></tr>
-        <tr><td class="fragment" data-fragment-index="1">A sharp swerve breaks the 40,000 eggs</td>
-            <td class="fragment" data-fragment-index="2">Steering change must stay between −1 and +1</td></tr>
-        <tr><td class="fragment" data-fragment-index="1">It passed test cases in clear, medium and thick fog</td>
-            <td class="fragment" data-fragment-index="2">Tested at \( s = 0, \tfrac12, 1 \): all inside</td></tr>
-        <tr><td class="fragment" data-fragment-index="1">Its engineer proved: a little more fog changes the steering only a little</td>
-            <td class="fragment" data-fragment-index="2">On a stretch of \( s \) of width \( w \), the steering change stays within \( w \) of its value at the middle</td></tr>
-      </table>
-    </div>
-    <div class="fragment" data-fragment-index="3">
-      <svg class="act-fig" viewBox="0 0 600 258" role="img" aria-label="Steering change against fog strength s from 0 to 1. The safe band runs up to plus 1. Test cases at strengths 0, one half and 1 give 0, 0.8 and 0.9, all inside. A gray point at one quarter is 0.4. First answer: a box of width w equals one half over the stretch 0 to one half, from 0.4 minus one half to 0.4 plus one half, inside the safe band. Second answer: a dashed box of width one half around the test case at one half reaches 1.3, above plus 1; the AI gives 1.2 at three quarters.">
-        <rect x="70" y="83.4" width="500" height="121.6" fill="#FCEFB4"/><line x1="70" x2="570" y1="83.4" y2="83.4" stroke="#C9A400" stroke-width="2"/>
-        <line x1="70" x2="570" y1="159.4" y2="159.4" stroke="#B9B0A9" stroke-width="1.5"/>
-        <line x1="70" x2="70" y1="15" y2="205" class="w-axis"/><line x1="70" x2="570" y1="205" y2="205" class="w-axis"/>
-        <g class="w-lab" text-anchor="end"><text x="62" y="89">+1</text><text x="62" y="165">0</text></g>
-        <g class="w-lab" text-anchor="middle"><text x="70" y="227">0</text><text x="195" y="227">¼</text><text x="320" y="227">½</text><text x="445" y="227">¾</text><text x="570" y="227">1</text><text x="320" y="248">fog strength s</text></g>
-        <text class="w-lab" x="18" y="110" transform="rotate(-90 18 110)" text-anchor="middle">steering change</text>
-        <g class="fragment" data-fragment-index="4">
-          <rect x="70" y="91" width="250" height="76" fill="rgba(46,125,79,.25)" stroke="#2E7D4F" stroke-width="2"/>
-          <path d="M70,186 v-6 M70,183 H320 M320,186 v-6" stroke="#2E7D4F" stroke-width="2" fill="none"/>
-          <text class="w-lab-ink" x="195" y="201" text-anchor="middle" style="fill:#2E7D4F">w = ½</text>
-          <text class="w-lab-ink" x="250" y="150" text-anchor="middle" style="fill:#2E7D4F">0.4 ± ½</text></g>
-        <g class="fragment" data-fragment-index="5">
-          <rect x="195" y="60.6" width="250" height="76" fill="rgba(179,38,30,.08)" stroke="#B3261E" stroke-width="2" stroke-dasharray="7 5"/>
-          <path d="M195,30 v6 M195,33 H445 M445,30 v6" stroke="#B3261E" stroke-width="2" fill="none"/>
-          <text class="w-lab-ink" x="320" y="24" text-anchor="middle" style="fill:#B3261E">w = ½, middle at ½: 0.8 ± ½</text>
-          <circle cx="445" cy="68.2" r="9" fill="#B3261E"/><text class="w-lab-ink" x="462" y="60" style="fill:#B3261E">1.2</text></g>
+  <div class="act1-grid">
+    <div class="act-stack">
+      <img class="act-pic fragment fade-out" data-fragment-index="3" src="media/eggspress_fog.svg" alt="Cartoon: the Eggspress, a self-driving truck carrying 40,000 eggs, nervously drives into thick fog toward the bakery.">
+      <svg class="act-fig fragment" data-fragment-index="3" viewBox="0 0 580 400" role="img" aria-label="Steering delta, from minus 1 to plus 1, against fog strength s from 0 to 1. The road is a band of height w, from minus one half to plus one half. Tests at s equal 0, one half and 1 give 0, 0.3 and 0.35, all on the road. A green cone of slope 2 from the test at 0 stays on the road up to s equal one quarter. A red dashed cone from the test at one half reaches 0.8 at three quarters, off the road; the AI gives 0.6 there.">
+        <rect x="80" y="115" width="440" height="150" fill="#FCEFB4"/>
+        <line x1="80" x2="520" y1="115" y2="115" stroke="#C9A400" stroke-width="2"/><line x1="80" x2="520" y1="265" y2="265" stroke="#C9A400" stroke-width="2"/>
+        <line x1="80" x2="520" y1="190" y2="190" stroke="#B9B0A9" stroke-width="1.5"/>
+        <text class="w-lab" x="88" y="136" style="fill:#8A6D00">on the road</text>
+        <path d="M528,115 h8 M536,115 V265 M528,265 h8" stroke="#8A6D00" stroke-width="2" fill="none"/>
+        <text class="w-lab-ink" x="546" y="198" style="fill:#8A6D00;font-style:italic">w</text>
+        <line x1="80" x2="80" y1="35" y2="340" class="w-axis"/><line x1="80" x2="520" y1="340" y2="340" class="w-axis"/>
+        <g class="w-lab" text-anchor="end"><text x="72" y="46">1</text><text x="72" y="121">½</text><text x="72" y="196">0</text><text x="72" y="271">−½</text><text x="72" y="346">−1</text></g>
+        <g class="w-lab" text-anchor="middle"><text x="80" y="364">0</text><text x="190" y="364">¼</text><text x="300" y="364">½</text><text x="410" y="364">¾</text><text x="520" y="364">1</text><text x="300" y="392">fog strength s</text></g>
+        <text class="w-lab" x="24" y="190" transform="rotate(-90 24 190)" text-anchor="middle">steering δ</text>
         <g class="fragment" data-fragment-index="6">
-          <polyline points="70,159.4 195,129 320,98.6 382.5,83.4" fill="none" stroke="#1F1A17" stroke-width="3"/>
-          <polyline points="382.5,83.4 445,68.2 528.3,83.4" fill="none" stroke="#B3261E" stroke-width="5"/>
-          <polyline points="528.3,83.4 570,91" fill="none" stroke="#1F1A17" stroke-width="3"/>
-          <text class="w-lab-ink" x="560" y="140" text-anchor="end" style="fill:#1F1A17">the AI</text></g>
-        <circle cx="195" cy="129" r="7" fill="#8A817C"/><text class="w-lab" x="180" y="122" text-anchor="end">0.4</text>
-        <g fill="#2E7D4F"><circle cx="70" cy="159.4" r="8"/><circle cx="320" cy="98.6" r="8"/><circle cx="570" cy="91" r="8"/></g>
-        <g class="w-lab" style="fill:#2E7D4F"><text x="80" y="152">test</text><text x="328" y="118">test</text><text x="562" y="116" text-anchor="end">test</text></g>
+          <polygon points="80,190 190,115 190,265" fill="rgba(46,125,79,.25)" stroke="#2E7D4F" stroke-width="2"/>
+          <text class="w-lab-ink" x="150" y="296" text-anchor="middle" style="fill:#2E7D4F">0 ± 2 × ¼</text></g>
+        <g class="fragment" data-fragment-index="7">
+          <polygon points="300,145 410,70 410,220" fill="rgba(179,38,30,.08)" stroke="#B3261E" stroke-width="2" stroke-dasharray="7 5"/>
+          <text class="w-lab-ink" x="418" y="68" style="fill:#B3261E">0.8</text>
+          <polyline points="80,190 300,145 373.3,115" fill="none" stroke="#1F1A17" stroke-width="3"/>
+          <polyline points="373.3,115 410,100 454,115" fill="none" stroke="#B3261E" stroke-width="5"/>
+          <polyline points="454,115 520,137.5" fill="none" stroke="#1F1A17" stroke-width="3"/>
+          <circle cx="410" cy="100" r="8" fill="#B3261E"/><text class="w-lab-ink" x="424" y="104" style="fill:#B3261E">0.6</text>
+          <text class="w-lab-ink" x="474" y="86" style="fill:#1F1A17">the AI</text></g>
+        <g class="fragment" data-fragment-index="4">
+          <g fill="#2E7D4F"><circle cx="80" cy="190" r="8"/><circle cx="300" cy="145" r="8"/><circle cx="520" cy="137.5" r="8"/></g>
+          <g class="w-lab" style="fill:#2E7D4F"><text x="92" y="214">test: 0</text><text x="292" y="174" text-anchor="end">test: 0.3</text><text x="514" y="164" text-anchor="end">test: 0.35</text></g></g>
       </svg>
-      <ol class="act-qa">
-        <li><p class="act-q">Stretch 0 to ½, so \( w = \tfrac12 \). At its middle, \( s = \tfrac14 \), the steering change is 0.4. Are the eggs safe on the whole stretch?</p>
-          <p class="act-a fragment" data-fragment-index="4">Within ½ of 0.4: −0.1 to 0.9, inside −1 to +1: proven safe</p></li>
-        <li><p class="act-q">The test case at \( s = \tfrac12 \) gave 0.8. Take it as the middle of the stretch ¼ to ¾. How high could the steering change get at \( s = \tfrac34 \)?</p>
-          <p class="act-a fragment" data-fragment-index="5">Up to 0.8 + ½ = 1.3: the test cases can't rule out broken eggs. The AI gives 1.2 there</p></li>
-        <li><p class="act-q">The bakery wants its eggs today. Send the Eggspress?</p>
-          <p class="act-a fragment" data-fragment-index="6">No: every test case passed, but the AI fails <em>between</em> them</p></li>
+    </div>
+    <div class="act-stack">
+      <div class="act-map fragment fade-out" data-fragment-index="4">
+        <div class="fragment" data-fragment-index="1">AI algorithm steers the truck</div><div class="act-arrow fragment" data-fragment-index="2" aria-hidden="true">→</div>
+        <div class="fragment" data-fragment-index="2">Turns an input into an output: fog in, steering \( \delta \) out</div>
+        <div class="fragment" data-fragment-index="1">Various levels of fog</div><div class="act-arrow fragment" data-fragment-index="2" aria-hidden="true">→</div>
+        <div class="fragment" data-fragment-index="2">Fog strength \( s \), from 0 (clear) to 1 (thickest)</div>
+        <div class="fragment" data-fragment-index="1">Vehicle must steer to stay on the road</div><div class="act-arrow fragment" data-fragment-index="2" aria-hidden="true">→</div>
+        <div class="fragment" data-fragment-index="2">Steering \( \delta \) runs from −1 to 1; the road has width \( w = 1 \), so \( \delta \) must stay between \( -\tfrac{w}{2} \) and \( +\tfrac{w}{2} \)</div>
+        <div class="fragment" data-fragment-index="1">Completed scenario-based validation</div><div class="act-arrow fragment" data-fragment-index="2" aria-hidden="true">→</div>
+        <div class="fragment" data-fragment-index="2">Sampling-based: at \( s = 0, \tfrac12, 1 \), \( \delta \) stays on the road (no \( w \) violation)</div>
+      </div>
+      <ol class="act-qa fragment" data-fragment-index="4">
+        <li><p class="act-q">All three tests stay on the road. Do we know \( \delta \) at \( s = \tfrac34 \)?</p>
+          <p class="act-a fragment" data-fragment-index="5">No: the tests only see \( s = 0, \tfrac12, 1 \)</p></li>
+        <li><p class="act-q">The engineer proves: \( \delta \) changes by at most 2 × the change in \( s \). Start from the test at \( s = 0 \). Is the truck on the road for every \( s \) from 0 to ¼?</p>
+          <p class="act-a fragment" data-fragment-index="6">Yes: \( |\delta| \le 0 + 2 \times \tfrac14 = \tfrac12 = \tfrac{w}{2} \), proven for the whole stretch</p></li>
+        <li><p class="act-q">Start from the test at \( s = \tfrac12 \), which gave 0.3. How big could \( \delta \) get at \( s = \tfrac34 \)? Send the Eggspress?</p>
+          <p class="act-a fragment" data-fragment-index="7">Up to \( 0.3 + 2 \times \tfrac14 = 0.8 > \tfrac12 \): not ruled out. The AI gives 0.6 there and leaves the road. Don't send!</p></li>
       </ol>
     </div>
   </div>
-  <p class="fragment act-punch" data-fragment-index="7">An AI can pass every test case and still fail <em>between</em> them</p>
+  <p class="fragment act-punch" data-fragment-index="8">Sampling-based validation is not a guarantee: the AI can fail <em>between</em> samples</p>
 </section>
 
 
