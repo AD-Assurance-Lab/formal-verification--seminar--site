@@ -495,3 +495,17 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal .reach-map div i { display: block; font-style: normal; font-size: 1.5em; line-height: 1.2; }
 .reveal .reach-map span { font-weight: 800; color: var(--brown); font-size: 1.05em; }
 .reveal #network h2 { font-size: 1.36em; white-space: nowrap; }
+
+/* network slide, round 2: picture flow, then the technical diagram in the same place, equation and a table below */
+.reveal #network .net-stage { position: relative; height: 262px; }
+.reveal #network .net-stage svg.net-flow { width: 100%; height: 262px; display: block; }
+.reveal #network .net-stage svg.hagan { position: absolute; left: 0; right: 0; top: 0; margin: 0 auto; width: auto; height: 262px; }
+.reveal #network .net-rows { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1em; margin-top: .3em; align-items: start; }
+.reveal #network .net-eq { font-size: .8em; }
+.reveal #network .net-relu { display: grid; grid-template-columns: 150px 1fr; gap: .6em; align-items: center; font-size: .55em; margin-top: .2em; }
+.reveal #network .net-relu svg { width: 150px; height: auto; }
+.reveal #network .net-relu p { margin: 0; }
+.reveal #network .net-table { border-collapse: collapse; font-size: .48em; line-height: 1.25; width: 100%; }
+.reveal #network .net-table td { border-bottom: 1px solid #E4DED8; padding: .22em .5em; vertical-align: top; }
+.reveal #network .net-table td:first-child { white-space: nowrap; color: var(--brown); font-weight: 700; width: 1%; }
+.reveal #network .net-cite { position: absolute; right: 0; bottom: -.4em; margin: 0; font-size: .3em; color: var(--muted); }
