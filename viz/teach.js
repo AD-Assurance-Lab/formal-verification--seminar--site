@@ -204,14 +204,14 @@
       const cell = document.createElement("div");
       cell.className = "w-sep-cell";
       grid.appendChild(cell);
-      const svg = el("svg", { viewBox: "0 0 240 170", role: "img" }, cell);
+      const svg = el("svg", { viewBox: "0 0 200 205", role: "img" }, cell);
       const input = slider(cell, `${host.id}-s${k}`, `s<sub>${k + 1}</sub>`, 0, 1, 0.01, 0, `fog strength at image ${k + 1}`);
       return { svg, input };
     });
     const mcell = document.createElement("div");
     mcell.className = "w-sep-cell";
     grid.appendChild(mcell);
-    const meter = el("svg", { viewBox: "0 0 240 170", role: "img" }, mcell);
+    const meter = el("svg", { viewBox: "0 0 170 205", role: "img" }, mcell);
     const mlab = para(mcell, "w-sep-mlab");
     const ctl = document.createElement("div");
     ctl.className = "w-controls";
@@ -222,7 +222,7 @@
     const cap = para(host, "w-eq w-cap");
     const live = liveLine(host);
     let stop = () => {};
-    const X = s => 22 + s * 206, Y = v => 10 + (hi - v) / (hi - lo) * 140;
+    const X = s => 40 + s * 152, Y = v => 10 + (hi - v) / (hi - lo) * 140;
     function render(S) {
       cells.forEach(({ svg, input }, k) => {
         input.value = S[k];
@@ -233,18 +233,22 @@
         el("polyline", { points: K[k].map(([s, v]) => `${X(s)},${Y(v)}`).join(" "), class: "w-curve thin" }, svg);
         el("line", { x1: X(S[k]), x2: X(S[k]), y1: Y(0), y2: Y(val(k, S[k])), stroke: COL.brown, "stroke-width": 2, "stroke-dasharray": "4 4" }, svg);
         el("circle", { cx: X(S[k]), cy: Y(val(k, S[k])), r: 8, class: "w-dot" }, svg);
-        el("text", { x: X(0) + 8, y: Y(lo) - 8, class: "w-lab" }, svg, `image ${k + 1}`);
-        el("text", { x: X(1) - 8, y: Y(lo) - 8, "text-anchor": "end", class: "w-lab-ink" }, svg, fmt(val(k, S[k]), 1));
-        el("title", {}, svg, `Place ${k + 1}: strength ${fmt(S[k])}, steering change ${fmt(val(k, S[k]))} times the tolerance.`);
+        el("text", { x: X(1) - 6, y: Y(lo) - 8, "text-anchor": "end", class: "w-lab-ink" }, svg, fmt(val(k, S[k]), 1));
+        el("text", { x: X(0), y: Y(lo) + 20, "text-anchor": "middle", class: "w-lab" }, svg, "0");
+        el("text", { x: X(1), y: Y(lo) + 20, "text-anchor": "middle", class: "w-lab" }, svg, "1");
+        el("text", { x: (X(0) + X(1)) / 2, y: Y(lo) + 44, "text-anchor": "middle", class: "w-lab-ink" }, svg, `image ${k + 1}: fog s${k + 1}`);
+        el("text", { x: 30, y: Y(0) + 6, "text-anchor": "end", class: "w-lab" }, svg, "0");
+        el("text", { x: 12, y: (Y(hi) + Y(lo)) / 2, "text-anchor": "middle", class: "w-lab-ink", transform: `rotate(-90 12 ${(Y(hi) + Y(lo)) / 2})` }, svg, "steering Δ");
+        el("title", {}, svg, `Image ${k + 1}: strength ${fmt(S[k])}, steering change ${fmt(val(k, S[k]))} times the tolerance.`);
       });
       const a = avg(S), ok = Math.abs(a) <= 1;
       meter.innerHTML = "";
-      el("rect", { x: 70, y: Y(1), width: 120, height: Y(-1) - Y(1), fill: COL.goldLight }, meter);
-      [1, -1].forEach(t => el("line", { x1: 70, x2: 190, y1: Y(t), y2: Y(t), stroke: COL.goldDark, "stroke-width": 2 }, meter));
-      el("text", { x: 62, y: Y(1) + 6, "text-anchor": "end", class: "w-lab" }, meter, "+tol");
-      el("text", { x: 62, y: Y(-1) + 6, "text-anchor": "end", class: "w-lab" }, meter, "−tol");
-      el("line", { x1: 70, x2: 190, y1: Y(0), y2: Y(0), class: "w-axis" }, meter);
-      el("rect", { x: 100, y: Math.min(Y(0), Y(a)), width: 60, height: Math.max(2, Math.abs(Y(a) - Y(0))), fill: ok ? COL.proven : COL.broken }, meter);
+      el("rect", { x: 66, y: Y(1), width: 96, height: Y(-1) - Y(1), fill: COL.goldLight }, meter);
+      [1, -1].forEach(t => el("line", { x1: 66, x2: 162, y1: Y(t), y2: Y(t), stroke: COL.goldDark, "stroke-width": 2 }, meter));
+      el("text", { x: 60, y: Y(1) + 6, "text-anchor": "end", class: "w-lab" }, meter, "+0.84°");
+      el("text", { x: 60, y: Y(-1) + 6, "text-anchor": "end", class: "w-lab" }, meter, "−0.84°");
+      el("line", { x1: 66, x2: 162, y1: Y(0), y2: Y(0), class: "w-axis" }, meter);
+      el("rect", { x: 94, y: Math.min(Y(0), Y(a)), width: 40, height: Math.max(2, Math.abs(Y(a) - Y(0))), fill: ok ? COL.proven : COL.broken }, meter);
       el("title", {}, meter, `Average over the images: ${fmt(a)} times the tolerance, ${ok ? "inside" : "outside"}.`);
       mlab.innerHTML = `average <b class="${ok ? "ok" : "over"}">${fmt(a)} × tol</b>`;
       return a;
