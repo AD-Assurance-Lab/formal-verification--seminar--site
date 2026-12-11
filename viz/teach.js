@@ -80,13 +80,17 @@
     button(ctl, "Walk back", play);
     const ilo = slider(ctl, host.id + "-lo", "set: s from", 0, 0.9, 0.05, opts.lo);
     const ihi = slider(ctl, host.id + "-hi", "to", 0.1, 1, 0.05, opts.hi, "set: s to");
-    const cap = para(host, "w-eq w-cap");
+    const cap = para(host, "w-eq w-cap sr-only");
+    const chips = document.createElement("div");
+    chips.className = "w-chips";
+    chips.setAttribute("aria-hidden", "true");
+    host.appendChild(chips);
     const live = liveLine(host);
     let stage = PRINT ? 4 : opts.stage, stop = () => {}, timer = 0;
 
     // layout: input s, three ReLU panels, output Δ on the left; Δ over s on the right
     const PAN = { x: 235, w: 210, h: 98, ys: [8, 123, 238] }, IN = { x: 52, y: 172 }, OUT = { x: 575, y: 172 };
-    const PL = { x0: 690, x1: 1180, y0: 14, y1: 300, lo: -1.0, hi: 1.7 };
+    const PL = { x0: 690, x1: 1180, y0: 14, y1: 300, lo: -1.9, hi: 2.1 };
     const PX = s => PL.x0 + s * (PL.x1 - PL.x0), PY = v => PL.y0 + (PL.hi - v) / (PL.hi - PL.lo) * (PL.y1 - PL.y0);
 
     function ranges(lo, hi) { return W.map((w, j) => { const a = w * lo + B[j], b = w * hi + B[j]; return [Math.min(a, b), Math.max(a, b)]; }); }
@@ -136,8 +140,12 @@
       el("text", { x: PL.x0 - 12, y: PY(0) + 6, "text-anchor": "end", class: "w-lab" }, g, "0");
       el("text", { x: PL.x0 + 10, y: PL.y0 + 18, class: "w-lab" }, g, "Δ(s)");
       const K = Math.min(stage, 3);
-      const part = s => D0 + W.slice(0, K).reduce((t, w, j) => t + Cw[j] * Math.max(0, w * s + B[j]), 0);
+      // ReLUs not yet accounted for count as their whole range [max(0, l), max(0, u)]: a flat band.
       let aU = 0, dU = D0, aL = 0, dL = D0;
+      for (let j = K; j < 3; j++) {
+        const c = Cw[j], hiV = Math.max(0, R[j][1]), loV = Math.max(0, R[j][0]);
+        dU += c >= 0 ? c * hiV : c * loV; dL += c >= 0 ? c * loV : c * hiV;
+      }
       for (let j = 0; j < K; j++) {
         const Rx = Crown.relax(R[j][0], R[j][1]), c = Cw[j];
         const upA = Rx.su * W[j], upD = Rx.su * B[j] + Rx.tu, loA = Rx.sl * W[j], loD = Rx.sl * B[j];
@@ -146,24 +154,27 @@
       }
       const pts = (fn, a, b) => { const o = []; for (let i = 0; i <= 160; i++) { const s = a + (b - a) * i / 160; o.push(`${PX(s)},${PY(fn(s))}`); } return o.join(" "); };
       el("polyline", { points: pts(f, 0, 1), class: "w-truth faint" }, g);
-      if (K > 0) el("polyline", { points: pts(part, lo, hi), class: "w-truth" }, g);
-      if (K > 0) {
+      el("polyline", { points: pts(f, lo, hi), class: "w-truth" }, g);
+      {
         const U = s => aU * s + dU, L = s => aL * s + dL;
-        el("polygon", { points: `${PX(lo)},${PY(U(lo))} ${PX(hi)},${PY(U(hi))} ${PX(hi)},${PY(L(hi))} ${PX(lo)},${PY(L(lo))}`, fill: "rgba(138,129,124,.2)" }, g);
-        el("line", { x1: PX(lo), y1: PY(U(lo)), x2: PX(hi), y2: PY(U(hi)), class: "w-upper" }, g);
-        el("line", { x1: PX(lo), y1: PY(L(lo)), x2: PX(hi), y2: PY(L(hi)), class: "w-lower" }, g);
+        const cp = el("clipPath", { id: host.id + "-clip" }, g);
+        el("rect", { x: PL.x0, y: PL.y0, width: PL.x1 - PL.x0, height: PL.y1 - PL.y0 }, cp);
+        const pg = el("g", { "clip-path": `url(#${host.id}-clip)` }, g);
+        el("polygon", { points: `${PX(lo)},${PY(U(lo))} ${PX(hi)},${PY(U(hi))} ${PX(hi)},${PY(L(hi))} ${PX(lo)},${PY(L(lo))}`, fill: "rgba(138,129,124,.2)" }, pg);
+        el("line", { x1: PX(lo), y1: PY(U(lo)), x2: PX(hi), y2: PY(U(hi)), class: "w-upper" }, pg);
+        el("line", { x1: PX(lo), y1: PY(L(lo)), x2: PX(hi), y2: PY(L(hi)), class: "w-lower" }, pg);
         const m = (lo + hi) / 2;
-        el("text", { x: PX(m), y: Math.max(PL.y0 + 16, PY(U(m)) - 12), "text-anchor": "middle", class: "w-lab", style: `fill:${COL.broken}` }, g, "upper line");
-        el("text", { x: PX(m), y: Math.min(PL.y1 - 30, PY(L(m)) + 26), "text-anchor": "middle", class: "w-lab", style: `fill:${COL.proven}` }, g, "lower line");
+        el("text", { x: PX(m), y: Math.max(PL.y0 + 44, PY(U(m)) - 12), "text-anchor": "middle", class: "w-lab", style: `fill:${COL.broken}` }, g, "upper line");
+        el("text", { x: PX(m), y: Math.min(PL.y1 - 44, PY(L(m)) + 26), "text-anchor": "middle", class: "w-lab", style: `fill:${COL.proven}` }, g, "lower line");
       }
       // words
       let msg;
-      const ln = (a, d) => `${fmt(a)}s ${d < 0 ? "−" : "+"} ${fmt(Math.abs(d))}`;
-      if (K === 0) msg = "Press Walk back to add the ReLUs' lines one at a time.";
-      else {
-        const ub = Math.max(aU * lo + dU, aU * hi + dU), lb = Math.min(aL * lo + dL, aL * hi + dL);
-        msg = `${K === 1 ? "ReLU 1" : "ReLUs 1 to " + K}: upper line ${ln(aU, dU)}, lower line ${ln(aL, dL)}. Bound over the set: ${fmt(lb)} to ${fmt(ub)}.`;
-      }
+      const ln = (a, d) => Math.abs(a) < 5e-3 ? fmt(d) : Math.abs(d) < 5e-3 ? `${fmt(a)}s` : `${fmt(a)}s ${d < 0 ? "−" : "+"} ${fmt(Math.abs(d))}`;
+      const ub = Math.max(aU * lo + dU, aU * hi + dU), lb = Math.min(aL * lo + dL, aL * hi + dL);
+      msg = `${K} of 3 ReLUs replaced by their lines. Upper line ${ln(aU, dU)}, lower line ${ln(aL, dL)}. Bound over the set: ${fmt(lb)} to ${fmt(ub)}.`;
+      chips.innerHTML = `<span class="wc-k"><b>${K} of 3</b> ReLUs replaced by their lines</span>` +
+        `<span class="wc-up">Upper line<b>Δ ≤ ${ln(aU, dU)}</b></span><span class="wc-lo">Lower line<b>Δ ≥ ${ln(aL, dL)}</b></span>` +
+        `<span class="wc-bd">Bound over the set<b>${fmt(lb)} to ${fmt(ub)}</b></span>`;
       cap.textContent = msg;
       title.textContent = `A toy network, s to three ReLUs to Δ, over the set s from ${fmt(lo)} to ${fmt(hi)}. ${msg}`;
       return msg;

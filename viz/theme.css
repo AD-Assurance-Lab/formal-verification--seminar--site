@@ -792,3 +792,19 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal #results .matrix .slot .cell { gap: .65em; }
 .reveal #results .matrix .slot .cell { gap: 1em; padding: .55em .7em; } .reveal #results h2 { font-size: 1.5em; white-space: nowrap; }
 .reveal #results .matrix .slot { min-height: 108px; } .reveal #results .matrix { margin-top: 1em; }
+.reveal #between-results .bt-box { fill: #FFFDF5; stroke: #B3261E; stroke-width: 3; }
+.reveal #between-results .bt-lab { font: 800 30px var(--font); fill: var(--brown); }
+.reveal #between-results .bt-ok { font: 600 27px var(--font); fill: #2E7D4F; white-space: pre; }
+.reveal #between-results .bt-bad { font: 700 27px var(--font); fill: #B3261E; white-space: pre; }
+.reveal #between-results svg.bt-fig { max-height: 470px; }
+/* walk back: the numbers as four chips */
+.reveal .w-walk .w-chips { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: .5em; margin-top: .4em; font-size: .5em; }
+.reveal .w-walk .w-chips > span { border-radius: 8px; padding: .3em .6em; display: flex; flex-direction: column; gap: .1em; background: #FFFDF5; border: 2px solid; }
+.reveal .w-walk .w-chips b { font-size: 1.35em; }
+.reveal .w-walk .wc-k { border-color: var(--gold); justify-content: center; }
+.reveal .w-walk .wc-up { border-color: var(--broken); color: var(--broken); }
+.reveal .w-walk .wc-lo { border-color: var(--proven); color: var(--proven); }
+.reveal .w-walk .wc-bd { border-color: var(--brown); background: var(--brown); color: var(--gold); }
+.reveal .w-walk .wc-bd b { color: #fff; }
+.reveal #results .matrix .slot .cell b { font-weight: 800; }
+.reveal .w-walk .w-chips > span.wc-bd { background: var(--brown); border-color: var(--brown); color: var(--gold); }

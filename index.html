@@ -401,7 +401,6 @@
       <div class="cr-line cr-bd"><b>Bound for \( n \) in \( [l, u] \)</b><p id="relu-bd"></p></div>
     </div>
   </div>
-  <p class="act-punch cr-take">Narrower set → narrower \( [l, u] \) → tighter lines</p>
   <p class="res-cite">Zhang et al., NeurIPS 2018 (CROWN).</p>
 </section>
 
@@ -516,7 +515,7 @@
 
 <section data-part="results" id="between-results">
   <h2>The failures were between the test cases</h2>
-  <div class="co-wrap bt-wrap"><svg class="co-fig bt-fig" viewBox="0 0 1970 560" role="img" aria-label="City road: for each of six test cases, the steering bias at the full condition (circle), the worst single strength (square, with its strength s star) and the worst per-image fog (triangle). For the clear-trained model in fog and low sun the circle is inside the band but the square is outside; for the mixed-trained model in fog and night the triangle is outside."><defs><marker id="co-head2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/></marker></defs><image href="media/paper/witness_town06.png" width="1167" height="556"/><g class="fragment" data-fragment-index="1"><line x1="1190" y1="56" x2="622" y2="62" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="10" width="780" height="100" rx="10" class="co-box"/><text x="1210" y="48" class="co-t">Clear-trained, fog</text><text x="1210" y="92" class="co-t2" data-bt="fog"></text></g><g class="fragment" data-fragment-index="2"><line x1="1190" y1="186" x2="488" y2="184" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="140" width="780" height="100" rx="10" class="co-box"/><text x="1210" y="178" class="co-t">Clear-trained, low sun</text><text x="1210" y="222" class="co-t2" data-bt="lowsun"></text></g><g class="fragment" data-fragment-index="3"><line x1="1190" y1="300" x2="972" y2="252" class="co-ar" marker-end="url(#co-head2)"/><line x1="1190" y1="340" x2="592" y2="300" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="270" width="780" height="100" rx="10" class="co-box"/><text x="1210" y="308" class="co-t">Mixed-trained, fog and night</text><text x="1210" y="352" class="co-t2" data-bt="mixed"></text></g></svg></div>
+  <div class="co-wrap bt-wrap"><svg class="co-fig bt-fig" viewBox="0 0 1975 560" role="img" aria-label="City road: for each of six test cases, the steering bias at the full condition (circle), the worst single strength (square, with its strength s star) and the worst per-image fog (triangle). For the clear-trained model in fog and low sun the circle is inside the band but the square is outside; for the mixed-trained model in fog and night the triangle is outside."><defs><marker id="co-head2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/></marker></defs><image href="media/paper/witness_town06.png" width="1167" height="556"/><g class="fragment" data-fragment-index="1"><line x1="1190" y1="66" x2="619" y2="64" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="4" width="780" height="125" rx="12" class="bt-box"/><text x="1214" y="40" class="bt-lab">Clear-trained, fog</text><text x="1214" y="78" class="bt-ok" data-bt="cf1"></text><text x="1214" y="114" class="bt-bad" data-bt="cf2"></text></g><g class="fragment" data-fragment-index="2"><line x1="1190" y1="203" x2="486" y2="180" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="141" width="780" height="125" rx="12" class="bt-box"/><text x="1214" y="177" class="bt-lab">Clear-trained, low sun</text><text x="1214" y="215" class="bt-ok" data-bt="cl1"></text><text x="1214" y="251" class="bt-bad" data-bt="cl2"></text></g><g class="fragment" data-fragment-index="3"><line x1="1190" y1="340" x2="976" y2="240" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="278" width="780" height="125" rx="12" class="bt-box"/><text x="1214" y="314" class="bt-lab">Mixed-trained, fog</text><text x="1214" y="352" class="bt-ok" data-bt="mf1"></text><text x="1214" y="388" class="bt-bad" data-bt="mf2"></text></g><g class="fragment" data-fragment-index="4"><line x1="1190" y1="477" x2="598" y2="292" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="415" width="780" height="125" rx="12" class="bt-box"/><text x="1214" y="451" class="bt-lab">Mixed-trained, night</text><text x="1214" y="489" class="bt-ok" data-bt="mn1"></text><text x="1214" y="525" class="bt-bad" data-bt="mn2"></text></g></svg></div>
   <img class="paper-legend bt-legend" src="media/paper/witness_legend.png" alt="Legend: circle, full condition s equals 1; square, worst single strength; triangle, worst per image; green band, within tolerance.">
   <p class="act-punch bt-take">Formal verification found failures that traditional testing would have missed</p>
   <p class="res-cite">Ghalan, Rodgers, Asher, 2026, arXiv 2609.10951, §4.3 Between the Test Cases, Fig. 7b.</p>
@@ -707,10 +706,13 @@ Reveal.initialize({
     const R = DATA.paper_results, sec = document.getElementById("between-results");
     if (!R || !sec) return;
     const row = (m, c) => R.arterial.find(r => r.model === m && r.condition === c), n = v => Math.abs(v).toFixed(2);
-    const one = r => `${n(r.rendered)} at full strength, but ${n(r.worst_single)} at s = ${r.s_star.toFixed(2)}: outside`;
-    const mf = row("mixed-trained", "fog"), mn = row("mixed-trained", "night");
-    const txt = { fog: one(row("clear-trained", "fog")), lowsun: one(row("clear-trained", "low sun")),
-      mixed: `test drives passed; patchy fog reaches ${n(mf.per_pose)} and ${n(mn.per_pose)}: outside` };
+    const tolD = R.meta.certificate_meta.tolerance * DATA.crown_1d.meta.to_degrees, d = v => (Math.abs(v) * tolD).toFixed(2) + "°", T = tolD.toFixed(2) + "°";
+    const full = r => `✓ full strength, s = 1:  |Δ| = ${d(r.rendered)} < ${T}`;
+    const cf = row("clear-trained", "fog"), cl = row("clear-trained", "low sun"), mf = row("mixed-trained", "fog"), mn = row("mixed-trained", "night");
+    const txt = { cf1: full(cf), cf2: `✗ s = ${cf.s_star.toFixed(2)}:  |Δ| = ${d(cf.worst_single)} > ${T}`,
+      cl1: full(cl), cl2: `✗ s = ${cl.s_star.toFixed(2)}:  |Δ| = ${d(cl.worst_single)} > ${T}`,
+      mf1: full(mf), mf2: `✗ each image's worst fog:  |Δ| = ${d(mf.per_pose)} > ${T}`,
+      mn1: full(mn), mn2: `✗ each image's worst night:  |Δ| = ${d(mn.per_pose)} > ${T}` };
     sec.querySelectorAll("[data-bt]").forEach(e => (e.textContent = txt[e.dataset.bt]));
   })();
 
