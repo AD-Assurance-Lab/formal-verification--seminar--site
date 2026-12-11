@@ -509,3 +509,54 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal #network .net-table td { border-bottom: 1px solid #E4DED8; padding: .22em .5em; vertical-align: top; }
 .reveal #network .net-table td:first-child { white-space: nowrap; color: var(--brown); font-weight: 700; width: 1%; }
 .reveal #network .net-cite { position: absolute; right: 0; bottom: -.4em; margin: 0; font-size: .3em; color: var(--muted); }
+
+/* network slide, round 3: one diagram that opens up; table and ReLU left, boxed equations right */
+.reveal #network svg.net-flow { width: 100%; height: auto; display: block; }
+.reveal #network .net-rows { grid-template-columns: 1fr 1fr; gap: 1em; margin-top: .5em; }
+.reveal #network .net-table { border: 2px solid var(--gold); border-radius: 8px; border-collapse: separate; border-spacing: 0; background: #FFFDF5; font-size: .46em; }
+.reveal #network .net-table tr:last-child td { border-bottom: 0; }
+.reveal #network .net-relu { grid-template-columns: 110px 1fr; margin-top: .4em; font-size: .5em; }
+.reveal #network .net-relu svg { width: 110px; }
+.reveal #network .net-eqbox { border: 2px solid var(--brown); border-radius: 8px; background: #FFFDF5; padding: .3em .7em; }
+.reveal #network .net-eq-k { margin: .1em 0 0; font-size: .5em; font-weight: 700; color: var(--brown); }
+.reveal #network .net-eqbox .temml-display, .reveal #network .net-eqbox math[display=block] { margin: .2em 0; font-size: .78em; }
+.reveal #network .net-eq-long .temml-display, .reveal #network .net-eq-long math[display=block] { font-size: .62em; }
+.reveal #network .net-take { bottom: 1em; }
+
+/* fog dial: boxed equation beside a small definitions table */
+.reveal #fog-slide .fog-row { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.2em; align-items: center; margin-top: 1.1em; }
+.reveal #fog-slide .fog-eq { border: 2px solid var(--brown); border-radius: 8px; background: #FFFDF5; padding: .2em .6em; font-size: .9em; }
+.reveal #fog-slide .fog-table { border: 2px solid var(--gold); border-radius: 8px; border-collapse: separate; border-spacing: 0; background: #FFFDF5; font-size: .52em; line-height: 1.3; width: 100%; }
+.reveal #fog-slide .fog-table td { border-bottom: 1px solid #E4DED8; padding: .3em .6em; vertical-align: top; }
+.reveal #fog-slide .fog-table tr:last-child td { border-bottom: 0; }
+.reveal #fog-slide .fog-table td:first-child { white-space: nowrap; width: 1%; font-weight: 700; }
+.reveal #network .net-right { display: grid; gap: .5em; }
+.reveal #network .net-relu { grid-template-columns: 120px 1fr; font-size: .52em; }
+.reveal #network .net-relu svg { width: 120px; }
+.reveal #fog-slide .fog-row { margin-top: 2.2em; }
+.reveal #fog-slide .fog-table { font-size: .58em; }
+.reveal #fog-slide .fog-eq { font-size: 1em; }
+/* part 2 gets the warm-up's round-3 layout */
+.reveal #activity2 .act-map { row-gap: .85em; margin-top: .8em; font-size: .6em; }
+.reveal #activity2 .act-qa > li { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: .9em; align-items: start; margin-bottom: .8em; font-size: .56em; }
+.reveal #activity2 .act-qa .act-a { margin-top: 0; }
+.reveal #activity2 .act-big-q.q-glow { padding: .1em .35em; border-radius: 6px; transition: background .3s, color .3s; }
+.reveal #activity2 .act-big-q.q-glow.visible { background: var(--brown); color: #fff; }
+.reveal #activity2 .act-big-a { margin-left: .7em; color: var(--gold); }
+.reveal #activity2 .act-map { row-gap: .55em; margin-top: .5em; }
+.reveal #fog-slide .fog-row { margin-top: .9em; }
+.reveal #fog-slide .fog-table { font-size: .5em; }
+
+/* whole road: images along the road, the four-image widget, the criterion in a box */
+.reveal #whole-road .wr-road { width: 100%; height: auto; display: block; }
+.reveal #whole-road .wr-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1em; align-items: start; margin-top: .3em; }
+.reveal #whole-road .wr-crit { border: 2px solid var(--brown); border-radius: 8px; background: #FFFDF5; padding: .35em .7em; }
+.reveal #whole-road .wr-k { margin: 0; font-size: .55em; font-weight: 700; color: var(--brown); }
+.reveal #whole-road .wr-eq { font-size: .8em; }
+.reveal #whole-road .wr-table { border-collapse: collapse; font-size: .48em; width: 100%; }
+.reveal #whole-road .wr-table td { border-top: 1px solid #E4DED8; padding: .2em .4em; }
+.reveal #whole-road .wr-table td:first-child { white-space: nowrap; width: 1%; font-weight: 700; }
+.reveal #whole-road .wr-why { margin: .35em 0 0; font-size: .5em; color: var(--muted); }
+.reveal #whole-road .wr-take { position: absolute; left: 0; right: 0; bottom: .2em; margin: 0; font-size: .74em; }
+.reveal #whole-road .wr-widget { font-size: .85em; }
+.reveal #activity2 .act-pic { width: 84%; margin: 0 auto; }

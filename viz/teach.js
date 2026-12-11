@@ -205,7 +205,7 @@
       cell.className = "w-sep-cell";
       grid.appendChild(cell);
       const svg = el("svg", { viewBox: "0 0 240 170", role: "img" }, cell);
-      const input = slider(cell, `${host.id}-s${k}`, `s<sub>${k + 1}</sub>`, 0, 1, 0.01, 0, `strength at place ${k + 1}`);
+      const input = slider(cell, `${host.id}-s${k}`, `s<sub>${k + 1}</sub>`, 0, 1, 0.01, 0, `fog strength at image ${k + 1}`);
       return { svg, input };
     });
     const mcell = document.createElement("div");
@@ -217,8 +217,8 @@
     ctl.className = "w-controls";
     host.appendChild(ctl);
     button(ctl, "One strength everywhere (a drive)", tied);
-    button(ctl, "Each place its own worst", untied);
-    button(ctl, "Reset", () => go(K.map(() => 0), "Every place clear: the average change is 0."));
+    button(ctl, "Each image its own worst", untied);
+    button(ctl, "Reset", () => go(K.map(() => 0), "Every image clear: the average change is 0."));
     const cap = para(host, "w-eq w-cap");
     const live = liveLine(host);
     let stop = () => {};
@@ -233,7 +233,7 @@
         el("polyline", { points: K[k].map(([s, v]) => `${X(s)},${Y(v)}`).join(" "), class: "w-curve thin" }, svg);
         el("line", { x1: X(S[k]), x2: X(S[k]), y1: Y(0), y2: Y(val(k, S[k])), stroke: COL.brown, "stroke-width": 2, "stroke-dasharray": "4 4" }, svg);
         el("circle", { cx: X(S[k]), cy: Y(val(k, S[k])), r: 8, class: "w-dot" }, svg);
-        el("text", { x: X(0) + 8, y: Y(lo) - 8, class: "w-lab" }, svg, `place ${k + 1}`);
+        el("text", { x: X(0) + 8, y: Y(lo) - 8, class: "w-lab" }, svg, `image ${k + 1}`);
         el("text", { x: X(1) - 8, y: Y(lo) - 8, "text-anchor": "end", class: "w-lab-ink" }, svg, fmt(val(k, S[k]), 1));
         el("title", {}, svg, `Place ${k + 1}: strength ${fmt(S[k])}, steering change ${fmt(val(k, S[k]))} times the tolerance.`);
       });
@@ -245,7 +245,7 @@
       el("text", { x: 62, y: Y(-1) + 6, "text-anchor": "end", class: "w-lab" }, meter, "−tol");
       el("line", { x1: 70, x2: 190, y1: Y(0), y2: Y(0), class: "w-axis" }, meter);
       el("rect", { x: 100, y: Math.min(Y(0), Y(a)), width: 60, height: Math.max(2, Math.abs(Y(a) - Y(0))), fill: ok ? COL.proven : COL.broken }, meter);
-      el("title", {}, meter, `Average over the places: ${fmt(a)} times the tolerance, ${ok ? "inside" : "outside"}.`);
+      el("title", {}, meter, `Average over the images: ${fmt(a)} times the tolerance, ${ok ? "inside" : "outside"}.`);
       mlab.innerHTML = `average <b class="${ok ? "ok" : "over"}">${fmt(a)} × tol</b>`;
       return a;
     }
@@ -264,7 +264,7 @@
       const arg = (k, sign) => grid101.reduce((b, s) => (sign * val(k, s) > sign * val(k, b) ? s : b), 0);
       const up = K.map((_, k) => arg(k, 1)), dn = K.map((_, k) => arg(k, -1));
       const S = Math.abs(avg(up)) >= Math.abs(avg(dn)) ? up : dn, a = avg(S);
-      go(S, `Each place at its own worst: ${P} one-dimensional searches give ${fmt(a)} × tol, ${Math.abs(a) <= 1 ? "inside." : "outside. A drive cannot apply this; the bound covers it."}`);
+      go(S, `Each image at its own worst: ${P} one-dimensional searches give ${fmt(a)} × tol, ${Math.abs(a) <= 1 ? "inside." : "outside. A drive cannot apply this; the bound covers it."}`);
     }
     cells.forEach(({ input }) => input.addEventListener("input", () => {
       stop();
@@ -273,7 +273,7 @@
       live.textContent = cap.textContent;
     }));
     render(K.map(() => 0));
-    cap.textContent = "Made-up curves at four places. Move each place's dial, or try the buttons.";
+    cap.textContent = "Made-up curves for four of the images. Move each image's fog dial, or try the buttons.";
     return { tied, untied };
   }
 
