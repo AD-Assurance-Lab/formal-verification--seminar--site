@@ -808,3 +808,7 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal .w-walk .wc-bd b { color: #fff; }
 .reveal #results .matrix .slot .cell b { font-weight: 800; }
 .reveal .w-walk .w-chips > span.wc-bd { background: var(--brown); border-color: var(--brown); color: var(--gold); }
+/* conclusion round 3: kicker, one huge line, one supporting sentence */
+.reveal #takeaways .concl-kick { margin: 0 0 .1em; font-size: .7em; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.reveal #takeaways .concl-huge { margin: 0; font-size: 3.4em; font-weight: 900; line-height: 1; color: #fff; white-space: nowrap; }
+.reveal #takeaways .concl-sub { margin: .5em 0 1.3em; font-size: 1.05em; font-weight: 600; line-height: 1.3; color: rgba(255,255,255,.92); }

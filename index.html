@@ -530,19 +530,21 @@
     <li><b>3</b><strong>Tolerance</strong><span>bicycle model: average steering change ≤ 0.84°</span></li>
     <li><b>4</b><strong>CROWN + splitting</strong><span>bounds every setting of every dial at once</span></li>
   </ol>
-  <p class="sum-h">Results: 12 test cases, 2 roads, 2 AIs, 3 conditions</p>
+  <p class="sum-h fragment" data-fragment-index="1">Results: 12 test cases, 2 roads, 2 AIs, 3 conditions</p>
   <div class="sum-stats">
-    <div class="sum-agree"><em>10 of 12</em><span>same verdict as the CARLA test drives</span></div>
-    <div class="sum-miss"><em>2</em><span>failures the test drives passed: patchy fog and night, city road</span></div>
-    <div class="sum-miss"><em>Between</em><span>failures at fog levels a full-strength test never tries</span></div>
+    <div class="sum-agree fragment" data-fragment-index="1"><em>10 of 12</em><span>same verdict as the CARLA test drives</span></div>
+    <div class="sum-miss fragment" data-fragment-index="2"><em>2</em><span>failures the test drives passed: patchy fog and night, city road</span></div>
+    <div class="sum-miss fragment" data-fragment-index="3"><em>Between</em><span>failures at fog levels a full-strength test never tries</span></div>
   </div>
-  <p class="act-punch sum-take">Formal verification matched the test drives and found failures they missed</p>
+  <p class="act-punch sum-take fragment" data-fragment-index="4">Formal verification matched the test drives and found failures they missed</p>
 </section>
 
 <section data-part="conclusion" id="takeaways" class="dark" data-background-color="#15110F" data-background-image="media/chase_poseA_clear.jpg" data-background-opacity=".35">
   <div class="scrim"></div>
   <div class="vcw concl">
-  <p class="concl-big">AI can be built to be verifiable by design so its performance is proven and transparent instead of just tested.</p>
+  <p class="concl-kick">A new paradigm for AI</p>
+  <p class="concl-huge">From tested to proven</p>
+  <p class="concl-sub">Build AI to be verifiable by design and know how it will perform before it is ever deployed.</p>
   <div class="concl-links">
     <p><span>Paper</span>arxiv.org/abs/2609.10951</p>
     <p><span>Code</span>github.com/AD-Assurance-Lab/formal-verification--steering--code</p>
