@@ -8,7 +8,7 @@
    Usage:  <script src="kit/vendor/three/three.classic.js"></script>
            <script src="kit/vendor/three/OrbitControls.classic.js"></script>
            <script src="viz/reach3d.js"></script>
-           const r = Reach3d.mount(host, { fragment: elementWhoseVisibleClassShowsTheTube });
+           const r = Reach3d.mount(host, { setFragment: elShowingTheSquare, fragment: elGrowingTheTube });
    mount returns null when three.js or WebGL is missing; the caller keeps the 2D figure then.
    Motion: the threads draw in once per visit (2.5 s, instant under reduced motion); the view only turns
    from its button or by dragging. A plain script, not a module, so the deck opens by double-click.
@@ -39,7 +39,7 @@
     if (!renderer.getContext()) return null;
 
     host.classList.add("reach3d");
-    host.innerHTML = `<div class="reach3d-view" role="img" aria-label="Three-dimensional reachable tube. Time runs left to right. A small gold square of initial states sits at the left; simulated runs leave it and twist apart as time passes; the other two axes are the two states, the car's lane offset x1 and heading x2. After the click, a translucent tube appears that encloses every trajectory: the set of all states reachable from the square."></div>
+    host.innerHTML = `<div class="reach3d-view" role="img" aria-label="Three-dimensional reachable tube. Time runs left to right; the other two axes are the two states, the car's lane offset x1 and heading x2. On the first click a small gold square of initial states appears at the left; on the next, the whole square is pushed forward in time and sweeps out a translucent tube: the set of all states reachable from the square."></div>
       <div class="w-controls reach3d-bar"><button type="button" class="btn" aria-pressed="false">Turn the view</button><span class="muted">or drag it</span></div>
       <p class="sr-only" aria-live="polite"></p>`;
     const view = host.querySelector(".reach3d-view"), btn = host.querySelector("button"), live = host.querySelector("[aria-live]");
@@ -96,10 +96,12 @@
     shadow.scale.set(1, 0.0001, 1); shadow.position.y = FLOOR + 0.002; scene.add(shadow);
     // the paths of the square's four corners: the tube's edges
     const edgeMat = new THREE.LineBasicMaterial({ color: COL.goldDark, transparent: true, opacity: 0 });
+    const edgeGeos = [];
     corners.forEach(z0 => {
       const pts = [];
       for (let j = 0; j <= NT; j++) { const tt = j / NT, z = stateAt(tt, z0); pts.push(new THREE.Vector3(X(tt), z[0], z[1])); }
-      scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), edgeMat));
+      const eg = new THREE.BufferGeometry().setFromPoints(pts); edgeGeos.push(eg);
+      scene.add(new THREE.Line(eg, edgeMat));
     });
     // cross-sections at a few times: the set at that moment
     const sliceMat = new THREE.LineBasicMaterial({ color: COL.goldDark, transparent: true, opacity: 0 });
@@ -120,13 +122,14 @@
     // ----- sampled trajectories: threads that draw in
     const RAD = 8, SEG = 220;
     const threadMat = new THREE.MeshStandardMaterial({ color: COL.brown, roughness: 0.45 });
+    const showThreads = !!opts.threads;
     const threads = SAMPLES.map(z0 => {
       const pts = [];
       for (let i = 0; i <= 60; i++) { const t = i / 60, z = stateAt(t, z0); pts.push(new THREE.Vector3(X(t), z[0], z[1])); }
       const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), SEG, 0.014, RAD, false);
-      const m = new THREE.Mesh(g, threadMat); m.renderOrder = 1; scene.add(m);
+      const m = new THREE.Mesh(g, threadMat); m.renderOrder = 1; m.visible = showThreads; scene.add(m);
       const start = new THREE.Mesh(new THREE.SphereGeometry(0.024, 16, 12), threadMat);
-      start.position.copy(pts[0]); start.position.x -= 0.0; scene.add(start);
+      start.position.copy(pts[0]); start.visible = showThreads; scene.add(start);
       return m;
     });
     const drawThreads = k => threads.forEach((m, i) => {
@@ -154,12 +157,12 @@
       s.className = "reach3d-lab " + (cls || ""); s.textContent = text; s.setAttribute("aria-hidden", "true");
       view.appendChild(s); labels.push({ s, at }); return s;
     }
-    label("initial set", new THREE.Vector3(X(0) - 0.1, z00[0], z00[1]), "start");
+    const setLab = label("initial set", new THREE.Vector3(X(0) - 0.1, z00[0], z00[1]), "start");
     const tubeLab = label("reachable tube", (() => { const z = stateAt(0.8, [h, h]); return new THREE.Vector3(X(0.78), z[0] + 0.44, z[1]); })(), "gold");
     label("t: time", new THREE.Vector3(X(1) + 0.3, y0, zA), "end");
     label("x₁: lane offset", new THREE.Vector3(xO + 0.06, yTop + 0.05, zA), "end");
     label("x₂: heading", new THREE.Vector3(xO + 0.05, y0 - 0.1, zEnd - 0.2), "end");
-    label("simulated runs", (() => { const z = stateAt(0.3, SAMPLES[3]); return new THREE.Vector3(X(0.3), z[0] - 0.26, z[1]); })(), "brown");
+    if (showThreads) label("simulated runs", (() => { const z = stateAt(0.3, SAMPLES[3]); return new THREE.Vector3(X(0.3), z[0] - 0.26, z[1]); })(), "brown");
 
     let W = 0, H = 0;
     function size() {
@@ -182,18 +185,33 @@
 
     // ----- the tube's appearance follows the slide's fragment
     let tubeK = 0, tubeRaf = 0;
+    // k in [0, 1]: how far in time the square has been pushed; the tube is drawn up to t = k
+    const sliceT = [0.25, 0.5, 0.75, 1];
     function setTube(k) {
       tubeK = k;
-      tubeMat.opacity = 0.3 * k; shadowMat.opacity = 0.05 * k; sliceMat.opacity = 0.95 * k; edgeMat.opacity = 0.85 * k;
-      tubeLab.style.opacity = k;
+      const on = k > 0 ? 1 : 0, j = Math.round(k * NT);
+      tubeGeo.setDrawRange(0, j * M * 6);
+      edgeGeos.forEach(g => g.setDrawRange(0, j + 1));
+      slices.forEach((l, i) => (l.visible = k >= sliceT[i] - 1e-6));
+      tubeMat.opacity = 0.3 * on; shadowMat.opacity = 0.05 * on; sliceMat.opacity = 0.95 * on; edgeMat.opacity = 0.85 * on;
+      tubeLab.style.opacity = Math.max(0, (k - 0.7) / 0.3);
       render();
     }
+    // the initial square and its label follow their own fragment
+    const setFrag = opts.setFragment;
+    function setSet() {
+      const on = !setFrag || setFrag.classList.contains("visible");
+      tile.visible = tileEdge.visible = on; setLab.style.opacity = on ? 1 : 0;
+      render();
+    }
+    if (setFrag) new MutationObserver(setSet).observe(setFrag, { attributes: true, attributeFilter: ["class"] });
     function showTube(on) {
       cancelAnimationFrame(tubeRaf);
       const from = tubeK, to = on ? 1 : 0;
       if (still()) { setTube(to); return; }
-      const t0 = performance.now();
-      const step = t => { const k = Math.min(1, (t - t0) / 800); setTube(from + (to - from) * k); if (k < 1) tubeRaf = requestAnimationFrame(step); };
+      if (!on) { setTube(0); return; }                  // stepping back: gone at once
+      const t0 = performance.now();                     // pushing forward: the square sweeps out the tube in 2.5 s
+      const step = t => { const k = Math.min(1, (t - t0) / 2500); setTube(from + (to - from) * (1 - Math.pow(1 - k, 2))); if (k < 1) tubeRaf = requestAnimationFrame(step); };
       tubeRaf = requestAnimationFrame(step);
     }
     const frag = opts.fragment;
@@ -230,11 +248,11 @@
     });
     renderer.domElement.addEventListener("pointerdown", () => { if (spinRaf) stopSpin(); });
 
-    drawThreads(1); setTube(fragOn() ? 1 : 0);
+    drawThreads(1); setTube(fragOn() ? 1 : 0); setSet();
     addEventListener("resize", render);
     return {
       // call when the slide is shown: fit the canvas, draw the threads in, match the fragment
-      show() { W = 0; size(); setTube(fragOn() ? 1 : 0); play(); },
+      show() { W = 0; size(); setSet(); setTube(fragOn() ? 1 : 0); if (showThreads) play(); else render(); },
       hide() { cancelAnimationFrame(drawRaf); stopSpin(); drawThreads(1); },
       render
     };

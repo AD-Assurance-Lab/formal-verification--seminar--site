@@ -137,27 +137,21 @@
 <section data-part="intro" id="reach">
   <h2>Control theory's answer: propagate the whole set</h2>
   <div class="two wide-right reach-two">
-    <div class="stack" style="font-size:.85em">
-      <p><strong>Initial set:</strong> every starting condition in a range, here a small square of lane offsets and headings</p>
-      <p><strong>Simulation:</strong> run a few starting conditions, see a few paths</p>
-      <p class="fragment" data-fragment-index="1"><strong>Reachability:</strong> bound every path from the whole initial set at once</p>
+    <div class="stack reach-text">
+      <p class="fragment" data-fragment-index="1"><strong>Initial set:</strong> every start in a small square of lane offset \( x_1 \) and heading \( x_2 \)</p>
+      <p class="fragment" data-fragment-index="2"><strong>Reachability:</strong> push the whole square through the math model of the system, not a few simulations. The tube bounds every possible path</p>
     </div>
     <div class="reach-fig">
     <div id="reach3d"></div>
-    <svg class="tube" viewBox="0 0 560 330" role="img" aria-label="Four sampled trajectories are drawn one by one from a small set of initial states; then a shaded tube appears that encloses all of them.">
-      <path class="set fragment" data-fragment-index="1" d="M30,160 C160,60 320,40 540,25 L540,300 C320,280 160,250 30,186 Z" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
-      <g fill="none" stroke="#532E1F" stroke-width="3">
-        <path class="traj" d="M30,165 C160,100 320,85 540,70"/><path class="traj" d="M30,170 C160,150 320,160 540,165"/>
-        <path class="traj" d="M30,176 C160,190 320,225 540,255"/><path class="traj" d="M30,181 C160,205 320,245 540,280"/>
-      </g>
-      <rect x="20" y="158" width="18" height="30" fill="#F1C500" stroke="#532E1F" stroke-width="2"/>
-      <text x="4" y="242" font-size="20" fill="#6B625C">initial set</text>
-      <text class="fragment" data-fragment-index="1" x="360" y="322" font-size="20" fill="#6B625C">reachable tube</text>
+    <svg class="tube" viewBox="0 0 560 330" role="img" aria-label="Time runs left to right. A small gold square of initial states sits at the left; pushed forward in time, it sweeps out a shaded tube that holds every state reachable from the square.">
+      <path class="set fragment" data-fragment-index="2" d="M30,160 C160,60 320,40 540,25 L540,300 C320,280 160,250 30,186 Z" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+      <g class="init fragment" data-fragment-index="1"><rect x="20" y="158" width="18" height="30" fill="#F1C500" stroke="#532E1F" stroke-width="2"/>
+      <text x="4" y="242" font-size="20" fill="#6B625C">initial set</text></g>
+      <text class="fragment" data-fragment-index="2" x="360" y="322" font-size="20" fill="#6B625C">reachable tube</text>
     </svg>
     </div>
   </div>
-  <div class="fragment reach-map" data-fragment-index="2">
-    <p class="reach-map-h">Same picture for the AI</p>
+  <div class="fragment reach-map" data-fragment-index="3">
     <div><span>initial set</span>camera images at every fog strength</div>
     <div><span>time</span>the AI's layers, one after another</div>
     <div><span>tube</span>bounds on every layer's values</div>
@@ -451,7 +445,7 @@ Reveal.initialize({
   const reachHost = document.getElementById("reach3d"), reachFig = reachHost.parentElement;
   let reach = null;
   if (!/print-pdf/.test(location.search)) {
-    try { reach = window.Reach3d ? Reach3d.mount(reachHost, { fragment: reachFig.querySelector("svg .set") }) : null; }
+    try { reach = window.Reach3d ? Reach3d.mount(reachHost, { setFragment: reachFig.querySelector("svg .init"), fragment: reachFig.querySelector("svg .set") }) : null; }
     catch (e) { console.warn("3D tube unavailable, keeping the 2D sketch:", e); reach = null; }
   }
   if (reach) reachFig.classList.add("has-3d"); else reachHost.hidden = true;
