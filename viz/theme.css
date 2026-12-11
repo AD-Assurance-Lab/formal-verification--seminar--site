@@ -812,3 +812,10 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal #takeaways .concl-kick { margin: 0 0 .1em; font-size: .7em; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .reveal #takeaways .concl-huge { margin: 0; font-size: 3.4em; font-weight: 900; line-height: 1; color: #fff; white-space: nowrap; }
 .reveal #takeaways .concl-sub { margin: .5em 0 1.3em; font-size: 1.05em; font-weight: 600; line-height: 1.3; color: rgba(255,255,255,.92); }
+.reveal #between-results .bt-key { display: grid; grid-template-columns: 40% 1fr; gap: 1em; align-items: center; margin: .3em 0 0 4%; }
+.reveal #between-results .bt-key .bt-legend { width: 100%; margin: 0; }
+.reveal #between-results .bt-key p { margin: 0; font-size: .55em; line-height: 1.35; }
+.reveal #between-results .bt-key b { color: #B3261E; }
+.reveal #results-intro .ri-two p { margin: .15em 0; }
+.reveal #takeaways .concl-one { margin: 0 0 1.2em; font-size: 2.05em; font-weight: 900; line-height: 1.12; color: #fff; }
+.reveal #takeaways .concl-one em { font-style: normal; color: var(--gold); }

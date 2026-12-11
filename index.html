@@ -473,8 +473,8 @@
     <div class="ri-total"><b>12 test cases</b></div>
   </div>
   <div class="ri-two">
-    <div class="fragment" data-fragment-index="2"><p class="ri-k">CARLA test drive</p><p>3 laps at the full condition. <strong>Pass:</strong> never out of the lane.</p></div>
-    <div class="fragment" data-fragment-index="3"><p class="ri-k">Formal verification</p><p>CROWN over every fog strength at every image. <strong>Certified:</strong> always within 0.84°.</p></div>
+    <div class="fragment" data-fragment-index="2"><p class="ri-k">CARLA test drive</p><p>3 laps at the full condition</p><p><strong>Pass:</strong> never out of the lane</p></div>
+    <div class="fragment" data-fragment-index="3"><p class="ri-k">Formal verification</p><p>CROWN over every fog strength at every image</p><p><strong>Certified:</strong> always within 0.84°</p></div>
   </div>
   <p class="res-cite">Ghalan, Rodgers, Asher, 2026, arXiv 2609.10951, §3.1 Simulator, Vehicle, and ODD; Fig. 1.</p>
 </section>
@@ -514,10 +514,11 @@
 </section>
 
 <section data-part="results" id="between-results">
-  <h2>The failures were between the test cases</h2>
+  <h2>Failures and potential failures between the test cases</h2>
   <div class="co-wrap bt-wrap"><svg class="co-fig bt-fig" viewBox="0 0 1975 560" role="img" aria-label="City road: for each of six test cases, the steering bias at the full condition (circle), the worst single strength (square, with its strength s star) and the worst per-image fog (triangle). For the clear-trained model in fog and low sun the circle is inside the band but the square is outside; for the mixed-trained model in fog and night the triangle is outside."><defs><marker id="co-head2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/></marker></defs><image href="media/paper/witness_town06.png" width="1167" height="556"/><g class="fragment" data-fragment-index="1"><line x1="1190" y1="66" x2="619" y2="64" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="4" width="780" height="125" rx="12" class="bt-box"/><text x="1214" y="40" class="bt-lab">Clear-trained, fog</text><text x="1214" y="78" class="bt-ok" data-bt="cf1"></text><text x="1214" y="114" class="bt-bad" data-bt="cf2"></text></g><g class="fragment" data-fragment-index="2"><line x1="1190" y1="203" x2="486" y2="180" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="141" width="780" height="125" rx="12" class="bt-box"/><text x="1214" y="177" class="bt-lab">Clear-trained, low sun</text><text x="1214" y="215" class="bt-ok" data-bt="cl1"></text><text x="1214" y="251" class="bt-bad" data-bt="cl2"></text></g><g class="fragment" data-fragment-index="3"><line x1="1190" y1="340" x2="976" y2="240" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="278" width="780" height="125" rx="12" class="bt-box"/><text x="1214" y="314" class="bt-lab">Mixed-trained, fog</text><text x="1214" y="352" class="bt-ok" data-bt="mf1"></text><text x="1214" y="388" class="bt-bad" data-bt="mf2"></text></g><g class="fragment" data-fragment-index="4"><line x1="1190" y1="477" x2="598" y2="292" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="415" width="780" height="125" rx="12" class="bt-box"/><text x="1214" y="451" class="bt-lab">Mixed-trained, night</text><text x="1214" y="489" class="bt-ok" data-bt="mn1"></text><text x="1214" y="525" class="bt-bad" data-bt="mn2"></text></g></svg></div>
-  <img class="paper-legend bt-legend" src="media/paper/witness_legend.png" alt="Legend: circle, full condition s equals 1; square, worst single strength; triangle, worst per image; green band, within tolerance.">
-  <p class="act-punch bt-take">Formal verification found failures that traditional testing would have missed</p>
+  <div class="bt-key"><img class="paper-legend bt-legend" src="media/paper/witness_legend.png" alt="Legend: circle, full condition s equals 1; square, worst single strength; triangle, worst per image; green band, within tolerance.">
+    <p><b>Worst per pose (▲):</b> each image gets the fog strength that pushes its steering furthest. Not driven in CARLA, so a potential failure.</p></div>
+  <p class="act-punch bt-take">Formal verification flagged potential failures that traditional testing would miss</p>
   <p class="res-cite">Ghalan, Rodgers, Asher, 2026, arXiv 2609.10951, §4.3 Between the Test Cases, Fig. 7b.</p>
 </section>
 
@@ -533,18 +534,16 @@
   <p class="sum-h fragment" data-fragment-index="1">Results: 12 test cases, 2 roads, 2 AIs, 3 conditions</p>
   <div class="sum-stats">
     <div class="sum-agree fragment" data-fragment-index="1"><em>10 of 12</em><span>same verdict as the CARLA test drives</span></div>
-    <div class="sum-miss fragment" data-fragment-index="2"><em>2</em><span>failures the test drives passed: patchy fog and night, city road</span></div>
-    <div class="sum-miss fragment" data-fragment-index="3"><em>Between</em><span>failures at fog levels a full-strength test never tries</span></div>
+    <div class="sum-miss fragment" data-fragment-index="1"><em>2</em><span>potential failures the test drives passed: patchy fog and night, city road</span></div>
+    <div class="sum-miss fragment" data-fragment-index="1"><em id="sum-sstar">s = 0.41, 0.60</em><span>in-between strengths where the clear-trained AI fails; test drives only use s = 1</span></div>
   </div>
-  <p class="act-punch sum-take fragment" data-fragment-index="4">Formal verification matched the test drives and found failures they missed</p>
+  <p class="act-punch sum-take fragment" data-fragment-index="1">Formal verification matched the test drives and flagged potential failures they missed</p>
 </section>
 
 <section data-part="conclusion" id="takeaways" class="dark" data-background-color="#15110F" data-background-image="media/chase_poseA_clear.jpg" data-background-opacity=".35">
   <div class="scrim"></div>
   <div class="vcw concl">
-  <p class="concl-kick">A new paradigm for AI</p>
-  <p class="concl-huge">From tested to proven</p>
-  <p class="concl-sub">Build AI to be verifiable by design and know how it will perform before it is ever deployed.</p>
+  <p class="concl-one">A new paradigm for AI: <em>verifiable by design</em> so we know how it will perform before it is ever deployed.</p>
   <div class="concl-links">
     <p><span>Paper</span>arxiv.org/abs/2609.10951</p>
     <p><span>Code</span>github.com/AD-Assurance-Lab/formal-verification--steering--code</p>
@@ -558,10 +557,12 @@
 <script>
 // Venue line on the title slide: ?talk=<key>. Add a row for each new talk.
 const TALKS = {
-  umich: { venue: "Control Seminar · University of Michigan · January 29, 2027" },
-  mathclub: { venue: "Math Club Seminar · December 11, 2026" }
+  umich: { venue: "Control Seminar · University of Michigan · January 29, 2027", skip: ["activity2"] },
+  mathclub: { venue: "Math Club Seminar · December 11, 2026", skip: ["activity2"] }
 };
 const Q = new URLSearchParams(location.search), TALK = TALKS[Q.get("talk")];
+// Slides a talk leaves out (skip: [section ids]) stay in the deck for later talks; add ?show=all to see them.
+if (TALK && Q.get("show") !== "all") (TALK.skip || []).forEach(id => document.getElementById(id)?.remove());
 document.getElementById("venue").textContent = TALK ? TALK.venue : "Seminar";
 
 // Group-activity timers: each button runs its own countdown (data-min minutes); screen readers hear the start and the end only.
@@ -709,13 +710,15 @@ Reveal.initialize({
     if (!R || !sec) return;
     const row = (m, c) => R.arterial.find(r => r.model === m && r.condition === c), n = v => Math.abs(v).toFixed(2);
     const tolD = R.meta.certificate_meta.tolerance * DATA.crown_1d.meta.to_degrees, d = v => (Math.abs(v) * tolD).toFixed(2) + "°", T = tolD.toFixed(2) + "°";
-    const full = r => `✓ full strength, s = 1:  |Δ| = ${d(r.rendered)} < ${T}`;
+    const full = r => `full strength, s = 1:  |Δ| = ${d(r.rendered)} < ${T}:  pass ✓`;
     const cf = row("clear-trained", "fog"), cl = row("clear-trained", "low sun"), mf = row("mixed-trained", "fog"), mn = row("mixed-trained", "night");
-    const txt = { cf1: full(cf), cf2: `✗ s = ${cf.s_star.toFixed(2)}:  |Δ| = ${d(cf.worst_single)} > ${T}`,
-      cl1: full(cl), cl2: `✗ s = ${cl.s_star.toFixed(2)}:  |Δ| = ${d(cl.worst_single)} > ${T}`,
-      mf1: full(mf), mf2: `✗ each image's worst fog:  |Δ| = ${d(mf.per_pose)} > ${T}`,
-      mn1: full(mn), mn2: `✗ each image's worst night:  |Δ| = ${d(mn.per_pose)} > ${T}` };
+    const txt = { cf1: full(cf), cf2: `s = ${cf.s_star.toFixed(2)}:  |Δ| = ${d(cf.worst_single)} > ${T}:  fail ✗`,
+      cl1: full(cl), cl2: `s = ${cl.s_star.toFixed(2)}:  |Δ| = ${d(cl.worst_single)} > ${T}:  fail ✗`,
+      mf1: full(mf), mf2: `worst per image:  |Δ| = ${d(mf.per_pose)} > ${T}:  potential fail ✗`,
+      mn1: full(mn), mn2: `worst per image:  |Δ| = ${d(mn.per_pose)} > ${T}:  potential fail ✗` };
     sec.querySelectorAll("[data-bt]").forEach(e => (e.textContent = txt[e.dataset.bt]));
+    const ss = document.getElementById("sum-sstar");
+    if (ss) ss.textContent = `s = ${cf.s_star.toFixed(2)}, ${cl.s_star.toFixed(2)}`;
   })();
 
   // Side-by-side clips: the first click plays both from the start, stepping back stops them.
