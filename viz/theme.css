@@ -324,28 +324,24 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal svg.hagan { width: 100%; max-width: 1180px; height: auto; display: block; margin: .4em auto 0; }
 .reveal svg.hagan text { font-family: var(--font); }
 
-/* warm-up, staged: cartoon then graph on the left; story-to-math map then questions on the right */
-.reveal .act1-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 1.2em; align-items: start; margin-top: .5em; }
-.reveal .act-stack { display: grid; }
-.reveal .act-stack > * { grid-area: 1 / 1; }
+/* warm-up, all on one slide: cartoon and story-to-math map on the left; graph and questions on the right */
+.reveal #activity1 .act1-grid { display: grid; grid-template-columns: .82fr 1fr; gap: 1em; align-items: start; margin-top: .35em; }
 .reveal #activity1 .act-pic { width: 100%; margin: 0; }
-.reveal .act-map { display: grid; grid-template-columns: 9.5em 1.3em 1fr; gap: .75em .3em; font-size: .6em; line-height: 1.3; align-content: start; }
+.reveal .act-map { display: grid; grid-template-columns: auto 1.1em 1fr; gap: .35em .3em; font-size: .56em; line-height: 1.25; margin-top: .5em; }
 .reveal .act-map > div:nth-child(3n+1) { font-weight: 700; color: var(--brown); }
 .reveal .act-arrow { color: var(--gold); font-weight: 700; text-align: center; }
-html.print-pdf .reveal #activity1 .act-pic, html.print-pdf .reveal #activity1 .act-map { display: none; }
-.reveal #activity1 .act-map { font-size: .7em; gap: 1em .3em; grid-template-columns: 9em 1.3em 1fr; margin-top: .3em; }
-.reveal #activity1 .act-qa > li { font-size: .68em; margin-bottom: 1em; }
-.reveal #activity1 .act-punch { margin-top: .9em; }
-.reveal #activity1 .act1-grid { grid-template-columns: 1.15fr 1fr; margin-top: .7em; }
-.reveal #activity1 .act-map { gap: 1.5em .3em; }
-.reveal #activity1 .act-qa > li { margin-bottom: 1.4em; }
-.reveal #activity1 .act-punch { position: absolute; left: 0; right: 0; bottom: .3em; margin: 0; }
-/* night clip: neutral labels on the video, the verdicts colored and revealed after it plays */
-.reveal .pill.neutral { background: rgba(31,26,23,.78); }
-.reveal .clip-results { display: grid; grid-template-columns: 1008fr 960fr; font-size: .7em; font-weight: 700; margin-top: .4em; }
-.reveal .clip-results p { margin: 0; }
+.reveal #activity1 .act-big-q { font-size: .62em; font-weight: 700; color: var(--brown); margin: .15em 0 .2em; }
+.reveal #activity1 .act-qa { margin: 0; }
+.reveal #activity1 .act-qa > li { font-size: .54em; margin-bottom: .35em; }
+.reveal #activity1 .act-qa .act-a { margin-top: .1em; }
+.reveal #activity1 .act-punch { position: absolute; left: 0; right: 0; bottom: .2em; margin: 0; font-size: .78em; }
+
 /* the 10^133 slide: road with camera images, a fog ladder, then the count */
 .reveal #count .count-line { font-size: .66em; line-height: 1.3; margin: .3em 0 .25em; color: var(--ink); }
 .reveal #count .count-fig { width: 100%; height: auto; display: block; }
 .reveal #count .count-total { display: flex; align-items: center; justify-content: center; gap: .5em; margin-top: .2em; }
 .reveal #count .count-total .big-number { font-size: 2.6em; margin: 0; line-height: 1; }
+.reveal #activity1 svg.act-fig { height: 335px; width: auto; max-width: 100%; margin: 0 auto; }
+.reveal #count .count-fig { width: 94%; margin: 0 auto; }
+.reveal #count .count-line { font-size: .62em; }
+.reveal #count .count-total .big-number { font-size: 2.3em; }
