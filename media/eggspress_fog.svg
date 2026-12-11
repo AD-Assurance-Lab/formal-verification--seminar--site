@@ -58,7 +58,7 @@
     <path d="M410 120 q0 -8 9.5 -8 q9.5 0 9.5 8 l0 6 l-19 0 Z" fill="#E7B36A" stroke="#7A4A1E" stroke-width="1.5"/>
     <path d="M414 116 l2.5 3.5 M419 114 l2.5 3.5 M424 116 l2 3" stroke="#7A4A1E" stroke-width="1.2"/>
     <text x="471" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" textLength="68" lengthAdjust="spacingAndGlyphs">BAKERY</text>
-    <text x="458" y="142" text-anchor="middle" font-size="13" fill="#fff" textLength="44" lengthAdjust="spacingAndGlyphs">3 mi →</text>
+    <text x="458" y="142" text-anchor="middle" font-size="13" fill="#fff" textLength="56" lengthAdjust="spacingAndGlyphs">1.42 mi →</text>
   </g>
   <rect x="398" y="92" width="122" height="172" fill="#EEECE9" opacity=".28"/>
   <!-- road -->

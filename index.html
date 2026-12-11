@@ -55,17 +55,17 @@
       <img class="act-pic" src="media/eggspress_fog.svg" alt="Cartoon: the Eggspress, a self-driving truck carrying 40,000 eggs, nervously drives into thick fog toward the bakery.">
       <div class="act-map">
         <div class="fragment" data-fragment-index="1">AI steers the truck</div><div class="act-arrow fragment" data-fragment-index="2" aria-hidden="true">→</div>
-        <div class="fragment" data-fragment-index="2">Image with fog in, steering \( \delta \) out</div>
+        <div class="fragment" data-fragment-index="2"><b class="io">Input:</b> foggy camera image<br><b class="io">Output:</b> steering \( \delta \)</div>
         <div class="fragment" data-fragment-index="1">Fog of any strength</div><div class="act-arrow fragment" data-fragment-index="2" aria-hidden="true">→</div>
         <div class="fragment" data-fragment-index="2">\( s \) from 0 (clear) to 1 (thickest)</div>
         <div class="fragment" data-fragment-index="1">Must stay on the road</div><div class="act-arrow fragment" data-fragment-index="2" aria-hidden="true">→</div>
         <div class="fragment" data-fragment-index="2">On the road while \( |\delta| \le \tfrac{w}{2} \), with \( w = 1 \)</div>
         <div class="fragment" data-fragment-index="1">Passed its tests</div><div class="act-arrow fragment" data-fragment-index="2" aria-hidden="true">→</div>
-        <div class="fragment" data-fragment-index="2">At \( s = 0, \tfrac12, 1 \): all on the road</div>
+        <div class="fragment" data-fragment-index="2">Tests A, B, C at \( s = 0, \tfrac12, 1 \): all on the road</div>
       </div>
     </div>
     <div>
-      <svg class="act-fig fragment" data-fragment-index="3" viewBox="0 0 580 298" role="img" aria-label="Steering delta, from minus 1 to plus 1, against fog strength s from 0 to 1. The road is a band of height w, from minus one half to plus one half. Tests at s equal 0, one half and 1 give 0, 0.3 and 0.35, all on the road. A green cone of slope 2 from the test at 0 stays on the road up to s equal one quarter. A red dashed cone from the test at one half reaches 0.8 at three quarters, off the road; the AI gives 0.6 there.">
+      <svg class="act-fig fragment" data-fragment-index="2" viewBox="0 0 580 298" role="img" aria-label="Steering delta, from minus 1 to plus 1, against fog strength s from 0 to 1. The road is a band of height w, from minus one half to plus one half. Tests at s equal 0, one half and 1 give 0, 0.3 and 0.35, all on the road. A green cone of slope 2 from the test at 0 stays on the road up to s equal one quarter. A red dashed cone from the test at one half reaches 0.8 at three quarters, off the road; the AI gives 0.6 there.">
         <rect x="80" y="75" width="440" height="110" fill="#FCEFB4"/>
         <line x1="80" x2="520" y1="75" y2="75" stroke="#C9A400" stroke-width="2"/><line x1="80" x2="520" y1="185" y2="185" stroke="#C9A400" stroke-width="2"/>
         <line x1="80" x2="520" y1="130" y2="130" stroke="#B9B0A9" stroke-width="1.5"/>
@@ -76,10 +76,10 @@
         <g class="w-lab" text-anchor="end"><text x="72" y="26">1</text><text x="72" y="81">½</text><text x="72" y="136">0</text><text x="72" y="191">−½</text><text x="72" y="246">−1</text></g>
         <g class="w-lab" text-anchor="middle"><text x="80" y="263">0</text><text x="190" y="263">¼</text><text x="300" y="263">½</text><text x="410" y="263">¾</text><text x="520" y="263">1</text><text x="300" y="290">fog strength s (not distance)</text></g>
         <text class="w-lab" x="24" y="130" transform="rotate(-90 24 130)" text-anchor="middle">steering δ</text>
-        <g class="fragment" data-fragment-index="6">
+        <g class="fragment" data-fragment-index="5">
           <polygon points="80,130 190,75 190,185" fill="rgba(46,125,79,.25)" stroke="#2E7D4F" stroke-width="2"/>
-          <text class="w-lab-ink" x="135" y="210" text-anchor="middle" style="fill:#2E7D4F">0 ± 2 × ¼</text></g>
-        <g class="fragment" data-fragment-index="7">
+          <text class="w-lab-ink" x="196" y="228" style="fill:#2E7D4F">0 ± 2 × ¼</text></g>
+        <g class="fragment" data-fragment-index="6">
           <polygon points="300,97 410,42 410,152" fill="rgba(179,38,30,.08)" stroke="#B3261E" stroke-width="2" stroke-dasharray="7 5"/>
           <text class="w-lab-ink" x="402" y="40" text-anchor="end" style="fill:#B3261E">0.8</text>
           <polyline points="80,130 300,97 373.3,75" fill="none" stroke="#1F1A17" stroke-width="3"/>
@@ -87,24 +87,24 @@
           <polyline points="454,75 520,91.5" fill="none" stroke="#1F1A17" stroke-width="3"/>
           <circle cx="410" cy="64" r="7" fill="#B3261E"/><text class="w-lab-ink" x="418" y="94" style="fill:#B3261E">0.6</text>
           <text class="w-lab-ink" x="578" y="30" text-anchor="end" style="fill:#1F1A17">the AI (untested)</text></g>
-        <g class="fragment" data-fragment-index="4">
+        <g class="fragment" data-fragment-index="3">
           <g fill="#2E7D4F"><circle cx="80" cy="130" r="7"/><circle cx="300" cy="97" r="7"/><circle cx="520" cy="91.5" r="7"/></g>
-          <g class="w-lab" style="fill:#2E7D4F"><text x="90" y="153">test: 0</text><text x="294" y="122" text-anchor="end">test: 0.3</text><text x="514" y="116" text-anchor="end">test: 0.35</text></g></g>
+          <g class="w-lab-ink" style="fill:#2E7D4F;font-size:17px"><text x="88" y="206">test A: (s, δ) = (0, 0)</text><text x="292" y="90" text-anchor="end">test B: (½, 0.3)</text><text x="520" y="206" text-anchor="end">test C: (1, 0.35)</text></g></g>
       </svg>
-      <div class="fragment" data-fragment-index="4">
-        <p class="act-big-q">Send the Eggspress to the bakery in the fog?</p>
+      <div class="fragment" data-fragment-index="3">
+        <p class="act-big-q fragment highlight-red q-glow" data-fragment-index="7">Send the Eggspress to the bakery in the fog?<span class="fragment act-big-a" data-fragment-index="8">Not yet: it could crash</span></p>
         <ol class="act-qa">
           <li><p class="act-q">Do the tests tell us \( \delta \) at \( s = \tfrac34 \)?</p>
-            <p class="act-a fragment" data-fragment-index="5">No: they only see \( s = 0, \tfrac12, 1 \)</p></li>
-          <li><p class="act-q">Suppose it is proven: \( |\text{change in } \delta| \le 2 \times |\text{change in } s| \). From the test at \( s = 0 \), is 0 to ¼ safe?</p>
-            <p class="act-a fragment" data-fragment-index="6">Yes: \( |\delta| \le 0 + 2 \times \tfrac14 = \tfrac12 = \tfrac{w}{2} \)</p></li>
-          <li><p class="act-q">From the test at \( s = \tfrac12 \) (\( \delta = 0.3 \)), how big can \( \delta \) get at \( s = \tfrac34 \)?</p>
-            <p class="act-a fragment" data-fragment-index="7">Up to \( 0.3 + 2 \times \tfrac14 = 0.8 > \tfrac12 \): there are fogs where it could fail. Don't send yet!</p></li>
+            <p class="act-a fragment" data-fragment-index="4">No: they only see \( s = 0, \tfrac12, 1 \)</p></li>
+          <li><p class="act-q">Proven: \( \delta \) changes at most 2 × as much as \( s \). From test A, can fog up to \( s = \tfrac14 \) push it off the road?</p>
+            <p class="act-a fragment" data-fragment-index="5">No: \( \delta \le 0 + 2 \times \tfrac14 = \tfrac12 \), the road's edge</p></li>
+          <li><p class="act-q">From test B, how big can \( \delta \) get at \( s = \tfrac34 \)?</p>
+            <p class="act-a fragment" data-fragment-index="6">Up to \( 0.3 + 2 \times \tfrac14 = 0.8 > \tfrac12 \): off the road</p></li>
         </ol>
       </div>
     </div>
   </div>
-  <p class="fragment act-punch" data-fragment-index="8">Sampling-based validation is not a guarantee: the AI can fail <em>between</em> samples</p>
+  <p class="fragment act-punch" data-fragment-index="9">Sampling-based validation is not a guarantee: the AI can fail <em>between</em> samples</p>
 </section>
 
 
@@ -114,7 +114,7 @@
     <figure class="clip-one">
       <div class="clip-box"><video data-src="media/clip_fog_clear-trained_t06.mp4" poster="media/clip_fog_clear-trained_t06_poster.jpg" muted playsinline preload="auto" aria-label="12 seconds in fog on the Town06 city road, AI trained on clear weather only: the car drifts left across the next lane, leaves the road at 8.6 seconds and stops against yellow crash barrels."></video>
         <span class="pill neutral">AI trained on clear weather only</span></div>
-      <p class="clip-result bad fragment" data-fragment-index="2">Off the road at 8.6 s, into the crash barrels: 8.9 m off center</p>
+      <p class="clip-result bad fragment" data-fragment-index="2">Off the road at 8.6 s, 8.9 m off center</p>
     </figure>
     <figure class="clip-one">
       <div class="clip-box"><video data-src="media/clip_fog_mixed-trained_t06.mp4" poster="media/clip_fog_mixed-trained_t06_poster.jpg" muted playsinline preload="auto" aria-label="The same 12 seconds of road in fog, AI trained on clear, fog, night and low sun: the car stays centered in its lane."></video>
@@ -123,6 +123,7 @@
     </figure>
   </div>
   <span class="fragment clip-go" data-fragment-index="1" aria-hidden="true"></span>
+  <div class="clip-ask fragment" data-fragment-index="3"><span class="clip-ask-mark" aria-hidden="true">?</span>It passed this drive. Is it safe to deploy in <em>every</em> fog?</div>
 </section>
 
 <section data-part="intro" id="count">
@@ -130,7 +131,7 @@
   <p class="count-line">The AI steers from a camera image 5 times a second; we check every 8th image: 133 images</p>
   <svg class="count-fig" viewBox="0 0 1180 150" role="img" aria-label="A city road drawn left to right, 1.42 miles long, with camera images 1, 2, 3, and so on up to 133 along it."><rect x="10" y="100" width="1160" height="26" rx="13" fill="#55504C"/><path d="M24,113 H1156" stroke="#F1C500" stroke-width="3" stroke-dasharray="18 14"/><text class="w-lab" x="590" y="146" text-anchor="middle">1.42 miles of city road</text><g transform="translate(40,6) scale(1.1,1.1)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab-ink" x="95" y="92" text-anchor="middle">image 1</text><circle cx="95" cy="113" r="6" fill="#F1C500" stroke="#1F1A17" stroke-width="2"/><g transform="translate(170,6) scale(1.1,1.1)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab-ink" x="225" y="92" text-anchor="middle">image 2</text><circle cx="225" cy="113" r="6" fill="#F1C500" stroke="#1F1A17" stroke-width="2"/><g transform="translate(300,6) scale(1.1,1.1)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab-ink" x="355" y="92" text-anchor="middle">image 3</text><circle cx="355" cy="113" r="6" fill="#F1C500" stroke="#1F1A17" stroke-width="2"/><g transform="translate(430,6) scale(1.1,1.1)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab-ink" x="485" y="92" text-anchor="middle">image 4</text><circle cx="485" cy="113" r="6" fill="#F1C500" stroke="#1F1A17" stroke-width="2"/><text class="w-lab-ink" x="760" y="52" text-anchor="middle" style="font-size:40px">· · ·</text><g transform="translate(1030,6) scale(1.1,1.1)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab-ink" x="1085" y="92" text-anchor="middle">image 133</text><circle cx="1085" cy="113" r="6" fill="#F1C500" stroke="#1F1A17" stroke-width="2"/></svg>
   <div class="fragment" data-fragment-index="1">
-    <p class="count-line">Add fog at 10 strengths. Fog is patchy, so each image can get its own</p>
+    <p class="count-line">Add fog at 10 strengths. Fog is patchy, so each image can vary dramatically</p>
     <svg class="count-fig" viewBox="0 0 1180 104" role="img" aria-label="One camera image at ten fog strengths, s equals 0.1 to 1.0, getting paler from left to right."><g transform="translate(150,4) scale(0.92,0.9166666666666666)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="#ECEAE6" opacity="0.09"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab" x="196" y="84" text-anchor="middle">s = 0.1</text><g transform="translate(253,4) scale(0.92,0.9166666666666666)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="#ECEAE6" opacity="0.18"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab" x="299" y="84" text-anchor="middle">s = 0.2</text><g transform="translate(356,4) scale(0.92,0.9166666666666666)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="#ECEAE6" opacity="0.27"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab" x="402" y="84" text-anchor="middle">s = 0.3</text><g transform="translate(459,4) scale(0.92,0.9166666666666666)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="#ECEAE6" opacity="0.36"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab" x="505" y="84" text-anchor="middle">s = 0.4</text><g transform="translate(562,4) scale(0.92,0.9166666666666666)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="#ECEAE6" opacity="0.45"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab" x="608" y="84" text-anchor="middle">s = 0.5</text><g transform="translate(665,4) scale(0.92,0.9166666666666666)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="#ECEAE6" opacity="0.54"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab" x="711" y="84" text-anchor="middle">s = 0.6</text><g transform="translate(768,4) scale(0.92,0.9166666666666666)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="#ECEAE6" opacity="0.63"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab" x="814" y="84" text-anchor="middle">s = 0.7</text><g transform="translate(871,4) scale(0.92,0.9166666666666666)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="#ECEAE6" opacity="0.72"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab" x="917" y="84" text-anchor="middle">s = 0.8</text><g transform="translate(974,4) scale(0.92,0.9166666666666666)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="#ECEAE6" opacity="0.81"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab" x="1020" y="84" text-anchor="middle">s = 0.9</text><g transform="translate(1077,4) scale(0.92,0.9166666666666666)"><rect width="100" height="60" rx="4" fill="#9CC3DE"/><rect y="28" width="100" height="32" fill="#7E9F6B"/><polygon points="44,28 56,28 92,60 8,60" fill="#55504C"/><path d="M50,30 V36 M50,41 V48 M50,52 V60" stroke="#F1C500" stroke-width="2"/><rect width="100" height="60" rx="4" fill="#ECEAE6" opacity="0.90"/><rect width="100" height="60" rx="4" fill="none" stroke="#6B625C" stroke-width="1.2"/></g><text class="w-lab" x="1123" y="84" text-anchor="middle">s = 1.0</text><text class="w-lab-ink" x="134" y="30" text-anchor="end">each image:</text><text class="w-lab-ink" x="134" y="56" text-anchor="end">10 fogs</text></svg>
   </div>
   <div class="fragment count-total" data-fragment-index="2">
@@ -138,7 +139,7 @@
     <p class="big-number"><span data-count-to="133">10<sup>133</sup></span></p>
     <p class="count-line" style="text-align:left">test drives<br>to try them all</p>
   </div>
-  <p class="fragment count-line" data-fragment-index="3" style="color:var(--proven);font-weight:700;text-align:center">Formal verification: one proof gives the same evidence for all 10<sup>133</sup>, in minutes</p>
+  <p class="fragment act-punch count-punch" data-fragment-index="3">Formal verification: one proof covers <em>all 10<sup>133</sup></em>, in minutes</p>
 </section>
 
 <section data-part="intro" id="reach">
@@ -146,7 +147,7 @@
   <div class="two wide-right reach-two">
     <div class="stack reach-text">
       <p class="fragment" data-fragment-index="1"><strong>Initial set:</strong> every start in a small square of lane offset \( x_1 \) and heading \( x_2 \)</p>
-      <p class="fragment" data-fragment-index="2"><strong>Reachability:</strong> push the whole square through the math model of the system, not a few simulations. The tube bounds every possible path</p>
+      <p class="fragment" data-fragment-index="2"><strong>Reachability:</strong> the whole square through the math model → a tube around every path</p>
     </div>
     <div class="reach-fig">
     <div id="reach3d"></div>
@@ -159,16 +160,16 @@
     </div>
   </div>
   <div class="fragment reach-map" data-fragment-index="3">
-    <div><span>initial set</span>camera images at every fog strength</div>
-    <div><span>time</span>the AI's layers, one after another</div>
-    <div><span>tube</span>bounds on every layer's values</div>
-    <div><span>end of the tube</span>every steering the AI can output</div>
+    <div><i aria-hidden="true">🌫️</i><span>Initial set</span>Camera images at every fog strength</div>
+    <div><i aria-hidden="true">🧠</i><span>Time</span>The AI's layers, one after another</div>
+    <div><i aria-hidden="true">📦</i><span>Tube</span>Bounds on every layer's values</div>
+    <div><i aria-hidden="true">🛞</i><span>End of the tube</span>Every steering the AI can output</div>
   </div>
 </section>
 
 <!-- ======================================================================= methodology -->
 <section data-part="method" id="network">
-  <h2>Our AI is a formula you can write down</h2>
+  <h2>Every neural network AI is a (long) formula you can write down</h2>
   <svg class="net-flow" viewBox="0 0 1180 232" role="img" aria-label="A camera image of 84 by 28 pixels in 3 colors goes into the AI model, and one number, the steering, comes out. Next, the image is flattened into a column p of 7,056 numbers. Next, the AI box opens into five layers, m equals 1 to 5, with 3,840, 1,152, 128, 32 and 1 neurons.">
     <defs><marker id="nf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#532E1F"/></marker></defs>
     <g class="fragment fade-out" data-fragment-index="1">
