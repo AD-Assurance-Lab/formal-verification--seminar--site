@@ -109,16 +109,20 @@
 
 
 <section data-part="intro" id="clip">
-  <h2>Trained on clear weather, driving at night</h2>
-  <div class="clip-wrap">
-  <video data-src="media/clip_night_side-by-side_westbound.mp4" poster="media/clip_night_side-by-side_westbound_poster.jpg" controls muted playsinline preload="metadata" aria-label="Side by side, 20 seconds, at night on the Town04 highway. Left: the AI trained on clear weather only drifts across the lanes to the shoulder. Right: the AI trained on all four conditions stays centered. Plays on the next click."></video>
-  <span class="pill neutral" style="left:14px">AI trained on clear weather only</span><span class="pill neutral" style="left:calc(51.22% + 14px)">AI trained on clear, fog, night and low sun</span>
+  <h2>Trained on clear weather, driving in fog</h2>
+  <div class="clip-pair">
+    <figure class="clip-one">
+      <div class="clip-box"><video data-src="media/clip_fog_clear-trained_t06.mp4" poster="media/clip_fog_clear-trained_t06_poster.jpg" muted playsinline preload="auto" aria-label="12 seconds in fog on the Town06 city road, AI trained on clear weather only: the car drifts left across the next lane, leaves the road at 8.6 seconds and stops against yellow crash barrels."></video>
+        <span class="pill neutral">AI trained on clear weather only</span></div>
+      <p class="clip-result bad fragment" data-fragment-index="2">Off the road at 8.6 s, into the crash barrels: 8.9 m off center</p>
+    </figure>
+    <figure class="clip-one">
+      <div class="clip-box"><video data-src="media/clip_fog_mixed-trained_t06.mp4" poster="media/clip_fog_mixed-trained_t06_poster.jpg" muted playsinline preload="auto" aria-label="The same 12 seconds of road in fog, AI trained on clear, fog, night and low sun: the car stays centered in its lane."></video>
+        <span class="pill neutral">AI trained on clear, fog, night and low sun</span></div>
+      <p class="clip-result good fragment" data-fragment-index="2">Never more than 0.26 m off center</p>
+    </figure>
   </div>
   <span class="fragment clip-go" data-fragment-index="1" aria-hidden="true"></span>
-  <div class="clip-results fragment" data-fragment-index="2">
-    <p style="color:var(--broken)">Out of its lane at 3.8 s, up to 7.3 m off center</p>
-    <p style="color:var(--proven)">Never more than 0.07 m off center</p>
-  </div>
 </section>
 
 <section data-part="intro" id="count">
