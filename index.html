@@ -265,19 +265,43 @@
   </ul>
 </section>
 
-<section data-part="method">
-  <h2>Can any fog push the steering past 0.84°?</h2>
-  <div style="font-size:1.3em">\[ \max_{s \in [0,1]} \lvert\, \delta(\mathbf{x}(s)) - \delta(\mathbf{x}(0)) \,\rvert \;\le\; \delta_{\text{tol}} \]</div>
-  <p class="center muted" style="font-size:.75em;margin-top:-.2em">\( \delta \): the steering angle the network outputs; \( \mathbf{x}(s) \): the blended image.</p>
-  <div class="two wide-right fragment" style="margin-top:.3em;align-items:start">
-    <div class="stack">
-      <p class="statement" style="font-size:1em">\( \delta_{\text{tol}} = 0.84^\circ \)</p>
-      <p class="small">The steady steering error that, held for 1.85 s, uses up the 0.668 m beside the car:</p>
-      <div style="font-size:.8em">\[ y(T) = \frac{v^2 T^2}{2L}\,\Delta\delta \]</div>
-      <p class="tiny">Kinematic bicycle model, linearized: speed \( v \) = 20 mph, wheelbase \( L \) = 3.0 m, \( T \) = 1.85 s.</p>
-    </div>
-    <div id="drift"></div>
+<section data-part="method" id="tolerance">
+  <h2>How much steering error can the car afford?</h2>
+  <svg class="dyn-fig" viewBox="0 0 1180 252" role="img" aria-label="Top view of a 3.500 meter lane with a 2.164 meter wide car centered in it, leaving 0.668 meters on each side. Next, a steering error held constant curves the car's path; after 1.85 seconds it has drifted 0.668 meters and touches the lane line.">
+    <rect x="0" y="50" width="1180" height="160" fill="#5E5955"/>
+    <line x1="0" x2="1180" y1="50" y2="50" stroke="#FFFFFF" stroke-width="4"/><line x1="0" x2="1180" y1="210" y2="210" stroke="#FFFFFF" stroke-width="4"/>
+    <line x1="0" x2="1180" y1="130" y2="130" stroke="#8C8580" stroke-width="1.5" stroke-dasharray="10 10"/>
+    <path d="M1150,50 V210 M1143,50 h14 M1143,210 h14" stroke="#1F1A17" stroke-width="2"/>
+    <text class="w-lab-ink" x="1172" y="130" text-anchor="middle" transform="rotate(-90 1172 130)">lane 3.500 m</text>
+    <rect x="40" y="80.5" width="150" height="99" rx="16" fill="#B3261E" stroke="#1F1A17" stroke-width="2"/>
+    <rect x="150" y="90" width="28" height="80" rx="6" fill="#3B2A26" opacity=".55"/>
+    <text x="96" y="126" text-anchor="middle" style="font:700 19px var(--font);fill:#fff">car</text>
+    <text x="96" y="150" text-anchor="middle" style="font:600 16px var(--font);fill:#fff">2.164 m wide</text>
+    <g class="fragment" data-fragment-index="1">
+      <path d="M222,50 V80.5 M216,80.5 h12 M222,179.5 V210 M216,179.5 h12" stroke="#F1C500" stroke-width="3"/>
+      <text class="w-lab-ink" x="232" y="72" style="fill:#F1C500">0.668 m</text><text class="w-lab-ink" x="232" y="202" style="fill:#F1C500">0.668 m</text>
+      <text class="w-lab-ink" x="0" y="242">room on each side: (3.500 − 2.164) / 2 = 0.668 m</text></g>
+    <text class="w-lab" x="1130" y="242" text-anchor="end">speed v = 8.94 m/s (20 mph) →</text>
+    <g class="fragment" data-fragment-index="3">
+      <path d="M115,130 Q540,130 965,99.5" fill="none" stroke="#F1C500" stroke-width="4" stroke-dasharray="12 8"/>
+      <g transform="rotate(-4.6 965 99.5)"><rect x="890" y="50" width="150" height="99" rx="16" fill="none" stroke="#F1C500" stroke-width="3" stroke-dasharray="8 6"/></g>
+      <text class="w-lab-ink" x="965" y="36" text-anchor="middle">after T = 1.85 s: 0.668 m off center, on the line</text></g>
+  </svg>
+  <div class="dyn-steps">
+    <div class="fragment" data-fragment-index="2">
+      <p><strong>1. A steering error \( \Delta\delta \) turns the car</strong></p>
+      \[ \dot\psi = \tfrac{v}{L}\tan\delta \approx \tfrac{v}{L}\,\delta \;\Rightarrow\; \Delta\psi(t) = \tfrac{v}{L}\,\Delta\delta\, t \]
+      <p class="muted">\( \delta \): front-wheel angle; \( \psi \): heading; \( L \) = 3.005 m wheelbase (bicycle model)</p></div>
+    <div class="fragment" data-fragment-index="3">
+      <p><strong>2. The heading error drifts it sideways</strong></p>
+      \[ \dot y = v\sin\Delta\psi \approx v\,\Delta\psi \;\Rightarrow\; y(T) = \tfrac{v^2T^2}{2L}\,\Delta\delta \]
+      <p class="muted">\( y \): offset from the lane center after \( T \) seconds</p></div>
+    <div class="fragment" data-fragment-index="4">
+      <p><strong>3. Use up the room in \( T \) = 1.85 s</strong></p>
+      \[ y(T) = 0.668 \text{ m} \;\Rightarrow\; \Delta\delta_{\text{tol}} = \tfrac{2L \cdot 0.668}{v^2T^2} = 0.84^\circ \]
+      <p class="muted">\( T \): how long an error lasts before the AI corrects it, fit once on the highway</p></div>
   </div>
+  <div class="fragment dyn-take" data-fragment-index="5">Can any fog change the AI's steering by more than 0.84°?&ensp;\( \max_{s \in [0,1]} \lvert \delta(\mathbf{x}(s)) - \delta(\mathbf{x}(0)) \rvert \le 0.84^\circ \)</div>
 </section>
 
 <section data-part="method" id="whole-road">
@@ -508,7 +532,6 @@ Reveal.initialize({
 
   Teach.Walkback(document.getElementById("walk"), { stage: +(Q.get("walk") || 0) });
   Teach.Separable(document.getElementById("sep"));
-  Teach.Drift(document.getElementById("drift"));
 
   // The 10^133 counter: counts up once when its fragment is shown (2.5 s; instant under reduced motion).
   const counter = document.querySelector("[data-count-to]");

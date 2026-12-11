@@ -382,3 +382,17 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal .clip-wrap .pill { position: absolute; top: 14px; font-size: .62em; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
 .reveal .clip-results { display: grid; grid-template-columns: 1008fr 960fr; gap: 0; font-size: .7em; font-weight: 700; margin-top: .4em; }
 .reveal .clip-results p { margin: 0; }
+
+/* steering tolerance, walked through on one slide: lane and car, room, bicycle model, drift, solve, the AI's question */
+.reveal #tolerance .dyn-fig { width: 100%; height: auto; display: block; margin-top: .3em; }
+.reveal #tolerance .dyn-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8em; margin-top: .4em; }
+.reveal #tolerance .dyn-steps > div { border: 2px solid var(--gold); border-radius: 8px; background: #FFFDF5; padding: .3em .6em; font-size: .55em; line-height: 1.3; }
+.reveal #tolerance .dyn-steps p { margin: .1em 0; }
+.reveal #tolerance .dyn-steps .temml-display, .reveal #tolerance .dyn-steps math[display=block] { margin: .3em 0; font-size: 1.15em; }
+.reveal #tolerance .dyn-take { position: absolute; left: 0; right: 0; bottom: .3em; padding: .3em .6em; font-size: .68em; font-weight: 700;
+  color: #fff; background: var(--brown); border-radius: 8px; text-align: center; }
+.reveal #tolerance .dyn-steps { margin-top: .8em; }
+.reveal #tolerance .dyn-steps > div { font-size: .62em; }
+.reveal #tolerance .dyn-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reveal #tolerance .dyn-steps > div { font-size: .6em; overflow: hidden; }
+.reveal #tolerance .dyn-steps .temml-display, .reveal #tolerance .dyn-steps math[display=block] { font-size: 1em; }
