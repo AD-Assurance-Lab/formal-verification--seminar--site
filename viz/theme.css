@@ -789,3 +789,6 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal #relu-slide .cr-lo { border-color: var(--proven); } .reveal #relu-slide .cr-lo b { color: var(--proven); }
 .reveal #relu-slide .cr-bd { border-color: var(--brown); background: var(--brown); color: #fff; } .reveal #relu-slide .cr-bd b { color: var(--gold); }
 .reveal #walk-slide .w-cap { font-size: .62em; font-weight: 600; }
+.reveal #results .matrix .slot .cell { gap: .65em; }
+.reveal #results .matrix .slot .cell { gap: 1em; padding: .55em .7em; } .reveal #results h2 { font-size: 1.5em; white-space: nowrap; }
+.reveal #results .matrix .slot { min-height: 108px; } .reveal #results .matrix { margin-top: 1em; }
