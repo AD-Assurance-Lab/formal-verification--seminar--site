@@ -64,7 +64,13 @@
         <div class="fragment" data-fragment-index="2">Tests A, B, C at \( s = 0, \tfrac12, 1 \): all on the road, \( |\delta| \le \tfrac12 \)</div>
       </div>
     </div>
-    <div>
+    <div class="act-right">
+      <div class="act-problem fragment fade-out" data-fragment-index="2">
+        <p>The Eggspress is a self-driving truck carrying 40,000 eggs to the bakery; an AI algorithm steers it.</p>
+        <p><b>Input:</b> a foggy camera image, with fog strength \( s \) from 0 (clear) to 1 (thickest). <b>Output:</b> steering \( \delta \), from −1 to 1.</p>
+        <p>The road has width \( w = 1 \): on the road assuming \( |\delta| \le \tfrac{w}{2} \). Off the road: the world's largest omelet.</p>
+        <p>Today thick fog is rolling in! Last week the Eggspress passed its tests: test A \( (s, \delta) = (0, 0) \), test B \( (\tfrac12, 0.3) \) and test C \( (1, 0.35) \), all on the road, \( |\delta| \le \tfrac12 \).</p>
+      </div>
       <svg class="act-fig fragment" data-fragment-index="2" viewBox="0 0 580 298" role="img" aria-label="Steering delta, from minus 1 to plus 1, against fog strength s from 0 to 1. The road is a band of height w, from minus one half to plus one half. Tests at s equal 0, one half and 1 give 0, 0.3 and 0.35, all on the road. A green cone of slope 2 from the test at 0 stays on the road up to s equal one quarter. A red dashed cone from the test at one half reaches 0.8 at three quarters, off the road; the AI gives 0.6 there.">
         <rect x="80" y="75" width="440" height="110" fill="#FCEFB4"/>
         <line x1="80" x2="520" y1="75" y2="75" stroke="#C9A400" stroke-width="2"/><line x1="80" x2="520" y1="185" y2="185" stroke="#C9A400" stroke-width="2"/>

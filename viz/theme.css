@@ -819,3 +819,10 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal #results-intro .ri-two p { margin: .15em 0; }
 .reveal #takeaways .concl-one { margin: 0 0 1.2em; font-size: 2.05em; font-weight: 900; line-height: 1.12; color: #fff; }
 .reveal #takeaways .concl-one em { font-style: normal; color: var(--gold); }
+/* warm-up: the handout's problem text, shown until the graph comes in */
+.reveal #activity1 .act-right { position: relative; }
+.reveal #activity1 .act-problem { position: absolute; inset: 0 0 auto 0; z-index: 2; border: 2px solid var(--gold); border-radius: 10px; background: #FFFDF5; padding: .5em .9em; font-size: .62em; line-height: 1.4; }
+.reveal #activity1 .act-problem p { margin: .45em 0; }
+.reveal #activity1 .act-problem b { color: var(--brown); }
+.reveal #activity1 .act-problem.visible:not(.current-fragment) { }
+.reveal #activity1 .act-problem { font-size: .74em; padding: .6em 1em; }
