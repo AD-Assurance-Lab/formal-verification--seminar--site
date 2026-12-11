@@ -144,7 +144,6 @@
         el("line", { x1: X(l), y1: Y(lo(l)), x2: X(u), y2: Y(lo(u)), class: "w-lower" }, plot);
         el("text", { x: X(u) + 8, y: Y(up(u)) - 6, class: "w-small", style: "fill:#B3261E;font-weight:700" }, g, "upper line");
         el("text", { x: X(l) - 8, y: Y(lo(l)) + 6, "text-anchor": "end", class: "w-small", style: "fill:#2E7D4F;font-weight:700" }, g, "lower line");
-        el("text", { x: X(l / 2 + u / 2), y: Y((up(l / 2 + u / 2) + lo(l / 2 + u / 2)) / 2) + 6, "text-anchor": "middle", class: "w-small", style: "fill:#8A6D00;font-weight:700" }, plot, "slack");
       }
       el("polyline", { points: `${X(-4.5)},${Y(0)} ${X(0)},${Y(0)} ${X(4.4)},${Y(4.4)}`, class: "w-curve" }, plot);
       el("text", { x: X(l), y: Y(-2.4) + 30, "text-anchor": "middle", class: "w-small" }, g, "l");

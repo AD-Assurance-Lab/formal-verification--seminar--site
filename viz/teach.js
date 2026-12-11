@@ -135,11 +135,20 @@
       el("text", { x: PX((lo + hi) / 2), y: PL.y1 - 12, "text-anchor": "middle", class: "w-lab", style: `fill:${COL.goldDark}` }, g, "the set");
       el("text", { x: PL.x0 - 12, y: PY(0) + 6, "text-anchor": "end", class: "w-lab" }, g, "0");
       el("text", { x: PL.x0 + 10, y: PL.y0 + 18, class: "w-lab" }, g, "Δ(s)");
-      const pts = (a, b) => { const o = []; for (let i = 0; i <= 160; i++) { const s = a + (b - a) * i / 160; o.push(`${PX(s)},${PY(f(s))}`); } return o.join(" "); };
-      el("polyline", { points: pts(0, 1), class: "w-truth faint" }, g);
-      el("polyline", { points: pts(lo, hi), class: "w-truth" }, g);
-      if (stage >= 4) {
-        const U = s => r.upper.A[0] * s + r.upper.d, L = s => r.lower.A[0] * s + r.lower.d;
+      const K = Math.min(stage, 3);
+      const part = s => D0 + W.slice(0, K).reduce((t, w, j) => t + Cw[j] * Math.max(0, w * s + B[j]), 0);
+      let aU = 0, dU = D0, aL = 0, dL = D0;
+      for (let j = 0; j < K; j++) {
+        const Rx = Crown.relax(R[j][0], R[j][1]), c = Cw[j];
+        const upA = Rx.su * W[j], upD = Rx.su * B[j] + Rx.tu, loA = Rx.sl * W[j], loD = Rx.sl * B[j];
+        if (c >= 0) { aU += c * upA; dU += c * upD; aL += c * loA; dL += c * loD; }
+        else { aU += c * loA; dU += c * loD; aL += c * upA; dL += c * upD; }
+      }
+      const pts = (fn, a, b) => { const o = []; for (let i = 0; i <= 160; i++) { const s = a + (b - a) * i / 160; o.push(`${PX(s)},${PY(fn(s))}`); } return o.join(" "); };
+      el("polyline", { points: pts(f, 0, 1), class: "w-truth faint" }, g);
+      if (K > 0) el("polyline", { points: pts(part, lo, hi), class: "w-truth" }, g);
+      if (K > 0) {
+        const U = s => aU * s + dU, L = s => aL * s + dL;
         el("polygon", { points: `${PX(lo)},${PY(U(lo))} ${PX(hi)},${PY(U(hi))} ${PX(hi)},${PY(L(hi))} ${PX(lo)},${PY(L(lo))}`, fill: "rgba(138,129,124,.2)" }, g);
         el("line", { x1: PX(lo), y1: PY(U(lo)), x2: PX(hi), y2: PY(U(hi)), class: "w-upper" }, g);
         el("line", { x1: PX(lo), y1: PY(L(lo)), x2: PX(hi), y2: PY(L(hi)), class: "w-lower" }, g);
@@ -149,17 +158,11 @@
       }
       // words
       let msg;
-      if (stage === 0) msg = "Over the set, each ReLU's input stays in its own range [l, u] (shaded). Press Walk back.";
-      else if (stage < 4) {
-        const j = stage - 1, [l, u] = R[j], Rx = Crown.relax(l, u), c = Cw[j];
-        if (Rx.state !== "unstable") msg = `ReLU ${j + 1} is always ${Rx.state} over this set, so it is exact: no triangle.`;
-        else if (c >= 0) msg = `ReLU ${j + 1} enters Δ with weight ${signed(c)}: the upper bound takes the top of its triangle (red), the lower bound the bottom (green).`;
-        else msg = `ReLU ${j + 1} enters Δ with weight ${signed(c)}, which flips the inequality: the upper bound takes the bottom of its triangle (red).`;
-      } else {
-        let mn = Infinity, mx = -Infinity;
-        for (let i = 0; i <= 400; i++) { const v = f(lo + (hi - lo) * i / 400); mn = Math.min(mn, v); mx = Math.max(mx, v); }
-        const nU = R.filter(([l, u]) => l < 0 && u > 0).length;
-        msg = `Multiplied back to s: between the lines, Δ is in [${fmt(r.lb)}, ${fmt(r.ub)}]; its true range is [${fmt(mn)}, ${fmt(mx)}]. ${nU} of 3 ReLUs unstable. Narrow the set and the lines close in.`;
+      const ln = (a, d) => `${fmt(a)}s ${d < 0 ? "−" : "+"} ${fmt(Math.abs(d))}`;
+      if (K === 0) msg = "Press Walk back to add the ReLUs' lines one at a time.";
+      else {
+        const ub = Math.max(aU * lo + dU, aU * hi + dU), lb = Math.min(aL * lo + dL, aL * hi + dL);
+        msg = `${K === 1 ? "ReLU 1" : "ReLUs 1 to " + K}: upper line ${ln(aU, dU)}, lower line ${ln(aL, dL)}. Bound over the set: ${fmt(lb)} to ${fmt(ub)}.`;
       }
       cap.textContent = msg;
       title.textContent = `A toy network, s to three ReLUs to Δ, over the set s from ${fmt(lo)} to ${fmt(hi)}. ${msg}`;

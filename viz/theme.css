@@ -779,3 +779,13 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal #takeaways .vcw, .reveal #takeaways .vcw.concl { max-width: none !important; width: 100% !important; }
 .reveal #takeaways .concl-big { width: 100%; max-width: none; font-size: 1.62em; }
 .reveal #results-intro .ri-cards img { object-position: 50% 72%; }
+/* CROWN slide round 3: just the two lines and the bound */
+.reveal #relu-slide .cr-side { font-size: .8em; gap: .7em; }
+.reveal #relu-slide .cr-line { border-radius: 10px; padding: .4em .9em; background: #FFFDF5; border: 2px solid; }
+.reveal #relu-slide .cr-line b { font-size: .7em; text-transform: uppercase; letter-spacing: .06em; }
+.reveal #relu-slide .cr-line p { margin: .1em 0 0; font-size: 1.15em; font-weight: 600; }
+.reveal #relu-slide .cr-line i { font-family: "Latin Modern Math", "STIX Two Math", serif; }
+.reveal #relu-slide .cr-up { border-color: var(--broken); } .reveal #relu-slide .cr-up b { color: var(--broken); }
+.reveal #relu-slide .cr-lo { border-color: var(--proven); } .reveal #relu-slide .cr-lo b { color: var(--proven); }
+.reveal #relu-slide .cr-bd { border-color: var(--brown); background: var(--brown); color: #fff; } .reveal #relu-slide .cr-bd b { color: var(--gold); }
+.reveal #walk-slide .w-cap { font-size: .62em; font-weight: 600; }

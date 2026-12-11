@@ -392,34 +392,21 @@
 </section>
 
 <section data-part="method" id="relu-slide">
-  <h2>CROWN's move: a triangle around each unstable ReLU</h2>
+  <h2>CROWN's move: an upper and a lower line for each ReLU</h2>
   <div class="two wide-left">
     <div id="relu"></div>
-    <div class="cr-side">
-      <table class="cr-table">
-        <tr><td>\( n \)</td><td>one neuron's weighted sum, which changes with the fog</td></tr>
-        <tr><td>\( l,\ u \)</td><td>the smallest and largest \( n \) over every fog strength</td></tr>
-      </table>
-      <div class="cr-cases">
-        <div class="cr-stable"><b>Stable</b><i>\( l \ge 0 \) or \( u \le 0 \)</i><span>always on or always off: ReLU is one straight line, exact</span></div>
-        <div class="cr-unstable"><b>Unstable</b><i>\( l &lt; 0 &lt; u \)</i><span>it bends inside \( [l, u] \): two straight lines fence it in</span></div>
-      </div>
-      <div class="cr-eq"><p class="cr-eq-k">This neuron, from the sliders</p><p class="cr-live" id="relu-live" aria-hidden="true"></p>
-        <p>CROWN passes these two lines on to the next layer, not a set of numbers. The slack between them is room for values ReLU never takes: looser, never wrong.</p></div>
+    <div class="cr-side" aria-hidden="true">
+      <div class="cr-line cr-up"><b>Upper line</b><p id="relu-up"></p></div>
+      <div class="cr-line cr-lo"><b>Lower line</b><p id="relu-lo"></p></div>
+      <div class="cr-line cr-bd"><b>Bound for \( n \) in \( [l, u] \)</b><p id="relu-bd"></p></div>
     </div>
   </div>
-  <p class="act-punch cr-take">Narrower set → narrower \( [l, u] \) → smaller triangles</p>
+  <p class="act-punch cr-take">Narrower set → narrower \( [l, u] \) → tighter lines</p>
   <p class="res-cite">Zhang et al., NeurIPS 2018 (CROWN).</p>
 </section>
 
 <section data-part="method" id="walk-slide">
-  <h2>Walk back: add up each ReLU's two lines</h2>
-  <ol class="wb-steps">
-    <li><b>1</b>Each ReLU gets its upper and lower line (last slide)</li>
-    <li><b>2</b>Multiply by the output weight and add them up</li>
-    <li><b>3</b><span>The sum is an upper and a lower line for \( \Delta \)</span></li>
-    <li class="wb-why"><b>?</b>Loose because every triangle's slack adds up</li>
-  </ol>
+  <h2>Walk back: add up the lines, one ReLU at a time</h2>
   <div id="walk"></div>
   <p class="res-cite">Zhang et al., NeurIPS 2018 (CROWN); Xu et al., NeurIPS 2020 (auto_LiRPA).</p>
 </section>
@@ -626,15 +613,17 @@ Reveal.initialize({
   Widgets.Relu(document.getElementById("relu"));
   // CROWN's two lines for the slider's neuron, written out on the right of the slide
   (function () {
-    const host = document.getElementById("relu"), out = document.getElementById("relu-live");
-    if (!host || !out) return;
+    const host = document.getElementById("relu"), up = document.getElementById("relu-up"), lo = document.getElementById("relu-lo"), bd = document.getElementById("relu-bd");
+    if (!host || !up) return;
     const [il, iu] = host.querySelectorAll("input[type=range]");
-    const f = (v, d) => (+v).toFixed(d).replace("-", "−");
+    const f = (v, d) => (Math.abs(v) < 5e-3 ? 0 : +v).toFixed(d).replace("-", "−");
+    const line = (a, b) => a === 0 ? f(b, 2) : `${a === 1 ? "" : f(a, 2)}<i>n</i>${b === 0 ? "" : (b > 0 ? " + " : " − ") + f(Math.abs(b), 2)}`;
     const upd = () => {
       const l = +il.value, u = +iu.value, R = Crown.relax(l, u);
-      out.innerHTML = R.state === "on" ? "ReLU(<i>n</i>) = <i>n</i>: exact"
-        : R.state === "off" ? "ReLU(<i>n</i>) = 0: exact"
-        : `${R.sl ? "<i>n</i>" : "0"} ≤ ReLU(<i>n</i>) ≤ ${f(R.su, 2)}(<i>n</i> + ${f(-l, 1)})`;
+      const U = n => R.su * n + R.tu, L = n => R.sl * n;
+      up.innerHTML = "ReLU(<i>n</i>) ≤ " + line(R.su, R.tu);
+      lo.innerHTML = "ReLU(<i>n</i>) ≥ " + line(R.sl, 0);
+      bd.innerHTML = `${f(Math.min(L(l), L(u)), 1)} ≤ ReLU(<i>n</i>) ≤ ${f(Math.max(U(l), U(u)), 1)}`;
     };
     [il, iu].forEach(i => i.addEventListener("input", upd));
     upd();
