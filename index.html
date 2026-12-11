@@ -22,6 +22,7 @@
 <script src="kit/vendor/three/OrbitControls.classic.js"></script>
 <script src="viz/reach3d.js"></script>
 <script src="data/crown_1d.js"></script>
+<script src="data/cond_curves.js"></script>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -161,30 +162,107 @@
 
 <!-- ======================================================================= methodology -->
 <section data-part="method" id="network">
-  <h2>Our AI: a camera image in, a steering angle out</h2>
-  <svg class="hagan" viewBox="0 0 1130 300" role="img" aria-label="Block diagram of the steering network in the abbreviated notation of Hagan and others. The input p is a 7,056 by 1 camera image. Layer 1, a convolution: weight matrix W1, 3,840 by 7,056, plus bias b1, gives n1, passed through f1, a ReLU. Layers 2, 3 and 4 repeat the same block with 1,152, 128 and 32 neurons, each with a ReLU. Layer 5 is linear with one neuron: the steering output a5."><g transform="translate(30,0)"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#532E1F"/></marker></defs><text x="36" y="26" font-size="19" text-anchor="middle" fill="#6B625C" font-weight="600" style="">Input</text><rect x="20" y="70" width="16" height="170" fill="#1F1A17"/><text x="28" y="62" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight='700'>p</tspan></text><text x="28" y="262" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">7,056 × 1</text><text x="28" y="290" font-size="15" text-anchor="middle" fill="#6B625C" font-weight="400" style="">camera image</text><polyline points="36,150 110,150 110,117 128,117" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><path d="M94,44 v-10 H376 v10" fill="none" stroke="#6B625C" stroke-width="1.5"/><text x="235" y="26" font-size="19" text-anchor="middle" fill="#6B625C" font-weight="600" style="">Layer 1</text><rect x="130" y="95" width="62" height="44" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="161" y="125" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">W</tspan><tspan dy="-9" font-size="15">1</tspan><tspan dy="9"></tspan></text><text x="161" y="156" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">3,840 × 7,056</text><text x="106" y="222" font-size="18" text-anchor="middle" fill="#1F1A17" font-weight="400" style="">1</text><polyline points="114,216 128,216" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><rect x="130" y="196" width="62" height="40" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="161" y="224" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">b</tspan><tspan dy="-9" font-size="15">1</tspan><tspan dy="9"></tspan></text><text x="161" y="253" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">3,840 × 1</text><circle cx="238" cy="160" r="17" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="238" y="168" font-size="24" text-anchor="middle" fill="#1F1A17" font-weight="700" style="">+</text><polyline points="192,117 218,117 230,146" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="192,216 218,216 230,174" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="255,160 310,160" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><text x="282" y="148" font-size="20" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">n</tspan><tspan dy="-9" font-size="15">1</tspan><tspan dy="9"></tspan></text><text x="282" y="182" font-size="12" text-anchor="middle" fill="#6B625C" font-weight="400" style="">3,840 × 1</text><rect x="312" y="70" width="34" height="170" fill="#FCEFB4" stroke="#532E1F" stroke-width="2.2"/><text x="329" y="168" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">f</tspan><tspan dy="-9" font-size="15">1</tspan><tspan dy="9"></tspan></text><text x="329" y="262" font-size="15" text-anchor="middle" fill="#532E1F" font-weight="700" style="">ReLU</text><text x="235" y="290" font-size="15" text-anchor="middle" fill="#6B625C" font-weight="400" style="">convolution</text><polyline points="346,160 440,150 440,117 458,117" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><text x="406" y="140" font-size="20" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight='700'>a<tspan dy='-9' font-size='15'>m−1</tspan><tspan dy='9'></tspan></tspan></text><path d="M424,44 v-10 H706 v10" fill="none" stroke="#6B625C" stroke-width="1.5"/><text x="565" y="26" font-size="19" text-anchor="middle" fill="#6B625C" font-weight="600" style="">Layers 2, 3, 4</text><rect x="460" y="95" width="62" height="44" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="491" y="125" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">W</tspan><tspan dy="-9" font-size="15">m</tspan><tspan dy="9"></tspan></text><text x="491" y="156" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">Sᵐ × Sᵐ⁻¹</text><text x="436" y="222" font-size="18" text-anchor="middle" fill="#1F1A17" font-weight="400" style="">1</text><polyline points="444,216 458,216" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><rect x="460" y="196" width="62" height="40" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="491" y="224" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">b</tspan><tspan dy="-9" font-size="15">m</tspan><tspan dy="9"></tspan></text><text x="491" y="253" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">Sᵐ × 1</text><circle cx="568" cy="160" r="17" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="568" y="168" font-size="24" text-anchor="middle" fill="#1F1A17" font-weight="700" style="">+</text><polyline points="522,117 548,117 560,146" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="522,216 548,216 560,174" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="585,160 640,160" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><text x="612" y="148" font-size="20" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">n</tspan><tspan dy="-9" font-size="15">m</tspan><tspan dy="9"></tspan></text><text x="612" y="182" font-size="12" text-anchor="middle" fill="#6B625C" font-weight="400" style="">Sᵐ × 1</text><rect x="642" y="70" width="34" height="170" fill="#FCEFB4" stroke="#532E1F" stroke-width="2.2"/><text x="659" y="168" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">f</tspan><tspan dy="-9" font-size="15">m</tspan><tspan dy="9"></tspan></text><text x="659" y="262" font-size="15" text-anchor="middle" fill="#532E1F" font-weight="700" style="">ReLU</text><text x="565" y="290" font-size="15" text-anchor="middle" fill="#6B625C" font-weight="400" style="">S² = 1,152 · S³ = 128 · S⁴ = 32</text><polyline points="676,160 770,150 770,117 788,117" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><text x="736" y="140" font-size="20" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight='700'>a<tspan dy='-9' font-size='15'>4</tspan><tspan dy='9'></tspan></tspan></text><path d="M754,44 v-10 H1036 v10" fill="none" stroke="#6B625C" stroke-width="1.5"/><text x="895" y="26" font-size="19" text-anchor="middle" fill="#6B625C" font-weight="600" style="">Layer 5</text><rect x="790" y="95" width="62" height="44" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="821" y="125" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">W</tspan><tspan dy="-9" font-size="15">5</tspan><tspan dy="9"></tspan></text><text x="821" y="156" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">1 × 32</text><text x="766" y="222" font-size="18" text-anchor="middle" fill="#1F1A17" font-weight="400" style="">1</text><polyline points="774,216 788,216" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><rect x="790" y="196" width="62" height="40" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="821" y="224" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">b</tspan><tspan dy="-9" font-size="15">5</tspan><tspan dy="9"></tspan></text><text x="821" y="253" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">1 × 1</text><circle cx="898" cy="160" r="17" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="898" y="168" font-size="24" text-anchor="middle" fill="#1F1A17" font-weight="700" style="">+</text><polyline points="852,117 878,117 890,146" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="852,216 878,216 890,174" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><polyline points="915,160 970,160" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><text x="942" y="148" font-size="20" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">n</tspan><tspan dy="-9" font-size="15">5</tspan><tspan dy="9"></tspan></text><text x="942" y="182" font-size="12" text-anchor="middle" fill="#6B625C" font-weight="400" style="">1 × 1</text><rect x="972" y="70" width="34" height="170" fill="#fff" stroke="#532E1F" stroke-width="2.2"/><text x="989" y="168" font-size="22" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">f</tspan><tspan dy="-9" font-size="15">5</tspan><tspan dy="9"></tspan></text><text x="989" y="262" font-size="15" text-anchor="middle" fill="#532E1F" font-weight="700" style="">linear</text><text x="895" y="290" font-size="15" text-anchor="middle" fill="#6B625C" font-weight="400" style="">steering out</text><polyline points="1006,160 1058,160" fill="none" stroke="#532E1F" stroke-width="2.2" marker-end="url(#ar)"/><text x="1036" y="148" font-size="20" text-anchor="middle" fill="#1F1A17" font-weight="400" style=""><tspan font-weight="700">a</tspan><tspan dy="-9" font-size="15">5</tspan><tspan dy="9"></tspan></text><text x="1036" y="182" font-size="13" text-anchor="middle" fill="#6B625C" font-weight="400" style="">1 × 1</text></g></svg>
-  <div style="font-size:1.1em;margin-top:.1em">\[ \mathbf{a}^{m} = \mathbf{f}^{m}\!\left(\mathbf{W}^{m}\mathbf{a}^{m-1} + \mathbf{b}^{m}\right), \qquad \mathbf{a}^{0} = \mathbf{p} \]</div>
-  <p class="center muted" style="font-size:.66em;margin-top:-.3em">\( \mathbf{W} \): weights, \( \mathbf{b} \): offsets, both learned in training. Five layers, 5,152 ReLUs.</p>
-  <p class="tiny slide-foot">Diagram and notation after Hagan, Demuth, Beale and De Jesús, <em>Neural Network Design</em>, 2nd ed., 2014, Fig. 2.10.</p>
-</section>
-
-<section data-part="method">
-  <h2>Every layer: a linear map, then a ReLU</h2>
-  <div style="font-size:1.25em;margin-top:.4em">\[ \mathbf{n}^{m} = \mathbf{W}^{m}\mathbf{a}^{m-1} + \mathbf{b}^{m}, \qquad \mathbf{a}^{m} = \mathrm{ReLU}(\mathbf{n}^{m}) = \max(0, \mathbf{n}^{m}) \]</div>
-  <p class="center muted" style="font-size:.75em;margin-top:-.2em">\( \mathbf{W} \): weights, \( \mathbf{b} \): offsets, both learned in training; \( m \) counts layers; the max acts entry by entry.</p>
-  <div id="layer" style="max-width:1040px;margin:.2em auto 0"></div>
-  <p class="fragment statement" data-fragment-index="1" style="font-size:1em;margin-top:.4em;max-width:none">Its image layers (convolutions) are still \( \mathbf{W}\mathbf{a} + \mathbf{b} \): sparse, with shared weights.</p>
-  <p class="fragment statement" data-fragment-index="1" style="font-size:1em;max-width:none">So the only nonlinearity between us and exact linear algebra is the <span style="text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:6px">ReLU</span>.</p>
-  <p class="fragment statement" data-fragment-index="2" style="font-size:1em;max-width:none;color:var(--muted)">Read \( m \) as time: a network is a discrete-time system, and its reachable set evolves with depth.</p>
+  <h2>Our AI is a formula you can write down</h2>
+  <svg class="net-flow" viewBox="0 0 1180 232" role="img" aria-label="A camera image of 84 by 28 pixels in 3 colors goes into the AI model, and one number, the steering, comes out. Next, the image is flattened into a column p of 7,056 numbers. Next, the AI box opens into five layers, m equals 1 to 5, with 3,840, 1,152, 128, 32 and 1 neurons.">
+    <defs><marker id="nf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#532E1F"/></marker></defs>
+    <g class="fragment fade-out" data-fragment-index="1">
+      <image href="data/frames/poseA_clear_672x224_nearest.png" x="6" y="52" width="276" height="92" preserveAspectRatio="none" style="image-rendering:pixelated"/>
+      <rect x="6" y="52" width="276" height="92" fill="none" stroke="#6B625C" stroke-width="1.5"/>
+      <text class="w-lab-ink" x="144" y="176" text-anchor="middle">camera image</text>
+      <text class="w-lab" x="144" y="200" text-anchor="middle">84 × 28 pixels, 3 colors</text></g>
+    <g class="fragment" data-fragment-index="1">
+      <rect x="40" y="12" width="30" height="200" fill="#FFFFFF" stroke="#532E1F" stroke-width="2"/>
+      <path d="M40,32 h30 M40,52 h30 M40,72 h30 M40,92 h30 M40,172 h30 M40,192 h30" stroke="#B9B0A9" stroke-width="1.2"/>
+      <text class="w-lab" x="55" y="138" text-anchor="middle">⋮</text>
+      <text x="88" y="78" style="font:italic 700 34px var(--font);fill:#532E1F">p</text>
+      <text class="w-lab-ink" x="88" y="110">7,056 × 1</text>
+      <text class="w-lab" x="88" y="138">84 × 28 × 3 numbers,</text>
+      <text class="w-lab" x="88" y="162">stacked in one column</text></g>
+    <path d="M290,98 H350" stroke="#532E1F" stroke-width="3" marker-end="url(#nf-arrow)"/>
+    <rect x="360" y="8" width="520" height="216" rx="14" fill="#FFFDF5" stroke="#532E1F" stroke-width="2.5"/>
+    <g class="fragment fade-out" data-fragment-index="2">
+      <text x="620" y="108" text-anchor="middle" style="font:700 32px var(--font);fill:#532E1F">AI model</text>
+      <text class="w-lab" x="620" y="140" text-anchor="middle">a neural network</text></g>
+    <g class="fragment" data-fragment-index="2">
+        <rect x="380" y="28" width="80" height="140" rx="10" fill="#FFFFFF" stroke="#532E1F" stroke-width="2"/>
+        <circle cx="420" cy="52" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <circle cx="420" cy="82" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <circle cx="420" cy="112" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <text class="w-lab-ink" x="420" y="150" text-anchor="middle">⋮</text>
+        <path d="M462,98 H476" stroke="#532E1F" stroke-width="2.5"/>
+        <text class="w-lab-ink" x="420" y="190" text-anchor="middle">m = 1</text>
+        <text class="w-lab" x="420" y="210" text-anchor="middle">S¹ = 3,840</text>
+        <rect x="480" y="28" width="80" height="140" rx="10" fill="#FFFFFF" stroke="#532E1F" stroke-width="2"/>
+        <circle cx="520" cy="52" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <circle cx="520" cy="82" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <circle cx="520" cy="112" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <text class="w-lab-ink" x="520" y="150" text-anchor="middle">⋮</text>
+        <path d="M562,98 H576" stroke="#532E1F" stroke-width="2.5"/>
+        <text class="w-lab-ink" x="520" y="190" text-anchor="middle">m = 2</text>
+        <text class="w-lab" x="520" y="210" text-anchor="middle">S² = 1,152</text>
+        <rect x="580" y="28" width="80" height="140" rx="10" fill="#FFFFFF" stroke="#532E1F" stroke-width="2"/>
+        <circle cx="620" cy="52" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <circle cx="620" cy="82" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <circle cx="620" cy="112" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <text class="w-lab-ink" x="620" y="150" text-anchor="middle">⋮</text>
+        <path d="M662,98 H676" stroke="#532E1F" stroke-width="2.5"/>
+        <text class="w-lab-ink" x="620" y="190" text-anchor="middle">m = 3</text>
+        <text class="w-lab" x="620" y="210" text-anchor="middle">S³ = 128</text>
+        <rect x="680" y="28" width="80" height="140" rx="10" fill="#FFFFFF" stroke="#532E1F" stroke-width="2"/>
+        <circle cx="720" cy="52" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <circle cx="720" cy="82" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <circle cx="720" cy="112" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <text class="w-lab-ink" x="720" y="150" text-anchor="middle">⋮</text>
+        <path d="M762,98 H776" stroke="#532E1F" stroke-width="2.5"/>
+        <text class="w-lab-ink" x="720" y="190" text-anchor="middle">m = 4</text>
+        <text class="w-lab" x="720" y="210" text-anchor="middle">S⁴ = 32</text>
+        <rect x="780" y="28" width="80" height="140" rx="10" fill="#FFFFFF" stroke="#532E1F" stroke-width="2"/>
+        <circle cx="820" cy="98" r="11" fill="#FCEFB4" stroke="#C9A400" stroke-width="2"/>
+        <text class="w-lab-ink" x="820" y="190" text-anchor="middle">m = 5</text>
+        <text class="w-lab" x="820" y="210" text-anchor="middle">S⁵ = 1</text></g>
+    <path d="M888,98 H942" stroke="#532E1F" stroke-width="3" marker-end="url(#nf-arrow)"/>
+    <text x="956" y="96" style="font:700 26px var(--font);fill:#532E1F">steering <tspan style="font-style:italic">δ</tspan></text>
+    <text class="w-lab" x="956" y="124">1 number</text>
+  </svg>
+  <div class="net-rows">
+    <div class="fragment" data-fragment-index="2">
+      <div class="net-eq">\[ \mathbf{a}^{m} = f^{m}\!\left(\mathbf{W}^{m}\mathbf{a}^{m-1} + \mathbf{b}^{m}\right), \qquad \mathbf{a}^{0} = \mathbf{p}, \qquad \delta = a^{5} \]</div>
+      <ul class="net-defs">
+        <li>\( m \): the layer, 1 to 5 (it plays the role of time on the last slide)</li>
+        <li>\( \mathbf{a}^{m} \): the \( S^{m} \) numbers layer \( m \) passes on</li>
+        <li>\( \mathbf{W}^{m} \): an \( S^{m} \times S^{m-1} \) matrix of weights; \( \mathbf{b}^{m} \): \( S^{m} \) offsets. Both are learned in training</li>
+        <li>\( f^{m} \): the transfer function, applied to each number</li>
+      </ul>
+    </div>
+    <div class="fragment net-relu" data-fragment-index="3">
+      <svg viewBox="0 0 250 150" role="img" aria-label="Graph of ReLU: zero for negative n, then a straight line of slope 1 for positive n.">
+        <line x1="10" x2="240" y1="120" y2="120" class="w-axis"/><line x1="125" x2="125" y1="8" y2="140" class="w-axis"/>
+        <polyline points="10,120 125,120 225,20" fill="none" stroke="#B3261E" stroke-width="5"/>
+        <text class="w-lab" x="236" y="140" text-anchor="end">n</text><text class="w-lab" x="134" y="22">f(n)</text>
+      </svg>
+      <div>
+        <p><strong>Layers 1 to 4:</strong> \( f(n) = \mathrm{ReLU}(n) = \max(0, n) \)</p>
+        <p class="muted">negative numbers become 0, the rest pass through</p>
+        <p><strong>Layer 5:</strong> \( f(n) = n \)</p>
+      </div>
+    </div>
+  </div>
+  <p class="fragment net-take" data-fragment-index="4">The AI is math we can write down: multiply, add, \( \max(0, \cdot) \), five times over</p>
+  <p class="tiny slide-foot">Notation after Hagan, Demuth, Beale and De Jesús, <em>Neural Network Design</em>, 2nd ed., 2014, Fig. 2.10. Network: the highway model, 5,152 ReLUs.</p>
 </section>
 
 <section data-part="method" id="fog-slide">
   <h2>One dial, \( s \), blends the clear image into the foggy one</h2>
-  <div class="two" style="grid-template-columns:1.75fr 1fr;align-items:start;gap:.8em">
+  <div class="two" style="grid-template-columns:1.75fr 1fr;align-items:start;gap:1.2em;margin-top:.6em">
     <div id="fog"></div>
     <div><div id="fog-trace"></div><p class="center" id="fog-out" aria-live="off"></p></div>
   </div>
-  <div style="font-size:1.05em">\[ \mathbf{x}(s) = \mathbf{x}_{\text{clear}} + s\,(\mathbf{x}_{\text{fog}} - \mathbf{x}_{\text{clear}}), \qquad s \in [0, 1] \]</div>
+  <div class="fog-eq">\[ \mathbf{x}(s) = \mathbf{x}_{\text{clear}} + s\,(\mathbf{x}_{\text{fog}} - \mathbf{x}_{\text{clear}}), \qquad s \in [0, 1] \]</div>
+  <ul class="fog-defs">
+    <li>\( \mathbf{x} \): the camera image as one column of 7,056 numbers, the \( \mathbf{p} \) the AI reads</li>
+    <li>\( \mathbf{x}_{\text{clear}} \), \( \mathbf{x}_{\text{fog}} \): the same spot on the road, in clear weather and in thick fog</li>
+    <li>\( s \): how much fog is blended in, from 0 (clear) to 1 (thick fog); night and low sun work the same way</li>
+  </ul>
 </section>
 
 <section data-part="method">
@@ -406,13 +484,19 @@ Reveal.initialize({
 
   const fogOut = document.getElementById("fog-out"), d1 = DATA.crown_1d;
   const trace = d1 && Teach.Trace(document.getElementById("fog-trace"), { samples: d1.poses[0].samples, tol: d1.meta.delta_tol });
-  const curve = d1 && d1.poses[0].samples.delta, tol = d1 && d1.meta.delta_tol, deg = (d1 && d1.meta.to_degrees) || 70;
+  const tol = d1 && d1.meta.delta_tol, deg = (d1 && d1.meta.to_degrees) || 70;
+  // each condition's own steering-change curve at this pose (fog from crown_1d, night and low sun from cond_curves)
+  const CC = DATA.cond_curves, curveFor = which => {
+    const key = which.replace(" ", "_");
+    return (CC && CC.delta[key]) || (key === "fog" && d1 && d1.poses[0].samples.delta) || null;
+  };
   Widgets.Fog(document.getElementById("fog"), {
     clear: "data/frames/poseA_clear_84x28.png",
     conds: { fog: "data/frames/poseA_fog_84x28.png", night: "data/frames/poseA_night_84x28.png", "low sun": "data/frames/poseA_low_sun_84x28.png" },
     onChange: (s, which) => {
-      if (trace) trace(s, which === "fog");
-      if (which !== "fog" || !curve) { fogOut.textContent = ""; fogOut.className = "center"; return; }
+      const curve = curveFor(which);
+      if (trace) trace(s, !!curve, curve, `${which} strength s`);
+      if (!curve) { fogOut.textContent = ""; fogOut.className = "center"; return; }
       let v = curve[Math.round(s * (curve.length - 1))] * deg; if (Math.abs(v) < 5e-4) v = 0;
       fogOut.className = "center " + (Math.abs(v) <= tol * deg ? "ok" : "over");
       fogOut.textContent = `steering change ${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(3)}°\ntolerance ±${(tol * deg).toFixed(2)}°`;
@@ -425,8 +509,6 @@ Reveal.initialize({
   Teach.Walkback(document.getElementById("walk"), { stage: +(Q.get("walk") || 0) });
   Teach.Separable(document.getElementById("sep"));
   Teach.Drift(document.getElementById("drift"));
-  const layer = Teach.Layer(document.getElementById("layer"));
-  Reveal.on("slidechanged", e => { if (e.currentSlide.querySelector("#layer")) layer.play(); });
 
   // The 10^133 counter: counts up once when its fragment is shown (2.5 s; instant under reduced motion).
   const counter = document.querySelector("[data-count-to]");
@@ -452,10 +534,10 @@ Reveal.initialize({
   const onReach = () => { if (reach) Reveal.getCurrentSlide().id === "reach" ? reach.show() : reach.hide(); };
   Reveal.on("slidechanged", onReach); onReach();
 
-  // Night clip: the first click plays it (from the start), stepping back stops it.
-  const clipVid = document.querySelector("#clip video");
-  Reveal.on("fragmentshown", e => { if (e.fragment.classList.contains("clip-go") && clipVid) { clipVid.currentTime = 0; clipVid.play(); } });
-  Reveal.on("fragmenthidden", e => { if (e.fragment.classList.contains("clip-go") && clipVid) { clipVid.pause(); clipVid.currentTime = 0; } });
+  // Side-by-side clips: the first click plays both from the start, stepping back stops them.
+  const clipVids = [...document.querySelectorAll("#clip video")];
+  Reveal.on("fragmentshown", e => { if (e.fragment.classList.contains("clip-go")) clipVids.forEach(v => { v.currentTime = 0; v.play(); }); });
+  Reveal.on("fragmenthidden", e => { if (e.fragment.classList.contains("clip-go")) clipVids.forEach(v => { v.pause(); v.currentTime = 0; }); });
 
   // Eggspress cartoons: replay their entrance (fog drifting in, eggs flying; under 5 s) each time the slide
   // is shown. The SVG animates only when its URL ends in #play, so the file alone, print and reduced motion

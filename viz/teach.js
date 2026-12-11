@@ -388,20 +388,23 @@
     el("line", { x1: X(0), x2: X(0), y1: Y(hi * tol), y2: Y(lo * tol), class: "w-axis" }, svg);
     [["+tol", tol], ["0", 0], ["−tol", -tol]].forEach(([t, v]) => el("text", { x: X(0) - 8, y: Y(v) + 6, "text-anchor": "end", class: "w-lab" }, svg, t));
     [0, 0.5, 1].forEach(v => el("text", { x: X(v), y: Y(lo * tol) + 24, "text-anchor": "middle", class: "w-lab" }, svg, String(v)));
-    el("text", { x: X(0.5), y: 326, "text-anchor": "middle", class: "w-lab" }, svg, opts.xlabel || "fog strength s");
+    const xl = el("text", { x: X(0.5), y: 326, "text-anchor": "middle", class: "w-lab" }, svg, opts.xlabel || "fog strength s");
     el("text", { x: 16, y: Y(0), transform: `rotate(-90 16 ${Y(0)})`, "text-anchor": "middle", class: "w-lab" }, svg, "steering change");
     const line = el("polyline", { class: "w-truth" }, svg);
     const dot = el("circle", { r: 8, class: "w-dot" }, svg);
     const note = el("text", { x: X(1), y: Y(hi * tol) + 18, "text-anchor": "end", class: "w-lab" }, svg);
     const at = s => S.s_start + s * (S.s_stop - S.s_start);
-    return function update(s, show) {
+    // update(s, show, delta, xlabel): delta (optional) is another condition's curve on the same s grid
+    return function update(s, show, delta, xlabel) {
+      const D = delta || S.delta;
+      if (xlabel) xl.textContent = xlabel;
       svg.style.opacity = show ? 1 : 0.25;
       note.textContent = show ? "" : "curve shown for fog";
       const k = Math.round(s * (n - 1)), pts = [];
-      for (let i = 0; i <= k; i++) pts.push(`${X(at(i / (n - 1)))},${Y(S.delta[i])}`);
+      for (let i = 0; i <= k; i++) pts.push(`${X(at(i / (n - 1)))},${Y(D[i])}`);
       line.setAttribute("points", pts.join(" "));
-      dot.setAttribute("cx", X(at(k / (n - 1)))); dot.setAttribute("cy", Y(S.delta[k]));
-      title.textContent = `The network's steering change from s = 0 to ${fmt(s)}: now ${fmt(S.delta[k] / tol)} times the tolerance.`;
+      dot.setAttribute("cx", X(at(k / (n - 1)))); dot.setAttribute("cy", Y(D[k]));
+      title.textContent = `The network's steering change from s = 0 to ${fmt(s)}: now ${fmt(D[k] / tol)} times the tolerance.`;
     };
   }
 

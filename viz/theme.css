@@ -193,9 +193,6 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal section.dark ~ .slide-number, .dark-slide .reveal .slide-number { color: #C9BFB7; }
 
 /* video slide: labels over each half of the clip */
-.reveal .clip-wrap { position: relative; }
-.reveal .clip-wrap video { width: 100%; border-radius: 6px; display: block; }
-.reveal .clip-wrap .pill { position: absolute; top: 14px; font-size: .62em; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
 
 /* fog readout: the payoff, big and colored against the tolerance */
 .reveal #fog-out { font-size: 1em; margin: .3em 0 0; white-space: pre; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -350,3 +347,38 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal #reach .reach3d-bar { position: absolute; top: 10px; right: 12px; margin: 0; font-size: .5em; z-index: 2; }
 .reveal .reach-map { grid-template-columns: repeat(4, 1fr); gap: .7em; }
 .reveal .reach-map div { border: 2px solid var(--gold); border-radius: 8px; background: #FFFDF5; padding: .35em .7em; }
+
+/* side-by-side clips: two square videos with a gap, a neutral label on each, the verdict in a colored box under its own video */
+.reveal .pill.neutral { background: rgba(31,26,23,.78); }
+.reveal .clip-pair { display: flex; justify-content: center; gap: 44px; margin-top: .4em; }
+.reveal .clip-one { margin: 0; width: 480px; }
+.reveal .clip-box { position: relative; }
+.reveal .clip-box video { width: 100%; aspect-ratio: 1 / 1; display: block; border-radius: 6px; background: #15110F; }
+.reveal .clip-box .pill { position: absolute; top: 12px; left: 12px; font-size: .56em; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.reveal .clip-result { margin: .35em 0 0; padding: .3em .6em; border-radius: 8px; color: #fff; font-weight: 700; font-size: .62em; text-align: center; }
+.reveal .clip-result.bad { background: var(--broken); }
+.reveal .clip-result.good { background: var(--proven); }
+
+/* "Our AI is a formula": image -> AI -> steering, then p, the layers, the equation, the ReLU, the takeaway */
+.reveal #network .net-flow { width: 100%; height: auto; display: block; margin-top: .2em; }
+.reveal #network .net-rows { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.2em; align-items: start; margin-top: .1em; }
+.reveal #network .net-eq { font-size: .9em; margin: 0; }
+.reveal #network .net-eq .temml-display, .reveal #network .net-eq math { margin: .1em 0; }
+.reveal #network .net-defs { font-size: .6em; line-height: 1.35; margin: 0 0 0 1em; padding: 0; }
+.reveal #network .net-defs li { margin: .15em 0; }
+.reveal #network .net-relu { display: grid; grid-template-columns: 8em 1fr; gap: .5em; align-items: center; font-size: .58em; }
+.reveal #network .net-relu svg { width: 100%; height: auto; }
+.reveal #network .net-relu p { margin: .15em 0; }
+.reveal #network .net-take { position: absolute; left: 0; right: 0; bottom: 1.5em; margin: 0; padding: .25em .6em; font-size: .72em; font-weight: 700;
+  color: #fff; background: var(--brown); border-radius: 8px; text-align: center; }
+/* fog-dial slide: the equation and what each symbol is, with room around them */
+.reveal #fog-slide .fog-eq { font-size: 1em; margin-top: .5em; }
+.reveal #fog-slide .fog-defs { font-size: .6em; line-height: 1.4; margin: .2em auto 0; max-width: 46em; }
+.reveal #fog-slide .fog-defs li { margin: .3em 0; }
+.reveal #fog-slide #fog-out { margin-top: .4em; }
+/* night clip (one side-by-side video), kept until the fog clips replace it */
+.reveal .clip-wrap { position: relative; }
+.reveal .clip-wrap video { width: 100%; border-radius: 6px; display: block; }
+.reveal .clip-wrap .pill { position: absolute; top: 14px; font-size: .62em; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.reveal .clip-results { display: grid; grid-template-columns: 1008fr 960fr; gap: 0; font-size: .7em; font-weight: 700; margin-top: .4em; }
+.reveal .clip-results p { margin: 0; }
