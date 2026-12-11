@@ -230,7 +230,7 @@
         const pickBox = document.createElement("label");
         pickBox.className = "w-slider";
         pickBox.innerHTML = `<span>network</span><select>${sources.map((s, i) => `<option value="${i}">${names[i]}</option>`).join("")}<option value="toy">toy network, bounded live</option></select>`;
-        bar.insertBefore(pickBox, bar.querySelector(".bnb1d-stats"));
+        if (opts.picker !== false) bar.insertBefore(pickBox, bar.querySelector(".bnb1d-stats"));
         const sel = pickBox.querySelector("select");
         sel.value = String(Math.min(opts.poseIndex || 0, sources.length - 1));
         const use = () => { src = sel.value === "toy" ? toy : sources[+sel.value]; note.textContent = "Source: " + src.label + "."; reset(); };

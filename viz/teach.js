@@ -204,14 +204,14 @@
       const cell = document.createElement("div");
       cell.className = "w-sep-cell";
       grid.appendChild(cell);
-      const svg = el("svg", { viewBox: "0 0 200 205", role: "img" }, cell);
+      const svg = el("svg", { viewBox: "0 0 200 290", role: "img" }, cell);
       const input = slider(cell, `${host.id}-s${k}`, `s<sub>${k + 1}</sub>`, 0, 1, 0.01, 0, `fog strength at image ${k + 1}`);
       return { svg, input };
     });
     const mcell = document.createElement("div");
     mcell.className = "w-sep-cell";
     grid.appendChild(mcell);
-    const meter = el("svg", { viewBox: "0 0 170 205", role: "img" }, mcell);
+    const meter = el("svg", { viewBox: "0 0 170 290", role: "img" }, mcell);
     const mlab = para(mcell, "w-sep-mlab");
     const ctl = document.createElement("div");
     ctl.className = "w-controls";
@@ -222,7 +222,7 @@
     const cap = para(host, "w-eq w-cap");
     const live = liveLine(host);
     let stop = () => {};
-    const X = s => 40 + s * 152, Y = v => 10 + (hi - v) / (hi - lo) * 140;
+    const X = s => 40 + s * 152, Y = v => 10 + (hi - v) / (hi - lo) * 225;
     function render(S) {
       cells.forEach(({ svg, input }, k) => {
         input.value = S[k];

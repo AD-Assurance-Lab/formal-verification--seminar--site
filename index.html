@@ -215,12 +215,16 @@
       <div class="net-eq-long">\[ \delta = \mathbf{f}^{5}\!\Big(\mathbf{W}^{5}\,\mathbf{f}^{4}\big(\mathbf{W}^{4}\,\mathbf{f}^{3}\big(\mathbf{W}^{3}\,\mathbf{f}^{2}\big(\mathbf{W}^{2}\,\mathbf{f}^{1}(\mathbf{W}^{1}\mathbf{x} + \mathbf{b}^{1}) + \mathbf{b}^{2}\big) + \mathbf{b}^{3}\big) + \mathbf{b}^{4}\big) + \mathbf{b}^{5}\Big) \]</div>
     </div>
     <div class="net-relu fragment" data-fragment-index="3"><span class="net-relu-ar" aria-hidden="true">→</span>
-        <svg viewBox="0 0 250 150" role="img" aria-label="Graph of ReLU: zero for negative n, then a straight line of slope 1 for positive n.">
-          <line x1="10" x2="240" y1="120" y2="120" class="w-axis"/><line x1="125" x2="125" y1="8" y2="140" class="w-axis"/>
-          <polyline points="10,120 125,120 225,20" fill="none" stroke="#B3261E" stroke-width="5"/>
-          <text class="w-lab" x="236" y="140" text-anchor="end">n</text><text class="w-lab" x="134" y="22">ReLU(n)</text>
+        <p><strong>Layers 1 to 4:</strong> ReLU, \( f(n) = \max(0, n) \)<br>negatives become 0, positives pass through: \( f(-2) = 0,\ f(3) = 3 \)<br><strong>Layer 5:</strong> \( f(n) = n \)</p>
+        <svg viewBox="0 0 260 170" role="img" aria-label="Graph of ReLU of n against n: zero for negative n, then a straight line of slope 1 for positive n; at n = minus 2 it is 0, at n = 3 it is 3.">
+          <defs><marker id="relu-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B625C"/></marker></defs>
+          <line x1="14" x2="250" y1="126" y2="126" stroke="#6B625C" stroke-width="2" marker-end="url(#relu-ax)"/><line x1="120" x2="120" y1="160" y2="8" stroke="#6B625C" stroke-width="2" marker-end="url(#relu-ax)"/>
+          <polyline points="14,126 120,126 222,24" fill="none" stroke="#B3261E" stroke-width="5"/>
+          <circle cx="86" cy="126" r="6" fill="#532E1F"/><circle cx="222" cy="24" r="6" fill="#532E1F"/>
+          <text class="w-lab" x="86" y="150" text-anchor="middle">−2</text><text class="w-lab" x="222" y="150" text-anchor="middle">3</text>
+          <path d="M222,24 V126" stroke="#6B625C" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text class="w-lab-ink" x="252" y="116" text-anchor="end">n</text><text class="w-lab-ink" x="128" y="20">ReLU(n)</text>
         </svg>
-        <p><strong>Layers 1 to 4:</strong> ReLU, \( f(n) = \max(0, n) \): negatives become 0, the rest pass through<br><strong>Layer 5:</strong> \( f(n) = n \)</p>
       </div></div>
   </div>
   <p class="fragment net-take" data-fragment-index="5">The AI is math we can write down: multiply, add, \( \max(0, \cdot) \), five times over</p>
@@ -256,7 +260,7 @@
         <path d="M98,-32 q8,6 6,14 l-8,-2 z M98,32 q8,-6 6,-14 l-8,2 z" fill="#FFF3B0" stroke="#1F1A17" stroke-width="1"/>
         <path d="M-104,-30 l6,0 l0,12 l-7,0 z M-104,30 l6,0 l0,-12 l-7,0 z" fill="#FF5A4E"/>
       </symbol>
-      <marker id="dyn-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F1A17"/></marker>
+      <marker id="dyn-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F1A17"/></marker>
       <marker id="dyn-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFFFFF"/></marker></defs>
     <rect x="110" y="36" width="1070" height="160" fill="#5E5955"/>
     <line x1="110" x2="1180" y1="36" y2="36" stroke="#FFFFFF" stroke-width="4"/><line x1="110" x2="1180" y1="196" y2="196" stroke="#FFFFFF" stroke-width="4"/>
@@ -297,7 +301,7 @@
         <text x="232" y="22" style="font:italic 700 17px var(--font);fill:#8A6D00">δ</text>
         <text x="20" y="100" style="font:13px var(--font);fill:#6B625C">road</text></svg>
       \[ \dot\psi \approx \dfrac{v}{L}\,\delta \;\Rightarrow\; \Delta\psi = \dfrac{v}{L}\,\Delta\delta\,t \]
-      <p class="dyn-defs">\( \psi \): heading angle to the road &nbsp; \( \delta \): steering angle<br>\( v \) = 29.3 ft/s (20 mph): speed &nbsp; \( L \) = 9.86 ft: wheelbase</p></div>
+      <p class="dyn-defs">\( \psi \): heading angle to the road &nbsp; \( \delta \): steering angle<br>\( v \) = 20 mph: speed &nbsp; \( L \) = 9.86 ft: wheelbase</p></div>
     <div class="fragment" data-fragment-index="3">
       <p class="dyn-k">2. The heading error drifts it sideways</p>
       <svg viewBox="0 0 300 110" role="img" aria-label="The car at heading psi to the lane center moves at speed v; the sideways part of v, about v times psi, builds up the cross-track error y from the lane center.">
@@ -311,7 +315,7 @@
         <text x="222" y="30" style="font:italic 700 16px var(--font);fill:#1F1A17">v</text><text x="278" y="52" style="font:700 14px var(--font);fill:#B3261E">vψ</text>
         <path d="M150,92 V72 M144,92 h12 M144,72 h12" stroke="#C9A400" stroke-width="2.5"/><text x="156" y="88" style="font:italic 700 16px var(--font);fill:#8A6D00">y</text></svg>
       \[ y(T) = \dfrac{v^2 T^2}{2L}\,\Delta\delta \]
-      <p class="dyn-defs">\( y \): cross-track error, distance from the lane center<br>\( T \): how long a steering error lasts before the AI corrects it</p></div>
+      <p class="dyn-defs">\( y \): cross-track error, distance from the lane center<br>\( T \): the time \( t \) at which a steady steering error \( \Delta\delta \) has used up the room</p></div>
     <div class="fragment" data-fragment-index="4">
       <p class="dyn-k">3. Use up the 2.19 ft in \( T \) = 1.85 s</p>
       <svg viewBox="0 0 300 110" role="img" aria-label="The cross-track error grows like time squared and reaches 2.19 feet at 1.85 seconds.">
@@ -322,7 +326,7 @@
         <text x="236" y="18" style="font:700 15px var(--font);fill:#8A6D00">2.19 ft</text><text x="230" y="108" text-anchor="middle" style="font:15px var(--font);fill:#6B625C">1.85 s</text>
         <text x="38" y="20" style="font:italic 15px var(--font);fill:#6B625C">y</text><text x="282" y="88" text-anchor="end" style="font:italic 15px var(--font);fill:#6B625C">t</text></svg>
       \[ \Delta\delta_{\text{tol}} = \dfrac{2L \cdot 2.19\ \text{ft}}{v^2 T^2} = 0.84^\circ \]
-      <p class="dyn-defs">\( T \) = 1.85 s: fit on highway laps; close to a driver's 1.5 s reaction time</p></div>
+      <p class="dyn-defs">\( T \) = 1.85 s, measured from the highway laps that left the lane</p></div>
   </div>
   <div class="fragment dyn-take" data-fragment-index="5">Can any fog change the AI's steering by more than 0.84°?</div>
 </section>
@@ -347,7 +351,7 @@
       <p class="wr-why">Why the average? A wobble that flips sign cancels out of the car's path; a steady push adds up.</p>
     </div>
   </div>
-  <p class="fragment act-punch wr-take" data-fragment-index="3">The worst average is each image's <em>own worst</em>, averaged: 133 small searches, not 10<sup>133</sup> drives</p>
+  <p class="fragment act-punch wr-take" data-fragment-index="3">Formal verification bounds the worst of all 10<sup>133</sup> fog patterns: no drive or simulation could try them all</p>
 </section>
 
 <section data-part="method" id="crown-why">
@@ -392,27 +396,31 @@
   <div class="two wide-left">
     <div id="relu"></div>
     <div class="cr-side">
-      <div class="cr-eq">\[ \alpha\, n \;\le\; \mathrm{ReLU}(n) \;\le\; \tfrac{u}{u-l}\,(n - l) \]
-        <p>for every \( n \) in \( [l, u] \), any \( \alpha \) in \( [0, 1] \)</p></div>
       <table class="cr-table">
-        <tr><td>\( n \)</td><td>one neuron's weighted sum</td></tr>
-        <tr><td>\( l,\ u \)</td><td>its smallest and largest value over the whole set</td></tr>
+        <tr><td>\( n \)</td><td>one neuron's weighted sum, which changes with the fog</td></tr>
+        <tr><td>\( l,\ u \)</td><td>the smallest and largest \( n \) over every fog strength</td></tr>
       </table>
       <div class="cr-cases">
-        <div class="cr-stable"><b>Stable</b><i>\( l \ge 0 \) or \( u \le 0 \)</i><span>one line: exact</span></div>
-        <div class="cr-unstable"><b>Unstable</b><i>\( l &lt; 0 &lt; u \)</i><span>a triangle: some slack</span></div>
+        <div class="cr-stable"><b>Stable</b><i>\( l \ge 0 \) or \( u \le 0 \)</i><span>always on or always off: ReLU is one straight line, exact</span></div>
+        <div class="cr-unstable"><b>Unstable</b><i>\( l &lt; 0 &lt; u \)</i><span>it bends inside \( [l, u] \): two straight lines fence it in</span></div>
       </div>
+      <div class="cr-eq"><p class="cr-eq-k">This neuron, from the sliders</p><p class="cr-live" id="relu-live" aria-hidden="true"></p>
+        <p>The shaded triangle is extra room: values the network never makes. The bound gets looser, never wrong.</p></div>
     </div>
   </div>
   <p class="act-punch cr-take">Narrower set → narrower \( [l, u] \) → smaller triangles</p>
   <p class="res-cite">Zhang et al., NeurIPS 2018 (CROWN).</p>
 </section>
 
-<section data-part="method">
+<section data-part="method" id="walk-slide">
   <h2>Walk back through the network: two lines in \( s \)</h2>
-  <div style="font-size:1em">\[ a_L\, s + d_L \;\le\; \Delta(s) \;\le\; a_U\, s + d_U \qquad \text{for every } s \text{ in the set} \]</div>
+  <div class="wb-top">
+    <div class="wb-box"><p class="wb-k">Goal: two lines in \( s \) that fence in the output</p>
+      \[ a_L\, s + d_L \;\le\; \Delta(s) \;\le\; a_U\, s + d_U \quad \text{for every } s \text{ in the set} \]</div>
+    <div class="wb-box"><p class="wb-k">One layer of 3 neurons, side by side</p>
+      <p>Each sees the same \( s \); the output adds them with weights. Swap each ReLU for one of its lines, add up, and the result is a line in \( s \).</p></div>
+  </div>
   <div id="walk"></div>
-  <p class="tiny">A toy network with three ReLUs, bounded live in the browser; ours has 5,152, bounded the same way.</p>
   <p class="res-cite">Zhang et al., NeurIPS 2018 (CROWN); Xu et al., NeurIPS 2020 (auto_LiRPA).</p>
 </section>
 
@@ -520,7 +528,6 @@
     <div class="row fragment" data-fragment-index="4">City road, mixed-trained</div>
     <div class="cell odd fragment" data-fragment-index="4"><b>not certified</b><span>drove: pass</span></div><div class="cell odd fragment" data-fragment-index="4"><b>not certified</b><span>drove: pass</span></div><div class="cell ok fragment" data-fragment-index="4"><b>certified</b><span>drove: pass</span></div>
   </div>
-  <p class="small fragment">Gray with a gold edge: no single strength breaks it, so it drove clean. Strengths that change from place to place do push it out, and the bound found them.</p>
 
   <p class="res-cite">Ghalan, Rodgers, Asher, 2026, arXiv 2609.10951, §4.2 Verification, Table 2.</p>
 </section>
@@ -643,6 +650,21 @@ Reveal.initialize({
 
   DeckMath.renderMath(document.querySelector(".reveal .slides"));
   Widgets.Relu(document.getElementById("relu"));
+  // CROWN's two lines for the slider's neuron, written out on the right of the slide
+  (function () {
+    const host = document.getElementById("relu"), out = document.getElementById("relu-live");
+    if (!host || !out) return;
+    const [il, iu] = host.querySelectorAll("input[type=range]");
+    const f = (v, d) => (+v).toFixed(d).replace("-", "−");
+    const upd = () => {
+      const l = +il.value, u = +iu.value, R = Crown.relax(l, u);
+      out.innerHTML = R.state === "on" ? "ReLU(<i>n</i>) = <i>n</i>: exact"
+        : R.state === "off" ? "ReLU(<i>n</i>) = 0: exact"
+        : `${R.sl ? "<i>n</i>" : "0"} ≤ ReLU(<i>n</i>) ≤ ${f(R.su, 2)}(<i>n</i> + ${f(-l, 1)})`;
+    };
+    [il, iu].forEach(i => i.addEventListener("input", upd));
+    upd();
+  })();
 
   const fogOut = document.getElementById("fog-out"), d1 = DATA.crown_1d;
   const trace = d1 && Teach.Trace(document.getElementById("fog-trace"), { samples: d1.poses[0].samples, tol: d1.meta.delta_tol });
@@ -665,7 +687,7 @@ Reveal.initialize({
     }
   });
 
-  const bnb = Bnb1d.mount(document.getElementById("bnb1d"), { seed: 44, deltaFrac: 0.8, data: d1, height: 380, poseIndex: +(Q.get("pose") || 0),
+  const bnb = Bnb1d.mount(document.getElementById("bnb1d"), { seed: 44, deltaFrac: 0.8, data: d1, height: 380, picker: false, poseIndex: +(Q.get("pose") || 0),
     onReady: () => { for (let i = 0; i < +(Q.get("bnb") || 0); i++) bnb.splitAll(); } });
 
   Teach.Walkback(document.getElementById("walk"), { stage: +(Q.get("walk") || 0) });
