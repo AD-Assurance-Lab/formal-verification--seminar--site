@@ -340,3 +340,12 @@ html.print-pdf .reveal #activity1 .act-pic, html.print-pdf .reveal #activity1 .a
 .reveal #activity1 .act-map { gap: 1.5em .3em; }
 .reveal #activity1 .act-qa > li { margin-bottom: 1.4em; }
 .reveal #activity1 .act-punch { position: absolute; left: 0; right: 0; bottom: .3em; margin: 0; }
+/* night clip: neutral labels on the video, the verdicts colored and revealed after it plays */
+.reveal .pill.neutral { background: rgba(31,26,23,.78); }
+.reveal .clip-results { display: grid; grid-template-columns: 1008fr 960fr; font-size: .7em; font-weight: 700; margin-top: .4em; }
+.reveal .clip-results p { margin: 0; }
+/* the 10^133 slide: road with camera images, a fog ladder, then the count */
+.reveal #count .count-line { font-size: .66em; line-height: 1.3; margin: .3em 0 .25em; color: var(--ink); }
+.reveal #count .count-fig { width: 100%; height: auto; display: block; }
+.reveal #count .count-total { display: flex; align-items: center; justify-content: center; gap: .5em; margin-top: .2em; }
+.reveal #count .count-total .big-number { font-size: 2.6em; margin: 0; line-height: 1; }

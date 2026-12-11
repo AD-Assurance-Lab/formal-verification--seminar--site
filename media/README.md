@@ -85,7 +85,7 @@ all-hands deck's assets (`eic--all-hands--main/assets/wmu-logo-white.png`).
 
 Each 20.0 s, 400 frames at 20 fps, real time, H.264 (yuv420p, CRF 24, CRF 23 for the side by
 side, with light `hqdn3d` denoising of render grain), no audio. 1920x1080, 9.7 MB and 9.4 MB; side by side
-1920x540, 8.0 MB, 60 fps. Posters are the frame at 5.0 s (`*_poster.jpg`).
+1968x540, 7.1 MB, 60 fps: the two 960-wide halves with a 48-px gap in the slide background color #FBFAF8 between them (re-encoded from the 1920-wide hstack, libx264 CRF 20; the poster got the same gap). Posters are the frame at 5.0 s (`*_poster.jpg`).
 
 The side by side (and its poster) is a replay, not the original recording. The recording shook:
 `drive_clip.py` aimed the chase camera along the route tangent at the nearest route point and rode it
