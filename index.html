@@ -405,7 +405,7 @@
         <div class="cr-unstable"><b>Unstable</b><i>\( l &lt; 0 &lt; u \)</i><span>it bends inside \( [l, u] \): two straight lines fence it in</span></div>
       </div>
       <div class="cr-eq"><p class="cr-eq-k">This neuron, from the sliders</p><p class="cr-live" id="relu-live" aria-hidden="true"></p>
-        <p>The shaded triangle is extra room: values the network never makes. The bound gets looser, never wrong.</p></div>
+        <p>CROWN passes these two lines on to the next layer, not a set of numbers. The slack between them is room for values ReLU never takes: looser, never wrong.</p></div>
     </div>
   </div>
   <p class="act-punch cr-take">Narrower set → narrower \( [l, u] \) → smaller triangles</p>
@@ -413,13 +413,13 @@
 </section>
 
 <section data-part="method" id="walk-slide">
-  <h2>Walk back through the network: two lines in \( s \)</h2>
-  <div class="wb-top">
-    <div class="wb-box"><p class="wb-k">Goal: two lines in \( s \) that fence in the output</p>
-      \[ a_L\, s + d_L \;\le\; \Delta(s) \;\le\; a_U\, s + d_U \quad \text{for every } s \text{ in the set} \]</div>
-    <div class="wb-box"><p class="wb-k">One layer of 3 neurons, side by side</p>
-      <p>Each sees the same \( s \); the output adds them with weights. Swap each ReLU for one of its lines, add up, and the result is a line in \( s \).</p></div>
-  </div>
+  <h2>Walk back: add up each ReLU's two lines</h2>
+  <ol class="wb-steps">
+    <li><b>1</b>Each ReLU gets its upper and lower line (last slide)</li>
+    <li><b>2</b>Multiply by the output weight and add them up</li>
+    <li><b>3</b><span>The sum is an upper and a lower line for \( \Delta \)</span></li>
+    <li class="wb-why"><b>?</b>Loose because every triangle's slack adds up</li>
+  </ol>
   <div id="walk"></div>
   <p class="res-cite">Zhang et al., NeurIPS 2018 (CROWN); Xu et al., NeurIPS 2020 (auto_LiRPA).</p>
 </section>
@@ -452,27 +452,11 @@
       </div>
     </div>
     <div>
-      <svg class="act-fig fragment" data-fragment-index="2" viewBox="0 0 600 262" role="img" aria-label="Steering change against fog strength at two spots. Spot A rises from 0 to 1.4 at strength 0.2, then falls to 0.2 at strength 1. Spot B rises from 0 to 1.2 at strength 0.8, then falls to 1.0 at strength 1. The average must stay at or below 1.">
-        <g stroke="#E4DED8" stroke-width="1.5"><line x1="170" x2="170" y1="15" y2="205"/><line x1="270" x2="270" y1="15" y2="205"/><line x1="370" x2="370" y1="15" y2="205"/><line x1="470" x2="470" y1="15" y2="205"/><line x1="570" x2="570" y1="15" y2="205"/></g>
-        <rect x="70" y="78.3" width="500" height="105.6" fill="#FCEFB4" opacity=".7"/>
-        <line x1="70" x2="570" y1="78.3" y2="78.3" stroke="#C9A400" stroke-width="2"/>
-        <text class="w-lab" x="196" y="178" style="fill:#8A6D00">the average must stay ≤ 1</text>
-        <line x1="70" x2="570" y1="183.9" y2="183.9" stroke="#B9B0A9" stroke-width="1.5"/>
-        <line x1="70" x2="70" y1="15" y2="205" class="w-axis"/><line x1="70" x2="570" y1="205" y2="205" class="w-axis"/>
-        <g class="w-lab" text-anchor="end"><text x="62" y="84">1</text><text x="62" y="137">0.5</text><text x="62" y="190">0</text></g>
-        <g class="w-lab" text-anchor="middle"><text x="70" y="227">0</text><text x="170" y="227">0.2</text><text x="270" y="227">0.4</text><text x="370" y="227">0.6</text><text x="470" y="227">0.8</text><text x="570" y="227">1</text><text x="320" y="252">fog strength s at that spot</text></g>
-        <text class="w-lab" x="18" y="110" transform="rotate(-90 18 110)" text-anchor="middle">steering change</text>
-        <polyline points="70,183.9 170,36.1 570,162.8" fill="none" stroke="#532E1F" stroke-width="4"/>
-        <polyline points="70,183.9 470,57.2 570,78.3" fill="none" stroke="#C9A400" stroke-width="4" stroke-dasharray="12 7"/>
-        <g class="w-lab-ink"><text x="104" y="70">A</text><text x="300" y="150" style="fill:#9A7B00">B</text>
-          <text x="186" y="34">1.4</text><text x="540" y="186">0.2</text><text x="470" y="44" text-anchor="middle">1.2</text><text x="575" y="100" text-anchor="end">1.0</text></g>
-        <g class="fragment" data-fragment-index="4" fill="#1F1A17">
-          <g stroke="#1F1A17" stroke-width="1.5" stroke-dasharray="3 4"><line x1="170" x2="170" y1="36" y2="183"/><line x1="470" x2="470" y1="57" y2="183"/></g>
-          <circle cx="170" cy="36.1" r="6"/><circle cx="170" cy="141.7" r="6"/><circle cx="470" cy="120.6" r="6"/><circle cx="470" cy="57.2" r="6"/>
-          <text class="w-lab-ink" x="178" y="162">0.3</text><text class="w-lab-ink" x="480" y="108">0.5</text></g>
-        <g class="fragment" data-fragment-index="6">
-          <circle cx="170" cy="36.1" r="11" fill="none" stroke="#B3261E" stroke-width="4"/><circle cx="470" cy="57.2" r="11" fill="none" stroke="#B3261E" stroke-width="4"/>
-          <text class="w-lab-ink" x="320" y="30" text-anchor="middle" style="fill:#B3261E">(1.4 + 1.2) / 2 = 1.3</text></g>
+      <svg class="act-fig fragment" data-fragment-index="2" viewBox="0 0 600 290" role="img" aria-label="Two graphs of steering change against fog strength, one per spot. Pond A rises from 0 to 1.4 at fog 0.2, then falls to 0.2 at fog 1. Pasture B rises from 0 to 1.2 at fog 0.8, then falls to 1.0 at fog 1. Each spot has its own fog dial.">
+        <g><text class="w-lab-ink" x="170" y="18" text-anchor="middle">Pond A</text><line x1="60" x2="280" y1="136.7" y2="136.7" stroke="#E4DED8" stroke-width="1.5"/><line x1="60" x2="280" y1="83.3" y2="83.3" stroke="#E4DED8" stroke-width="1.5"/><line x1="60" x2="280" y1="30.0" y2="30.0" stroke="#E4DED8" stroke-width="1.5"/><line x1="60" x2="60" y1="28" y2="190" class="w-axis"/><line x1="60" x2="280" y1="190" y2="190" class="w-axis"/><g class="w-lab" text-anchor="end"><text x="54" y="196.0">0</text><text x="54" y="142.7">0.5</text><text x="54" y="89.3">1</text><text x="54" y="36.0">1.5</text></g><g class="w-lab" text-anchor="middle"><text x="60" y="212">0</text><text x="170" y="212">0.5</text><text x="280" y="212">1</text><text x="170" y="238">fog at the pond, s<tspan dy="6" font-size="15">A</tspan></text></g><polyline points="60.0,190.0 104.0,40.7 280.0,168.7" fill="none" stroke="#532E1F" stroke-width="4"/></g>
+        <g><text class="w-lab-ink" x="470" y="18" text-anchor="middle">Pasture B</text><line x1="360" x2="580" y1="136.7" y2="136.7" stroke="#E4DED8" stroke-width="1.5"/><line x1="360" x2="580" y1="83.3" y2="83.3" stroke="#E4DED8" stroke-width="1.5"/><line x1="360" x2="580" y1="30.0" y2="30.0" stroke="#E4DED8" stroke-width="1.5"/><line x1="360" x2="360" y1="28" y2="190" class="w-axis"/><line x1="360" x2="580" y1="190" y2="190" class="w-axis"/><g class="w-lab" text-anchor="end"><text x="354" y="196.0">0</text><text x="354" y="142.7">0.5</text><text x="354" y="89.3">1</text><text x="354" y="36.0">1.5</text></g><g class="w-lab" text-anchor="middle"><text x="360" y="212">0</text><text x="470" y="212">0.5</text><text x="580" y="212">1</text><text x="470" y="238">fog at the pasture, s<tspan dy="6" font-size="15">B</tspan></text></g><polyline points="360.0,190.0 536.0,62.0 580.0,83.3" fill="none" stroke="#C9A400" stroke-width="4" stroke-dasharray="12 7"/></g>
+        <g class="fragment" data-fragment-index="4"><circle cx="104.0" cy="40.7" r="6" fill="#1F1A17"/><text class="w-lab-ink" x="114.0" y="44.7" text-anchor="start">1.4</text><circle cx="236.0" cy="136.7" r="6" fill="#1F1A17"/><text class="w-lab-ink" x="236.0" y="124.7" text-anchor="middle">0.5</text><circle cx="404.0" cy="158.0" r="6" fill="#1F1A17"/><text class="w-lab-ink" x="404.0" y="146.0" text-anchor="middle">0.3</text><circle cx="536.0" cy="62.0" r="6" fill="#1F1A17"/><text class="w-lab-ink" x="526.0" y="52.0" text-anchor="end">1.2</text><g class="w-lab" text-anchor="middle"><text x="104" y="183">0.2</text><text x="236" y="183">0.8</text><text x="404" y="183">0.2</text><text x="536" y="183">0.8</text></g></g>
+        <g class="fragment" data-fragment-index="6"><circle cx="104.0" cy="40.7" r="12" fill="none" stroke="#B3261E" stroke-width="4"/><circle cx="536.0" cy="62.0" r="12" fill="none" stroke="#B3261E" stroke-width="4"/><text class="w-lab-ink" x="320.0" y="282.0" text-anchor="middle" style="fill:#B3261E">patchy: (1.4 + 1.2) / 2 = 1.3 &gt; 1</text></g>
       </svg>
       <div class="fragment" data-fragment-index="3">
         <p class="act-big-q fragment highlight-red q-glow" data-fragment-index="7">Send the Eggspress past the pond and pasture?<span class="fragment act-big-a" data-fragment-index="8">Not yet: eggs could spill</span></p>
@@ -492,8 +476,8 @@
 <section data-part="results" id="results-intro">
   <h2>Our study: 12 test cases in CARLA 0.9.16</h2>
   <div class="ri-cards">
-    <figure><img src="media/chase_poseA_clear.jpg" alt="Chase view of the car on the Town04 highway in clear weather."><img class="ri-map" src="media/paper/routes_town04.png" alt="Map of the Town04 highway loop."><figcaption><b>Highway</b> (Town04): 1.78 mi, both directions</figcaption></figure>
-    <figure><img src="media/clip_fog_mixed-trained_t06_poster.jpg" alt="Chase view of the car on the Town06 city road in fog."><img class="ri-map" src="media/paper/routes_town06.png" alt="Map of the Town06 city-road lap."><figcaption><b>City road</b> (Town06): 1.42 mi lap</figcaption></figure>
+    <figure><img src="media/chase_poseA_clear.jpg" alt="Chase view of the car on the Town04 highway in clear weather."><img class="ri-map" src="media/paper/routes_town04.png" alt="Map of the Town04 highway loop."><figcaption><b>Highway</b> (Town04): 1.78 mi lap</figcaption></figure>
+    <figure><img src="media/chase_t06_clear.jpg" alt="Chase view of the car on the Town06 city road in clear weather."><img class="ri-map" src="media/paper/routes_town06.png" alt="Map of the Town06 city-road lap."><figcaption><b>City road</b> (Town06): 1.42 mi lap</figcaption></figure>
     <figure><img src="media/model3_rear.jpg" alt="The Tesla Model 3 from behind, in CARLA."><figcaption><b>Tesla Model 3</b>, 20 mph; one front camera, 640 × 480; steers 5 times a second</figcaption></figure>
   </div>
   <div class="ri-cases fragment" data-fragment-index="1">
@@ -503,30 +487,30 @@
     <div class="ri-total"><b>12 test cases</b></div>
   </div>
   <div class="ri-two">
-    <div class="fragment" data-fragment-index="2"><p class="ri-k">Drive it</p><p>3 laps at the full condition. <strong>Pass:</strong> never out of the lane.</p></div>
-    <div class="fragment" data-fragment-index="3"><p class="ri-k">Prove it</p><p>CROWN over every fog at every image. <strong>Certified:</strong> within 0.84°.</p></div>
+    <div class="fragment" data-fragment-index="2"><p class="ri-k">CARLA test drive</p><p>3 laps at the full condition. <strong>Pass:</strong> never out of the lane.</p></div>
+    <div class="fragment" data-fragment-index="3"><p class="ri-k">Formal verification</p><p>CROWN over every fog strength at every image. <strong>Certified:</strong> always within 0.84°.</p></div>
   </div>
   <p class="res-cite">Ghalan, Rodgers, Asher, 2026, arXiv 2609.10951, §3.1 Simulator, Vehicle, and ODD; Fig. 1.</p>
 </section>
 
 <section data-part="results" id="drive-results">
-  <h2>Driving: the clear-trained AIs leave the lane</h2>
-  <div class="co-wrap"><svg class="co-fig" viewBox="0 0 1825 874" role="img" aria-label="Four plots of cross-track error against distance along the route, with the 2.19 foot budget dashed. Highway, clear-trained: night and low sun cross the budget early; fog stays below. City road, clear-trained: fog, night and low sun all cross within the first 0.05 mile. Both mixed-trained models stay below the budget the whole way."><image href="media/paper/cte_both.png" width="1825" height="874"/><defs><marker id="co-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/></marker></defs><g class="fragment co-neutral" data-fragment-index="1"><line x1="365" y1="540" x2="365" y2="548" class="co-ar" marker-end="url(#co-head)"/><rect x="200" y="488" width="330" height="52" rx="10" class="co-box"/><text x="365.0" y="524" text-anchor="middle" class="co-t">2.19 ft = 0.668 m budget</text></g><g class="fragment " data-fragment-index="2"><line x1="470" y1="108" x2="215" y2="104" class="co-ar" marker-end="url(#co-head)"/><line x1="560" y1="134" x2="392" y2="112" class="co-ar" marker-end="url(#co-head)"/><rect x="470" y="82" width="420" height="52" rx="10" class="co-box"/><text x="680.0" y="118" text-anchor="middle" class="co-t">Night, low sun: out of lane</text></g><g class="fragment co-good" data-fragment-index="3"><line x1="700" y1="218" x2="700" y2="255" class="co-ar" marker-end="url(#co-head)"/><rect x="500" y="166" width="390" height="52" rx="10" class="co-box"/><text x="695.0" y="202" text-anchor="middle" class="co-t">Fog: under budget, passes</text></g><g class="fragment " data-fragment-index="4"><line x1="1150" y1="114" x2="1122" y2="108" class="co-ar" marker-end="url(#co-head)"/><rect x="1150" y="88" width="640" height="52" rx="10" class="co-box"/><text x="1470.0" y="124" text-anchor="middle" class="co-t">Fog, night, low sun: out within 0.05 mi</text></g><g class="fragment co-good" data-fragment-index="5"><line x1="560" y1="620" x2="420" y2="672" class="co-ar" marker-end="url(#co-head)"/><line x1="1260" y1="620" x2="1360" y2="660" class="co-ar" marker-end="url(#co-head)"/><rect x="560" y="568" width="700" height="52" rx="10" class="co-box"/><text x="910.0" y="604" text-anchor="middle" class="co-t">Trained on all 4 conditions: always in the lane</text></g></svg></div>
+  <h2>CARLA test drives: the clear-trained AIs leave the lane</h2>
+  <div class="co-wrap"><svg class="co-fig" viewBox="0 0 1825 874" role="img" aria-label="Four plots of cross-track error against distance along the route, with the 2.19 foot budget dashed. Highway, clear-trained: night and low sun cross the budget early; fog stays below. City road, clear-trained: fog, night and low sun all cross within the first 0.05 mile. Both mixed-trained models stay below the budget the whole way."><image href="media/paper/cte_both.png" width="1825" height="874"/><rect class="fragment fade-out" data-fragment-index="5" x="0" y="440" width="1825" height="434" fill="#FBFAF8"/><defs><marker id="co-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/></marker></defs><g class="fragment co-neutral" data-fragment-index="1"><line x1="1560" y1="166" x2="1560" y2="156" class="co-ar" marker-end="url(#co-head)"/><rect x="1380" y="166" width="360" height="52" rx="10" class="co-box"/><text x="1560" y="202" text-anchor="middle" class="co-t">2.19 ft = 0.668 m budget</text></g><g class="fragment " data-fragment-index="2"><line x1="470" y1="108" x2="215" y2="104" class="co-ar" marker-end="url(#co-head)"/><line x1="560" y1="134" x2="392" y2="112" class="co-ar" marker-end="url(#co-head)"/><rect x="470" y="82" width="420" height="52" rx="10" class="co-box"/><text x="680.0" y="118" text-anchor="middle" class="co-t">Night, low sun: out of lane</text></g><g class="fragment co-good" data-fragment-index="3"><line x1="700" y1="218" x2="700" y2="255" class="co-ar" marker-end="url(#co-head)"/><rect x="500" y="166" width="390" height="52" rx="10" class="co-box"/><text x="695.0" y="202" text-anchor="middle" class="co-t">Fog: under budget, passes</text></g><g class="fragment " data-fragment-index="4"><line x1="1150" y1="114" x2="1122" y2="108" class="co-ar" marker-end="url(#co-head)"/><rect x="1150" y="88" width="640" height="52" rx="10" class="co-box"/><text x="1470.0" y="124" text-anchor="middle" class="co-t">Fog, night, low sun: out within 0.05 mi</text></g><g class="fragment co-good" data-fragment-index="6"><line x1="560" y1="620" x2="420" y2="672" class="co-ar" marker-end="url(#co-head)"/><line x1="1260" y1="620" x2="1360" y2="660" class="co-ar" marker-end="url(#co-head)"/><rect x="560" y="568" width="700" height="52" rx="10" class="co-box"/><text x="910.0" y="604" text-anchor="middle" class="co-t">Trained on all 4 conditions: always in the lane</text></g></svg></div>
   <p class="res-cite">Ghalan, Rodgers, Asher, 2026, arXiv 2609.10951, §4.1 Closed-Loop Driving, Fig. 5.</p>
 </section>
 
 <section data-part="results" id="results">
-  <h2>Side by side: the proof agreed with driving in 10 of 12</h2>
-  <div class="matrix" role="table" aria-label="Formal verification beside closed-loop driving for four models and three conditions">
+  <h2>Formal verification agreed with CARLA test drives in 10 of 12</h2>
+  <div class="matrix" role="table" aria-label="Formal verification beside CARLA test drives for four models and three conditions">
     <div class="h"></div><div class="h">fog</div><div class="h">night</div><div class="h">low sun</div>
-    <div class="row fragment" data-fragment-index="1">Highway, clear-trained</div>
-    <div class="cell ok fragment" data-fragment-index="1"><b>certified</b><span>drove: pass</span></div><div class="cell no fragment" data-fragment-index="1"><b>not certified</b><span>drove: fail</span></div><div class="cell no fragment" data-fragment-index="1"><b>not certified</b><span>drove: fail</span></div>
-    <div class="row fragment" data-fragment-index="2">Highway, mixed-trained</div>
-    <div class="cell ok fragment" data-fragment-index="2"><b>certified</b><span>drove: pass</span></div><div class="cell ok fragment" data-fragment-index="2"><b>certified</b><span>drove: pass</span></div><div class="cell ok fragment" data-fragment-index="2"><b>certified</b><span>drove: pass</span></div>
-    <div class="row fragment" data-fragment-index="3">City road, clear-trained</div>
-    <div class="cell no fragment" data-fragment-index="3"><b>not certified</b><span>drove: fail</span></div><div class="cell no fragment" data-fragment-index="3"><b>not certified</b><span>drove: fail</span></div><div class="cell no fragment" data-fragment-index="3"><b>not certified</b><span>drove: fail</span></div>
-    <div class="row fragment" data-fragment-index="4">City road, mixed-trained</div>
-    <div class="cell odd fragment" data-fragment-index="4"><b>not certified</b><span>drove: pass</span></div><div class="cell odd fragment" data-fragment-index="4"><b>not certified</b><span>drove: pass</span></div><div class="cell ok fragment" data-fragment-index="4"><b>certified</b><span>drove: pass</span></div>
+    <div class="row">Highway, clear-trained</div>
+    <div class="slot"><div class="cell ok fragment" data-fragment-index="1"><span>CARLA test drive: <b>pass</b></span><span>Formal verification: <b>certified</b></span></div></div><div class="slot"><div class="cell no fragment" data-fragment-index="1"><span>CARLA test drive: <b>fail</b></span><span>Formal verification: <b>not certified</b></span></div></div><div class="slot"><div class="cell no fragment" data-fragment-index="1"><span>CARLA test drive: <b>fail</b></span><span>Formal verification: <b>not certified</b></span></div></div>
+    <div class="row">Highway, mixed-trained</div>
+    <div class="slot"><div class="cell ok fragment" data-fragment-index="2"><span>CARLA test drive: <b>pass</b></span><span>Formal verification: <b>certified</b></span></div></div><div class="slot"><div class="cell ok fragment" data-fragment-index="2"><span>CARLA test drive: <b>pass</b></span><span>Formal verification: <b>certified</b></span></div></div><div class="slot"><div class="cell ok fragment" data-fragment-index="2"><span>CARLA test drive: <b>pass</b></span><span>Formal verification: <b>certified</b></span></div></div>
+    <div class="row">City road, clear-trained</div>
+    <div class="slot"><div class="cell no fragment" data-fragment-index="3"><span>CARLA test drive: <b>fail</b></span><span>Formal verification: <b>not certified</b></span></div></div><div class="slot"><div class="cell no fragment" data-fragment-index="3"><span>CARLA test drive: <b>fail</b></span><span>Formal verification: <b>not certified</b></span></div></div><div class="slot"><div class="cell no fragment" data-fragment-index="3"><span>CARLA test drive: <b>fail</b></span><span>Formal verification: <b>not certified</b></span></div></div>
+    <div class="row">City road, mixed-trained</div>
+    <div class="slot"><div class="cell odd fragment" data-fragment-index="4"><span>CARLA test drive: <b>pass</b></span><span>Formal verification: <b>not certified</b></span></div></div><div class="slot"><div class="cell odd fragment" data-fragment-index="4"><span>CARLA test drive: <b>pass</b></span><span>Formal verification: <b>not certified</b></span></div></div><div class="slot"><div class="cell ok fragment" data-fragment-index="4"><span>CARLA test drive: <b>pass</b></span><span>Formal verification: <b>certified</b></span></div></div>
   </div>
 
   <p class="res-cite">Ghalan, Rodgers, Asher, 2026, arXiv 2609.10951, §4.2 Verification, Table 2.</p>
@@ -536,59 +520,49 @@
   <h2>How far the bound reaches, in tolerances</h2>
   <img class="paper-legend" src="media/paper/cert_bounds_legend.png" alt="Legend: black bar, certified; red bar, not certified; green band, within tolerance, from minus 1 to 1.">
   <div class="paper-pair">
-    <figure class="fragment" data-fragment-index="1"><figcaption>Highway: 4 of 6 certified</figcaption><img src="media/paper/cert_bounds_town04.png" alt="Highway: certified bounds for six test cases in tolerance units. Clear-trained fog sits inside minus 1 to 1; clear-trained night and low sun extend past it, to about minus 4.3 and plus 1.5. All three mixed-trained bars sit inside."></figure>
-    <figure class="fragment" data-fragment-index="2"><figcaption>City road: 1 of 6 certified (axis 5× wider)</figcaption><img src="media/paper/cert_bounds_town06.png" alt="City road: certified bounds for six test cases in tolerance units, on an axis from minus 13 to plus 10. All three clear-trained bars and mixed-trained fog and night extend outside minus 1 to 1; only mixed-trained low sun sits inside."></figure>
+    <figure><figcaption>Highway: 4 of 6 certified</figcaption><img src="media/paper/cert_bounds_town04.png" alt="Highway: certified bounds for six test cases in tolerance units. Clear-trained fog sits inside minus 1 to 1; clear-trained night and low sun extend past it, to about minus 4.3 and plus 1.5. All three mixed-trained bars sit inside."></figure>
+    <figure><figcaption>City road: 1 of 6 certified (axis 5× wider)</figcaption><img src="media/paper/cert_bounds_town06.png" alt="City road: certified bounds for six test cases in tolerance units, on an axis from minus 13 to plus 10. All three clear-trained bars and mixed-trained fog and night extend outside minus 1 to 1; only mixed-trained low sun sits inside."></figure>
   </div>
-  <p class="fragment br-take" data-fragment-index="3">Inside the green band: the steering stays within 0.84° for every fog at every image</p>
+  <p class="br-take">Inside the green band: the steering stays within 0.84° for every fog at every image</p>
   <p class="res-cite">Ghalan, Rodgers, Asher, 2026, arXiv 2609.10951, §4.2 Verification, Fig. 6.</p>
 </section>
 
 <section data-part="results" id="between-results">
   <h2>The failures were between the test cases</h2>
-  <div class="paper-pair between-pair">
-    <figure><figcaption>City road</figcaption><img src="media/paper/witness_town06.png" alt="City road: for each of six test cases, the steering bias at the full condition (circle), the worst single strength (square, with its strength s star) and the worst per-place profile (triangle). For the clear-trained model in fog and low sun the circle is inside the band but the square is outside."><img class="paper-legend" src="media/paper/witness_legend.png" alt="Legend: circle, rendered condition s equals 1; square, worst single strength; triangle, worst per pose; green band, within tolerance."></figure>
-    <div class="between-notes">
-      <div class="fragment" data-fragment-index="1"><strong>Clear-trained, fog:</strong> <span data-bt="fog"></span></div>
-      <div class="fragment" data-fragment-index="2"><strong>Clear-trained, low sun:</strong> <span data-bt="lowsun"></span></div>
-      <div class="fragment" data-fragment-index="3"><strong>Mixed-trained, fog and night:</strong> <span data-bt="mixed"></span></div>
-      <p class="fragment between-take" data-fragment-index="4">Testing the full condition would have missed these</p>
-    </div>
-  </div>
+  <div class="co-wrap bt-wrap"><svg class="co-fig bt-fig" viewBox="0 0 1970 560" role="img" aria-label="City road: for each of six test cases, the steering bias at the full condition (circle), the worst single strength (square, with its strength s star) and the worst per-image fog (triangle). For the clear-trained model in fog and low sun the circle is inside the band but the square is outside; for the mixed-trained model in fog and night the triangle is outside."><defs><marker id="co-head2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/></marker></defs><image href="media/paper/witness_town06.png" width="1167" height="556"/><g class="fragment" data-fragment-index="1"><line x1="1190" y1="56" x2="622" y2="62" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="10" width="780" height="100" rx="10" class="co-box"/><text x="1210" y="48" class="co-t">Clear-trained, fog</text><text x="1210" y="92" class="co-t2" data-bt="fog"></text></g><g class="fragment" data-fragment-index="2"><line x1="1190" y1="186" x2="488" y2="184" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="140" width="780" height="100" rx="10" class="co-box"/><text x="1210" y="178" class="co-t">Clear-trained, low sun</text><text x="1210" y="222" class="co-t2" data-bt="lowsun"></text></g><g class="fragment" data-fragment-index="3"><line x1="1190" y1="300" x2="972" y2="252" class="co-ar" marker-end="url(#co-head2)"/><line x1="1190" y1="340" x2="592" y2="300" class="co-ar" marker-end="url(#co-head2)"/><rect x="1190" y="270" width="780" height="100" rx="10" class="co-box"/><text x="1210" y="308" class="co-t">Mixed-trained, fog and night</text><text x="1210" y="352" class="co-t2" data-bt="mixed"></text></g></svg></div>
+  <img class="paper-legend bt-legend" src="media/paper/witness_legend.png" alt="Legend: circle, full condition s equals 1; square, worst single strength; triangle, worst per image; green band, within tolerance.">
+  <p class="act-punch bt-take">Formal verification found failures that traditional testing would have missed</p>
   <p class="res-cite">Ghalan, Rodgers, Asher, 2026, arXiv 2609.10951, §4.3 Between the Test Cases, Fig. 7b.</p>
 </section>
 
 <section data-part="conclusion" id="summary">
   <h2>Summary</h2>
-  <div class="sum-two">
-    <div class="sum-col">
-      <p class="sum-k">How</p>
-      <p><b>AI:</b> a small 5-layer ReLU network, a formula from camera image to steering</p>
-      <p><b>Disturbance:</b> one fog, night or low-sun dial per camera image, 133 on the city road</p>
-      <p><b>Tolerance:</b> bicycle model → average steering change ≤ 0.84°</p>
-      <p><b>Proof:</b> CROWN bounds every setting of every dial at once, in minutes</p>
-    </div>
-    <div class="sum-col">
-      <p class="sum-k">What we found</p>
-      <p><b>Highway:</b> proof and driving agreed in 6 of 6</p>
-      <p><b>City road:</b> agreed in 4 of 6; the other 2 drove clean but fail under patchy fog</p>
-      <p><b>Between the tests:</b> the clear-trained AI fails at fog levels a full-condition test never tries</p>
-    </div>
+  <p class="sum-h">Method</p>
+  <ol class="sum-flow">
+    <li><b>1</b><strong>AI as a formula</strong><span>5-layer ReLU network: camera image in, steering out</span></li>
+    <li><b>2</b><strong>One dial per image</strong><span>fog, night or low sun, set separately at all 133 images</span></li>
+    <li><b>3</b><strong>Tolerance</strong><span>bicycle model: average steering change ≤ 0.84°</span></li>
+    <li><b>4</b><strong>CROWN + splitting</strong><span>bounds every setting of every dial at once</span></li>
+  </ol>
+  <p class="sum-h">Results: 12 test cases, 2 roads, 2 AIs, 3 conditions</p>
+  <div class="sum-stats">
+    <div class="sum-agree"><em>10 of 12</em><span>same verdict as the CARLA test drives</span></div>
+    <div class="sum-miss"><em>2</em><span>failures the test drives passed: patchy fog and night, city road</span></div>
+    <div class="sum-miss"><em>Between</em><span>failures at fog levels a full-strength test never tries</span></div>
   </div>
+  <p class="act-punch sum-take">Formal verification matched the test drives and found failures they missed</p>
 </section>
 
 <section data-part="conclusion" id="takeaways" class="dark" data-background-color="#15110F" data-background-image="media/chase_poseA_clear.jpg" data-background-opacity=".35">
   <div class="scrim"></div>
   <div class="vcw concl">
-  <p class="concl-big">AI can be built to be verifiable by design, so its performance is proven and transparent, not just tested.</p>
-  <p class="kicker">Where this goes next</p>
-  <ul class="next-list">
-    <li>Braking and swerving around sudden hazards</li>
-    <li>Several disturbances at once: fog at night</li>
-    <li>Maps of exactly which conditions are proven safe</li>
-    <li>Proofs checked on a real car at a test track</li>
-  </ul>
+  <p class="concl-big">AI can be built to be verifiable by design so its performance is proven and transparent instead of just tested.</p>
+  <div class="concl-links">
+    <p><span>Paper</span>arxiv.org/abs/2609.10951</p>
+    <p><span>Code</span>github.com/AD-Assurance-Lab/formal-verification--steering--code</p>
   </div>
-  <p class="res-cite">Ghalan, Rodgers, Asher, 2026, arXiv 2609.10951 · code: github.com/AD-Assurance-Lab/formal-verification--steering--code</p>
+  </div>
+  <p class="res-cite">Ghalan, Rodgers, Asher, 2026, arXiv 2609.10951.</p>
 </section>
 
 </div></div>
@@ -744,10 +718,10 @@ Reveal.initialize({
     const R = DATA.paper_results, sec = document.getElementById("between-results");
     if (!R || !sec) return;
     const row = (m, c) => R.arterial.find(r => r.model === m && r.condition === c), n = v => Math.abs(v).toFixed(2);
-    const one = r => `${n(r.rendered)} at the full condition, but ${n(r.worst_single)} at s = ${r.s_star.toFixed(2)}: outside`;
+    const one = r => `${n(r.rendered)} at full strength, but ${n(r.worst_single)} at s = ${r.s_star.toFixed(2)}: outside`;
     const mf = row("mixed-trained", "fog"), mn = row("mixed-trained", "night");
     const txt = { fog: one(row("clear-trained", "fog")), lowsun: one(row("clear-trained", "low sun")),
-      mixed: `drove clean, but fog chosen image by image reaches ${n(mf.per_pose)} and ${n(mn.per_pose)}: outside` };
+      mixed: `test drives passed; patchy fog reaches ${n(mf.per_pose)} and ${n(mn.per_pose)}: outside` };
     sec.querySelectorAll("[data-bt]").forEach(e => (e.textContent = txt[e.dataset.bt]));
   })();
 

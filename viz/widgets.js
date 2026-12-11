@@ -136,17 +136,21 @@
       const plot = el("g", { "clip-path": `url(#${host.id}-clip)` }, g);
       el("line", { x1: X(-4.5), x2: X(4.5), y1: Y(0), y2: Y(0), class: "w-axis" }, plot);
       el("line", { x1: X(0), x2: X(0), y1: Y(-2.4), y2: Y(4.4), class: "w-axis" }, plot);
-      el("rect", { x: X(l), y: Y(4.4), width: X(u) - X(l), height: Y(-2.4) - Y(4.4), class: "w-range" }, plot);
+      [l, u].forEach(v => el("line", { x1: X(v), x2: X(v), y1: Y(4.4), y2: Y(-2.4), stroke: "#B9B0A9", "stroke-width": 1.5, "stroke-dasharray": "5 5" }, plot));
       if (R.state === "unstable") {
         const up = n => R.su * n + R.tu, lo = n => R.sl * n;
         el("polygon", { points: [[l, up(l)], [u, up(u)], [u, lo(u)], [l, lo(l)]].map(([n, a]) => `${X(n)},${Y(a)}`).join(" "), class: "w-tri" }, plot);
         el("line", { x1: X(l), y1: Y(up(l)), x2: X(u), y2: Y(up(u)), class: "w-upper" }, plot);
         el("line", { x1: X(l), y1: Y(lo(l)), x2: X(u), y2: Y(lo(u)), class: "w-lower" }, plot);
+        el("text", { x: X(u) + 8, y: Y(up(u)) - 6, class: "w-small", style: "fill:#B3261E;font-weight:700" }, g, "upper line");
+        el("text", { x: X(l) - 8, y: Y(lo(l)) + 6, "text-anchor": "end", class: "w-small", style: "fill:#2E7D4F;font-weight:700" }, g, "lower line");
+        el("text", { x: X(l / 2 + u / 2), y: Y((up(l / 2 + u / 2) + lo(l / 2 + u / 2)) / 2) + 6, "text-anchor": "middle", class: "w-small", style: "fill:#8A6D00;font-weight:700" }, plot, "slack");
       }
       el("polyline", { points: `${X(-4.5)},${Y(0)} ${X(0)},${Y(0)} ${X(4.4)},${Y(4.4)}`, class: "w-curve" }, plot);
       el("text", { x: X(l), y: Y(-2.4) + 30, "text-anchor": "middle", class: "w-small" }, g, "l");
       el("text", { x: X(u), y: Y(-2.4) + 30, "text-anchor": "middle", class: "w-small" }, g, "u");
       el("text", { x: X(4.4), y: Y(0) - 10, "text-anchor": "end", class: "w-small" }, g, "n");
+      el("text", { x: X(0) + 8, y: Y(4.4) + 4, class: "w-small" }, g, "ReLU(n)");
       let msg;
       if (R.state === "on") msg = "Always on (l ≥ 0): the ReLU is exactly a = n. Nothing is lost.";
       else if (R.state === "off") msg = "Always off (u ≤ 0): the ReLU is exactly a = 0. Nothing is lost.";
