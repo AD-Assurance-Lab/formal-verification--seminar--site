@@ -660,3 +660,29 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal #whole-road .w-sep-grid { gap: 6px; }
 .reveal #whole-road .w-sep-mlab { font-size: .5em; }
 .reveal #whole-road .w-sep-cell .w-slider { font-size: .5em; }
+
+/* one citation style on every slide */
+.reveal .res-cite { position: absolute; right: 0; bottom: -.3em; margin: 0; font-size: .3em; color: var(--muted); }
+.reveal .dark .res-cite, .reveal section.dark .res-cite { color: rgba(255,255,255,.7); }
+
+/* CROWN's move: equation box, two-row table, stable/unstable cards, banner */
+.reveal #relu-slide .cr-side { display: flex; flex-direction: column; gap: .45em; font-size: .62em; }
+.reveal #relu-slide .cr-eq { border: 2px solid var(--brown); border-radius: 8px; background: #FFFDF5; padding: .2em .7em .35em; text-align: center; }
+.reveal #relu-slide .cr-eq .temml-display, .reveal #relu-slide .cr-eq math[display=block] { font-size: 1.25em; margin: .15em 0; }
+.reveal #relu-slide .cr-eq p { margin: 0; font-size: .8em; color: var(--muted); }
+.reveal #relu-slide .cr-table { border: 2px solid var(--gold); border-radius: 8px; border-collapse: separate; border-spacing: 0; width: 100%; background: #FFFDF5; font-size: .85em; }
+.reveal #relu-slide .cr-table td { padding: .25em .6em; border-top: 1px solid #E4DED8; }
+.reveal #relu-slide .cr-table tr:first-child td { border-top: 0; }
+.reveal #relu-slide .cr-table td:first-child { width: 1%; white-space: nowrap; }
+.reveal #relu-slide .cr-cases { display: grid; grid-template-columns: 1fr 1fr; gap: .5em; }
+.reveal #relu-slide .cr-cases > div { border-radius: 8px; padding: .35em .5em; text-align: center; display: flex; flex-direction: column; gap: .15em; font-size: .9em; }
+.reveal #relu-slide .cr-cases b { font-size: 1.1em; }
+.reveal #relu-slide .cr-cases span { font-size: .85em; }
+.reveal #relu-slide .cr-stable { background: #E3F1E8; border: 2px solid var(--proven); }
+.reveal #relu-slide .cr-stable b { color: var(--proven); }
+.reveal #relu-slide .cr-unstable { background: #FCEFB4; border: 2px solid var(--gold); }
+.reveal #relu-slide .cr-unstable b { color: var(--brown); }
+.reveal #relu-slide .cr-take { position: absolute; left: 0; right: 0; bottom: .2em; margin: 0; font-size: .74em; }
+.reveal #relu-slide .cr-take { bottom: .9em; }
+.reveal #relu-slide .cr-side { font-size: .72em; gap: .55em; }
+.reveal #relu-slide .cr-cases i { font-style: normal; }
