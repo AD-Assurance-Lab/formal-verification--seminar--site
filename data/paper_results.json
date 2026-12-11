@@ -1,0 +1,117 @@
+{
+ "meta": {
+  "source": "formal-verification--steering--code results/arterial/{certificate_town06,witness_full}.json",
+  "code_commit": "82c6286a8d5a1fc67001f9fbd0fb1f10c135b7b9",
+  "certificate_meta": {
+   "map": "Town06",
+   "checkpoints": {
+    "S_clear_t06": "S_clear_t06lap_168x56_w2_s0",
+    "S_mixed_t06": "S_mixed_t06lap_168x56_w4_s3"
+   },
+   "input_size": [
+    168,
+    56
+   ],
+   "relu": {
+    "S_clear_t06": 50944,
+    "S_mixed_t06": 101888
+   },
+   "nsplit": 16,
+   "stride": 8,
+   "tolerance": 0.012011303577323182,
+   "t_closed_loop_s": 1.85,
+   "lane_width_m": 3.5,
+   "cte_budget_m": 0.6679999999999999,
+   "lap_end_m": 2289.037517334472,
+   "cells_expected": 6,
+   "cells_scored": 6,
+   "git_commit": "412056e389577432c44bf320c053f5e1b35750d7",
+   "device": "cuda",
+   "torch": "2.13.0+cu130",
+   "numpy": "1.26.4",
+   "blind": "no truth table; agreement is not computable by this tool"
+  },
+  "units": "road-averaged steering bias / delta_tol",
+  "paper": "arXiv 2609.10951, Fig. 6b and Fig. 7b; Table 2"
+ },
+ "arterial": [
+  {
+   "model": "clear-trained",
+   "condition": "fog",
+   "certified": false,
+   "bound": [
+    -2.4346967265097224,
+    1.143866631959249
+   ],
+   "rendered": -0.6945694272810071,
+   "worst_single": -1.0088487743708816,
+   "s_star": 0.4137,
+   "per_pose": null
+  },
+  {
+   "model": "clear-trained",
+   "condition": "night",
+   "certified": false,
+   "bound": [
+    -13.059278088486327,
+    9.234190187667348
+   ],
+   "rendered": -2.2858083916146374,
+   "worst_single": -2.8817839479425347,
+   "s_star": 0.7668200000000001,
+   "per_pose": null
+  },
+  {
+   "model": "clear-trained",
+   "condition": "low sun",
+   "certified": false,
+   "bound": [
+    -2.7743135172378515,
+    1.1579698478887632
+   ],
+   "rendered": -0.3662562000241156,
+   "worst_single": -1.8653804162423653,
+   "s_star": 0.6047,
+   "per_pose": null
+  },
+  {
+   "model": "mixed-trained",
+   "condition": "fog",
+   "certified": false,
+   "bound": [
+    -0.4511970687191976,
+    1.2399913576275428
+   ],
+   "rendered": 0.0397752538030883,
+   "worst_single": 0.8453810204095206,
+   "s_star": 0.69698,
+   "per_pose": 1.1787947006108177
+  },
+  {
+   "model": "mixed-trained",
+   "condition": "night",
+   "certified": false,
+   "bound": [
+    -2.4069634743112194,
+    2.836103188205546
+   ],
+   "rendered": 0.2546897584020485,
+   "worst_single": -0.6552490065597343,
+   "s_star": 0.6780400000000001,
+   "per_pose": -1.2098974607802857
+  },
+  {
+   "model": "mixed-trained",
+   "condition": "low sun",
+   "certified": true,
+   "bound": [
+    -0.2156154109855389,
+    0.2991285247733876
+   ],
+   "rendered": 0.08270821884229455,
+   "worst_single": 0.08308683287886201,
+   "s_star": 0.9999,
+   "per_pose": null
+  }
+ ]
+}

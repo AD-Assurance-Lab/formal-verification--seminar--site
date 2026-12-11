@@ -260,7 +260,7 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 /* Eggspress activity slides: cartoon and question on the left, graph and answers on the right */
 .reveal .act-two { align-items: start; gap: 1.4em; }
 .reveal .act-pic { width: 100%; height: auto; display: block; margin: 0 0 .3em; border-radius: 8px; }
-.reveal #activity1 .act-pic { width: 76%; margin-left: auto; margin-right: auto; }
+.reveal :is(#activity1, #activity2) .act-pic { width: 76%; margin-left: auto; margin-right: auto; }
 
 /* title slide: presenter and student co-authors side by side */
 .reveal .authors { display: flex; gap: 2.6em; margin-top: 2em; font-size: .62em; line-height: 1.4; }
@@ -321,23 +321,23 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal svg.hagan text { font-family: var(--font); }
 
 /* warm-up, all on one slide: cartoon and story-to-math map on the left; graph and questions on the right */
-.reveal #activity1 .act1-grid { display: grid; grid-template-columns: .82fr 1fr; gap: 1em; align-items: start; margin-top: .35em; }
-.reveal #activity1 .act-pic { width: 100%; margin: 0; }
+.reveal :is(#activity1, #activity2) .act1-grid { display: grid; grid-template-columns: .82fr 1fr; gap: 1em; align-items: start; margin-top: .35em; }
+.reveal :is(#activity1, #activity2) .act-pic { width: 100%; margin: 0; }
 .reveal .act-map { display: grid; grid-template-columns: auto 1.1em 1fr; gap: .35em .3em; font-size: .56em; line-height: 1.25; margin-top: .5em; }
 .reveal .act-map > div:nth-child(3n+1) { font-weight: 700; color: var(--brown); }
 .reveal .act-arrow { color: var(--gold); font-weight: 700; text-align: center; }
-.reveal #activity1 .act-big-q { font-size: .62em; font-weight: 700; color: var(--brown); margin: .15em 0 .2em; }
-.reveal #activity1 .act-qa { margin: 0; }
-.reveal #activity1 .act-qa > li { font-size: .54em; margin-bottom: .35em; }
-.reveal #activity1 .act-qa .act-a { margin-top: .1em; }
-.reveal #activity1 .act-punch { position: absolute; left: 0; right: 0; bottom: .2em; margin: 0; font-size: .78em; }
+.reveal :is(#activity1, #activity2) .act-big-q { font-size: .62em; font-weight: 700; color: var(--brown); margin: .15em 0 .2em; }
+.reveal :is(#activity1, #activity2) .act-qa { margin: 0; }
+.reveal :is(#activity1, #activity2) .act-qa > li { font-size: .54em; margin-bottom: .35em; }
+.reveal :is(#activity1, #activity2) .act-qa .act-a { margin-top: .1em; }
+.reveal :is(#activity1, #activity2) .act-punch { position: absolute; left: 0; right: 0; bottom: .2em; margin: 0; font-size: .78em; }
 
 /* the 10^133 slide: road with camera images, a fog ladder, then the count */
 .reveal #count .count-line { font-size: .66em; line-height: 1.3; margin: .3em 0 .25em; color: var(--ink); }
 .reveal #count .count-fig { width: 100%; height: auto; display: block; }
 .reveal #count .count-total { display: flex; align-items: center; justify-content: center; gap: .5em; margin-top: .2em; }
 .reveal #count .count-total .big-number { font-size: 2.6em; margin: 0; line-height: 1; }
-.reveal #activity1 svg.act-fig { height: 335px; width: auto; max-width: 100%; margin: 0 auto; }
+.reveal :is(#activity1, #activity2) svg.act-fig { height: 335px; width: auto; max-width: 100%; margin: 0 auto; }
 .reveal #count .count-fig { width: 94%; margin: 0 auto; }
 .reveal #count .count-line { font-size: .62em; }
 .reveal #count .count-total .big-number { font-size: 2.3em; }
@@ -406,3 +406,67 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
   color: #fff; background: var(--brown); border-radius: 8px; text-align: center; }
 .reveal #crown-why .why-rows { font-size: .62em; gap: .45em; }
 .reveal #crown-why .why-take { bottom: 1.9em; }
+
+/* our study: roads, car, AIs, then the three pieces from the method */
+.reveal #study .study-grid { display: grid; grid-template-columns: 1.25fr .8fr 1.35fr; gap: .7em; margin-top: .3em; }
+.reveal #study .study-card { margin: 0; border: 2px solid var(--gold); border-radius: 8px; background: #FFFDF5; padding: .35em .5em; font-size: .5em; line-height: 1.3; }
+.reveal #study .study-card figcaption { font-size: 1.1em; color: var(--ink); margin-bottom: .3em; }
+.reveal #study .study-card figcaption strong { color: var(--brown); }
+.reveal #study .study-card p { margin: .4em 0 0; }
+.reveal #study .study-roads { display: grid; grid-template-columns: 1fr 1fr; gap: .4em; align-items: end; }
+.reveal #study .study-roads img, .reveal #study .study-net { width: 100%; height: auto; display: block; background: #fff; }
+.reveal #study .study-roads span { display: block; text-align: center; font-weight: 700; margin-top: .2em; }
+.reveal #study .study-car { display: block; width: 70%; margin: .2em auto; border-radius: 6px; }
+.reveal #study .study-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7em; margin-top: .6em; }
+.reveal #study .study-steps > div { background: var(--brown); color: #fff; border-radius: 8px; padding: .35em .6em; font-size: .55em; line-height: 1.3; }
+.reveal #study .study-steps strong { display: block; color: var(--gold); font-size: 1.1em; }
+
+/* results: the transition, then the paper's own figures */
+.reveal #results-intro .ri-cases { display: flex; align-items: center; justify-content: center; gap: .5em; margin-top: .6em; }
+.reveal #results-intro .ri-cases > div { border: 2px solid var(--brown); border-radius: 8px; padding: .25em .6em; text-align: center; background: #FFFDF5; }
+.reveal #results-intro .ri-cases b { display: block; font-size: .9em; color: var(--brown); }
+.reveal #results-intro .ri-cases span { font-size: .5em; }
+.reveal #results-intro .ri-cases i { font-style: normal; font-weight: 700; font-size: .9em; color: var(--gold); }
+.reveal #results-intro .ri-cases .ri-total { background: var(--brown); }
+.reveal #results-intro .ri-cases .ri-total b, .reveal #results-intro .ri-cases .ri-total span { color: #fff; }
+.reveal #results-intro .ri-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; margin-top: .9em; }
+.reveal #results-intro .ri-two > div { border: 2px solid var(--gold); border-radius: 8px; background: #FFFDF5; padding: .4em .8em; font-size: .62em; line-height: 1.35; }
+.reveal #results-intro .ri-two p { margin: .2em 0; }
+.reveal #results-intro .ri-k { font-weight: 700; font-size: 1.25em; color: var(--brown); }
+.reveal #results-intro .ri-q { margin-top: .9em; text-align: center; font-size: .8em; font-weight: 700; color: #fff; background: var(--brown); border-radius: 8px; padding: .3em .6em; }
+.reveal .paper-fig { display: block; width: 92%; height: auto; margin: .3em auto 0; }
+.reveal .paper-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; margin-top: .4em; align-items: start; }
+.reveal .paper-pair figure { margin: 0; }
+.reveal .paper-pair figcaption { text-align: center; font-weight: 700; color: var(--brown); font-size: .6em; margin-bottom: .2em; }
+.reveal .paper-pair img { width: 100%; height: auto; display: block; }
+.reveal .paper-legend { display: block; width: 46%; height: auto; margin: .4em auto 0; }
+.reveal .between-pair .paper-legend { width: 88%; }
+.reveal #between-results .between-pair { grid-template-columns: 1.05fr 1fr; }
+.reveal #between-results .between-notes { display: grid; gap: .45em; font-size: .56em; line-height: 1.35; }
+.reveal #between-results .between-notes > div { border-left: 5px solid #B3261E; background: #FFFDF5; padding: .3em .6em; border-radius: 4px; }
+.reveal #between-results .between-take { margin: .2em 0 0; padding: .35em .6em; font-weight: 700; color: #fff; background: var(--brown); border-radius: 8px; font-size: 1.1em; }
+
+/* summary and conclusion */
+.reveal #summary .sum-rows { display: grid; gap: .5em; margin-top: .6em; }
+.reveal #summary .sum-rows > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 1em; align-items: center; border: 2px solid var(--gold); border-radius: 8px; background: #FFFDF5; padding: .4em .8em; font-size: .72em; line-height: 1.35; }
+.reveal #summary .sum-rows b { color: var(--brown); font-size: 1.1em; }
+.reveal #takeaways .next-list { font-size: .8em; line-height: 1.45; margin-top: .3em; }
+.reveal #takeaways .next-list li { margin: .15em 0; }
+.reveal #study .study-grid { grid-template-columns: 1.7fr 1fr; gap: .6em; }
+.reveal #study .study-card { font-size: .56em; }
+.reveal #study .study-card:nth-child(3) { grid-column: 1 / -1; display: grid; grid-template-columns: 2.4fr 1fr; column-gap: 1em; align-items: center; }
+.reveal #study .study-card:nth-child(3) figcaption { grid-column: 1 / -1; }
+.reveal #study .study-card:nth-child(3) p { margin: 0; }
+.reveal #study .study-roads { grid-template-columns: 1.15fr 1fr; }
+.reveal #study .study-roads img { max-height: 190px; object-fit: contain; }
+.reveal #study .study-car { width: 80%; }
+.reveal #study .study-steps > div { font-size: .6em; }
+.reveal #results-intro .ri-two > div { font-size: .7em; }
+.reveal #results-intro .ri-cases { margin-top: 1em; font-size: 1.1em; }
+.reveal #drive-results .paper-fig { width: 80%; }
+.reveal #study .study-roads img { height: 120px; max-height: none; }
+.reveal #study .study-car { width: auto; height: 105px; }
+.reveal #study .study-net { height: 128px; width: auto; max-width: 100%; }
+.reveal #study .study-card { padding: .25em .5em; }
+.reveal #bound-results .paper-pair { margin-top: .8em; }
+.reveal #summary .sum-rows > div { font-size: .82em; padding: .55em .9em; }
