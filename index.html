@@ -245,41 +245,83 @@
 
 <section data-part="method" id="tolerance">
   <h2>How much steering error can the car afford?</h2>
-  <svg class="dyn-fig" viewBox="0 0 1180 252" role="img" aria-label="Top view of a 3.500 meter lane with a 2.164 meter wide car centered in it, leaving 0.668 meters on each side. Next, a steering error held constant curves the car's path; after 1.85 seconds it has drifted 0.668 meters and touches the lane line.">
-    <rect x="0" y="50" width="1180" height="160" fill="#5E5955"/>
-    <line x1="0" x2="1180" y1="50" y2="50" stroke="#FFFFFF" stroke-width="4"/><line x1="0" x2="1180" y1="210" y2="210" stroke="#FFFFFF" stroke-width="4"/>
-    <line x1="0" x2="1180" y1="130" y2="130" stroke="#8C8580" stroke-width="1.5" stroke-dasharray="10 10"/>
-    <path d="M1150,50 V210 M1143,50 h14 M1143,210 h14" stroke="#1F1A17" stroke-width="2"/>
-    <text class="w-lab-ink" x="1172" y="130" text-anchor="middle" transform="rotate(-90 1172 130)">lane 3.500 m</text>
-    <rect x="40" y="80.5" width="150" height="99" rx="16" fill="#B3261E" stroke="#1F1A17" stroke-width="2"/>
-    <rect x="150" y="90" width="28" height="80" rx="6" fill="#3B2A26" opacity=".55"/>
-    <text x="96" y="126" text-anchor="middle" style="font:700 19px var(--font);fill:#fff">car</text>
-    <text x="96" y="150" text-anchor="middle" style="font:600 16px var(--font);fill:#fff">2.164 m wide</text>
+  <svg class="dyn-fig" viewBox="0 0 1180 232" role="img" aria-label="Top view of a 3.500 meter lane with a 2.164 meter wide car centered in it at 20 miles per hour, leaving 0.668 meters on each side. Next, a steering error held constant gives the car a heading angle psi to the lane; its path curves away until, after 1.85 seconds, its cross-track error y, the distance from the lane center, is 0.668 meters and the car touches the lane line.">
+    <defs><symbol id="car-top" viewBox="-110 -52 220 104" overflow="visible">
+        <g fill="#1F1A17"><rect x="-86" y="-47" width="34" height="12" rx="4"/><rect x="-86" y="35" width="34" height="12" rx="4"/><rect x="52" y="-47" width="34" height="12" rx="4"/><rect x="52" y="35" width="34" height="12" rx="4"/></g>
+        <path d="M-100,-36 Q-107,-36 -107,-24 L-107,24 Q-107,36 -100,36 L-60,42 L70,42 Q100,40 106,22 L107,0 L106,-22 Q100,-40 70,-42 L-60,-42 Z" fill="#B3261E" stroke="#1F1A17" stroke-width="2"/>
+        <rect x="22" y="-52" width="12" height="10" rx="3" fill="#8F1D17" stroke="#1F1A17" stroke-width="1.5"/><rect x="22" y="42" width="12" height="10" rx="3" fill="#8F1D17" stroke="#1F1A17" stroke-width="1.5"/>
+        <path d="M14,-34 L48,-30 Q56,0 48,30 L14,34 Q20,0 14,-34 Z" fill="#2C3E50"/>
+        <path d="M-60,-30 L12,-33 Q18,0 12,33 L-60,30 Q-64,0 -60,-30 Z" fill="#3E5468" opacity=".85"/>
+        <path d="M-86,-28 L-64,-30 Q-68,0 -64,30 L-86,28 Q-90,0 -86,-28 Z" fill="#2C3E50"/>
+        <path d="M98,-32 q8,6 6,14 l-8,-2 z M98,32 q8,-6 6,-14 l-8,2 z" fill="#FFF3B0" stroke="#1F1A17" stroke-width="1"/>
+        <path d="M-104,-30 l6,0 l0,12 l-7,0 z M-104,30 l6,0 l0,-12 l-7,0 z" fill="#FF5A4E"/>
+      </symbol>
+      <marker id="dyn-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F1A17"/></marker></defs>
+    <rect x="70" y="36" width="1110" height="160" fill="#5E5955"/>
+    <line x1="70" x2="1180" y1="36" y2="36" stroke="#FFFFFF" stroke-width="4"/><line x1="70" x2="1180" y1="196" y2="196" stroke="#FFFFFF" stroke-width="4"/>
+    <line x1="70" x2="1180" y1="116" y2="116" stroke="#8C8580" stroke-width="1.5" stroke-dasharray="10 10"/>
+    <path d="M46,36 V196 M38,36 h16 M38,196 h16" stroke="#1F1A17" stroke-width="2"/>
+    <text class="w-lab-ink" x="28" y="116" text-anchor="middle" transform="rotate(-90 28 116)">lane 3.500 m</text>
+    <use href="#car-top" x="123" y="66.5" width="214" height="99"/>
+    <path d="M345,116 H420" stroke="#FFFFFF" stroke-width="3" marker-end="url(#dyn-ar)" style="color:#fff"/>
+    <text x="428" y="122" style="font:700 17px var(--font);fill:#FFFFFF">v = 20 mph</text>
     <g class="fragment" data-fragment-index="1">
-      <path d="M222,50 V80.5 M216,80.5 h12 M222,179.5 V210 M216,179.5 h12" stroke="#F1C500" stroke-width="3"/>
-      <text class="w-lab-ink" x="232" y="72" style="fill:#F1C500">0.668 m</text><text class="w-lab-ink" x="232" y="202" style="fill:#F1C500">0.668 m</text>
-      <text class="w-lab-ink" x="0" y="242">room on each side: (3.500 − 2.164) / 2 = 0.668 m</text></g>
-    <text class="w-lab" x="1130" y="242" text-anchor="end">speed v = 8.94 m/s (20 mph) →</text>
+      <path d="M300,36 V66.5 M294,66.5 h12 M300,165.5 V196 M294,165.5 h12" stroke="#F1C500" stroke-width="3"/>
+      <text x="310" y="58" style="font:700 17px var(--font);fill:#F1C500">0.668 m</text><text x="310" y="188" style="font:700 17px var(--font);fill:#F1C500">0.668 m</text>
+      <text class="w-lab-ink" x="230" y="222" text-anchor="middle">car 2.164 m wide, mirrors included</text></g>
     <g class="fragment" data-fragment-index="3">
-      <path d="M115,130 Q540,130 965,99.5" fill="none" stroke="#F1C500" stroke-width="4" stroke-dasharray="12 8"/>
-      <g transform="rotate(-4.6 965 99.5)"><rect x="890" y="50" width="150" height="99" rx="16" fill="none" stroke="#F1C500" stroke-width="3" stroke-dasharray="8 6"/></g>
-      <text class="w-lab-ink" x="965" y="36" text-anchor="middle">after T = 1.85 s: 0.668 m off center, on the line</text></g>
+      <path d="M520,116 Q760,114 960,85.5" fill="none" stroke="#F1C500" stroke-width="4" stroke-dasharray="12 8"/>
+      <g transform="rotate(-6 960 85.5)"><use href="#car-top" x="853" y="36" width="214" height="99" opacity=".9"/>
+        <line x1="960" y1="85.5" x2="1120" y2="85.5" stroke="#FFFFFF" stroke-width="2.5"/></g>
+      <line x1="960" y1="85.5" x2="1120" y2="85.5" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="M1110,85.5 A150,150 0 0 0 1109.2,69.8" fill="none" stroke="#F1C500" stroke-width="3"/>
+      <text x="1124" y="76" style="font:italic 700 22px var(--font);fill:#F1C500">ψ</text>
+      <path d="M1150,116 V85.5 M1143,116 h14 M1143,85.5 h14" stroke="#F1C500" stroke-width="3"/><text x="1160" y="140" style="font:italic 700 20px var(--font);fill:#F1C500">y</text>
+      <text x="1146" y="214" text-anchor="end" class="w-lab-ink">after T = 1.85 s: cross-track error y = 0.668 m, on the line</text></g>
   </svg>
+  <div class="dyn-room fragment" data-fragment-index="1">Room on each side \( = \dfrac{3.500 - 2.164}{2} = 0.668 \) m</div>
   <div class="dyn-steps">
     <div class="fragment" data-fragment-index="2">
-      <p><strong>1. A steering error \( \Delta\delta \) turns the car</strong></p>
-      \[ \dot\psi = \tfrac{v}{L}\tan\delta \approx \tfrac{v}{L}\,\delta \;\Rightarrow\; \Delta\psi(t) = \tfrac{v}{L}\,\Delta\delta\, t \]
-      <p class="muted">\( \delta \): front-wheel angle; \( \psi \): heading; \( L \) = 3.005 m wheelbase (bicycle model)</p></div>
+      <p class="dyn-k">1. A steering error turns the car</p>
+      <svg viewBox="0 0 300 96" role="img" aria-label="Bicycle model: a rear wheel and a front wheel a wheelbase L apart; the front wheel is turned by the steering angle delta, so the car's heading psi starts to turn.">
+        <line x1="40" y1="70" x2="200" y2="70" stroke="#532E1F" stroke-width="4"/>
+        <rect x="22" y="63" width="36" height="14" rx="4" fill="#1F1A17"/>
+        <g transform="rotate(-18 200 70)"><rect x="182" y="63" width="36" height="14" rx="4" fill="#1F1A17"/><line x1="200" y1="70" x2="262" y2="70" stroke="#C9A400" stroke-width="3"/></g>
+        <line x1="200" y1="70" x2="268" y2="70" stroke="#8C8580" stroke-width="2" stroke-dasharray="5 4"/>
+        <path d="M250,70 A50,50 0 0 0 247.6,54.5" fill="none" stroke="#C9A400" stroke-width="3"/>
+        <text x="256" y="52" style="font:italic 700 20px var(--font);fill:#532E1F">δ</text>
+        <path d="M44,88 H196 M44,83 v10 M196,83 v10" stroke="#6B625C" stroke-width="1.5"/>
+        <text x="120" y="92" text-anchor="middle" style="font:italic 700 16px var(--font);fill:#6B625C" dy="-8">L</text>
+        <path d="M120,40 q40,-26 90,-28" fill="none" stroke="#B3261E" stroke-width="2.5" marker-end="url(#dyn-ar)"/>
+        <text x="96" y="34" style="font:italic 700 18px var(--font);fill:#B3261E">ψ turns</text></svg>
+      \[ \Delta\psi = \dfrac{v}{L}\,\Delta\delta\; t \]
+      <p class="dyn-defs">\( \delta \): steering angle<br>\( \psi \): heading, the car's angle to the lane<br>\( L \) = 3.005 m: wheelbase</p></div>
     <div class="fragment" data-fragment-index="3">
-      <p><strong>2. The heading error drifts it sideways</strong></p>
-      \[ \dot y = v\sin\Delta\psi \approx v\,\Delta\psi \;\Rightarrow\; y(T) = \tfrac{v^2T^2}{2L}\,\Delta\delta \]
-      <p class="muted">\( y \): offset from the lane center after \( T \) seconds</p></div>
+      <p class="dyn-k">2. The heading error drifts it sideways</p>
+      <svg viewBox="0 0 300 96" role="img" aria-label="The car's velocity v points at the heading angle psi to the lane, so part of it, v times psi, carries the car sideways.">
+        <line x1="30" y1="80" x2="280" y2="80" stroke="#8C8580" stroke-width="2" stroke-dasharray="6 5"/>
+        <line x1="40" y1="80" x2="250" y2="30" stroke="#1F1A17" stroke-width="3.5" marker-end="url(#dyn-ar)"/>
+        <line x1="252" y1="80" x2="252" y2="34" stroke="#B3261E" stroke-width="3.5" marker-end="url(#dyn-ar)"/>
+        <path d="M110,80 A70,70 0 0 0 108.1,63.6" fill="none" stroke="#C9A400" stroke-width="3"/>
+        <text x="118" y="74" style="font:italic 700 18px var(--font);fill:#532E1F">ψ</text>
+        <text x="150" y="42" style="font:italic 700 18px var(--font);fill:#1F1A17">v</text>
+        <text x="262" y="62" style="font:700 16px var(--font);fill:#B3261E">v·ψ</text>
+        <text x="40" y="96" style="font:15px var(--font);fill:#6B625C">along the lane</text></svg>
+      \[ y(T) = \dfrac{v^2 T^2}{2L}\,\Delta\delta \]
+      <p class="dyn-defs">\( y \): cross-track error, the car's distance from the lane center<br>\( v \) = 8.94 m/s (20 mph)</p></div>
     <div class="fragment" data-fragment-index="4">
-      <p><strong>3. Use up the room in \( T \) = 1.85 s</strong></p>
-      \[ y(T) = 0.668 \text{ m} \;\Rightarrow\; \Delta\delta_{\text{tol}} = \tfrac{2L \cdot 0.668}{v^2T^2} = 0.84^\circ \]
-      <p class="muted">\( T \): how long an error lasts before the AI corrects it, fit once on the highway</p></div>
+      <p class="dyn-k">3. Use up the room in \( T \) = 1.85 s</p>
+      <svg viewBox="0 0 300 96" role="img" aria-label="The cross-track error grows like time squared and reaches 0.668 meters at 1.85 seconds.">
+        <line x1="30" y1="84" x2="290" y2="84" class="w-axis"/><line x1="30" y1="84" x2="30" y2="8" class="w-axis"/>
+        <line x1="30" x2="290" y1="22" y2="22" stroke="#C9A400" stroke-width="2" stroke-dasharray="6 5"/>
+        <path d="M30,84 Q160,84 230,22" fill="none" stroke="#B3261E" stroke-width="3.5"/>
+        <circle cx="230" cy="22" r="6" fill="#B3261E"/><line x1="230" y1="22" x2="230" y2="84" stroke="#6B625C" stroke-dasharray="3 4"/>
+        <text x="236" y="16" style="font:700 15px var(--font);fill:#8A6D00">0.668 m</text><text x="230" y="96" text-anchor="middle" style="font:15px var(--font);fill:#6B625C">1.85 s</text>
+        <text x="40" y="18" style="font:italic 15px var(--font);fill:#6B625C">y</text><text x="282" y="78" text-anchor="end" style="font:italic 15px var(--font);fill:#6B625C">t</text></svg>
+      \[ \Delta\delta_{\text{tol}} = \dfrac{2L \cdot 0.668}{v^2 T^2} = 0.84^\circ \]
+      <p class="dyn-defs">\( T \): how long an error lasts before the AI corrects it, fit once on the highway</p></div>
   </div>
-  <div class="fragment dyn-take" data-fragment-index="5">Can any fog change the AI's steering by more than 0.84°?&ensp;\( \max_{s \in [0,1]} \lvert \delta(\mathbf{x}(s)) - \delta(\mathbf{x}(0)) \rvert \le 0.84^\circ \)</div>
+  <div class="fragment dyn-take" data-fragment-index="5">Can any fog change the AI's steering by more than 0.84°?</div>
 </section>
 
 <section data-part="method" id="whole-road">

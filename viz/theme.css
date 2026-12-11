@@ -560,3 +560,20 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal #whole-road .wr-take { position: absolute; left: 0; right: 0; bottom: .2em; margin: 0; font-size: .74em; }
 .reveal #whole-road .wr-widget { font-size: .85em; }
 .reveal #activity2 .act-pic { width: 84%; margin: 0 auto; }
+
+/* tolerance, round 2: drawn car, dimensions off the road, a picture for each vehicle-dynamics step */
+.reveal #tolerance .dyn-fig { margin-top: .1em; }
+.reveal #tolerance .dyn-room { text-align: center; font-size: .62em; margin-top: .1em; }
+.reveal #tolerance .dyn-steps { margin-top: .35em; gap: .7em; }
+.reveal #tolerance .dyn-steps > div { font-size: .52em; padding: .3em .6em; }
+.reveal #tolerance .dyn-steps svg { width: 100%; height: auto; display: block; max-height: 88px; }
+.reveal #tolerance .dyn-k { font-weight: 700; color: var(--brown); margin: 0 0 .2em; }
+.reveal #tolerance .dyn-defs { margin: .2em 0 0; color: var(--muted); line-height: 1.3; }
+.reveal #tolerance .dyn-steps .temml-display, .reveal #tolerance .dyn-steps math[display=block] { margin: .15em 0; font-size: 1.15em; }
+.reveal #tolerance .dyn-take { bottom: .2em; font-size: .74em; }
+.reveal #tolerance .dyn-fig { margin-top: -.5em; }
+.reveal #tolerance .dyn-steps svg { max-height: 74px; }
+.reveal #tolerance .dyn-steps > div { font-size: .5em; }
+.reveal #tolerance .dyn-room { margin-top: -.2em; }
+.reveal #tolerance .dyn-steps svg { max-height: 96px; }
+.reveal #tolerance .dyn-steps > div { font-size: .54em; }
