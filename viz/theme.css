@@ -396,3 +396,13 @@ html.print-pdf .reveal .slide-foot { bottom: 41px; }
 .reveal #tolerance .dyn-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .reveal #tolerance .dyn-steps > div { font-size: .6em; overflow: hidden; }
 .reveal #tolerance .dyn-steps .temml-display, .reveal #tolerance .dyn-steps math[display=block] { font-size: 1em; }
+
+/* "Checking every fog strength at once": the question as a diagram, then three ways to answer it */
+.reveal #crown-why .why-fig { width: 100%; height: auto; display: block; margin-top: .2em; }
+.reveal #crown-why .why-rows { display: grid; gap: .35em; margin-top: .4em; font-size: .56em; line-height: 1.3; }
+.reveal #crown-why .why-rows > div { display: grid; grid-template-columns: 11em 1fr 1.5fr; gap: .8em; border: 2px solid var(--gold); border-radius: 8px; background: #FFFDF5; padding: .3em .7em; align-items: center; }
+.reveal #crown-why .why-rows strong { color: var(--brown); }
+.reveal #crown-why .why-take { position: absolute; left: 0; right: 0; bottom: 1.6em; margin: 0; padding: .25em .6em; font-size: .7em; font-weight: 700;
+  color: #fff; background: var(--brown); border-radius: 8px; text-align: center; }
+.reveal #crown-why .why-rows { font-size: .62em; gap: .45em; }
+.reveal #crown-why .why-take { bottom: 1.9em; }
